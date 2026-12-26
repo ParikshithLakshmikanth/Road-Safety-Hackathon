@@ -17,5 +17,3 @@ test-results/
 *.pyc
 .local/
 *.pbf
-.github/workflows/
-*.log

@@ -2,9 +2,10 @@
 
 import json
 import os
-from pathlib import Path
 import subprocess
 import time
+from pathlib import Path
+
 import httpx
 from playwright.sync_api import expect, sync_playwright
 
@@ -38,7 +39,7 @@ def main():
                     pass
                 time.sleep(0.5)
             else:
-                subprocess.run(["docker", "logs", "--tail", "40", cid])
+                subprocess.run(["docker", "logs", "--tail", "40", cid], check=False)
                 raise RuntimeError("Clean container failed to start")
             assert len(client.get(origin + "/api/v1/catalog").json()["items"]) == 50
             assert (
@@ -76,18 +77,18 @@ def main():
             assert not errors, errors
             Path("docs/container.json").write_text(
                 json.dumps(
-                    dict(
-                        simulation=True,
-                        ready=True,
-                        cases=50,
-                        launched=launched,
-                        client=b.version,
-                        route_change=True,
-                        image=subprocess.check_output(
+                    {
+                        "simulation": True,
+                        "ready": True,
+                        "cases": 50,
+                        "launched": launched,
+                        "client": b.version,
+                        "route_change": True,
+                        "image": subprocess.check_output(
                             ["docker", "inspect", "--format", "{{.Image}}", cid],
                             text=True,
                         ).strip(),
-                    ),
+                    },
                     indent=2,
                 )
             )

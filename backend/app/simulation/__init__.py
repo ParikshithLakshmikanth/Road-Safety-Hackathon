@@ -3,14 +3,14 @@
 import itertools
 from copy import deepcopy
 from functools import lru_cache
-from math import dist, hypot
+from math import cos, dist, hypot, radians
 
-from backend.app.decision import plan, posterior
+from backend.app.decision import generate, plan, posterior
 from backend.app.geospatial import Projection
 from backend.app.routing import scene
 from backend.app.routing.engine import length as route_length
 
-from .fixtures import load, old_graphs
+from .fixtures import _read, load, old_graphs
 
 
 @lru_cache(maxsize=160)
@@ -24,7 +24,7 @@ def cached(sid, checksum, mode, excluded):
 
 
 def create(id, sid, scope):
-    f = load(sid)
+    f = _read(sid)
     return {
         "id": id,
         "scenario": sid,
@@ -44,7 +44,7 @@ def create(id, sid, scope):
         "mode": "base",
         "stale": False,
         "disputed": False,
-        "changes": f["changes"],
+        "changes": list(f["changes"]),
         "depth": 1,
         "message": "Awaiting dispatcher review",
         "p": None,
@@ -70,7 +70,7 @@ def advance(edges, seconds):
             r = seconds / e["seconds"]
             poly = e["points"]
             lengths = [
-                hypot((x[0] - y[0]), (x[1] - y[1]) * 0.938)
+                hypot(x[0] - y[0], (x[1] - y[1]) * cos(radians((x[0] + y[0]) / 2)))
                 for x, y in itertools.pairwise(poly)
             ]
             remaining = sum(lengths) * r
@@ -130,17 +130,45 @@ def recovery_options(data, found):
     data["actions"] = options
 
 
+def _clone_scene(base, *, mutable_actions=False, mutable_landmarks=False):
+    """Clone only the mutable scene structures, sharing immutable road geometry."""
+    actions = (
+        [
+            {
+                **a,
+                "outcomes": {k: dict(v) for k, v in a["outcomes"].items()},
+            }
+            for a in base["actions"]
+        ]
+        if mutable_actions
+        else base["actions"]
+    )
+    return {
+        **base,
+        "units": [dict(u) for u in base["units"]] if mutable_actions else base["units"],
+        "candidates": [dict(c) for c in base["candidates"]],
+        "landmarks": [dict(m) for m in base["landmarks"]]
+        if mutable_landmarks
+        else base["landmarks"],
+        "actions": actions,
+    }
+
+
 def project(s):
-    f = load(s["scenario"])
-    data = deepcopy(
-        cached(
-            s["scenario"],
-            s["graph"],
-            s["mode"],
-            tuple(sorted(set(s["withdrawn"] + s["blocked"]))),
-        )
+    f = _read(s["scenario"])
+    base = cached(
+        s["scenario"],
+        s["graph"],
+        s["mode"],
+        tuple(sorted(set(s["withdrawn"] + s["blocked"]))),
     )
     unit = s["unit"]
+    has_discovery = bool(s.get("discovery"))
+    data = _clone_scene(
+        base,
+        mutable_actions=bool(unit or has_discovery),
+        mutable_landmarks=bool(s["viewBlind"] or has_discovery),
+    )
     if s.get("discovery"):
         recovery_options(data, s["discovery"])
     if unit and s["phase"] != "discovered":
@@ -242,7 +270,7 @@ def elapse(s, seconds, d):
             )
 
 
-def reprice(s, mode):
+def reprice(s, mode, *, allow_escalate=False):
     """Map the travelled prefix onto new edge times, never onto another road."""
     if s["unit"]:
         old, new = (
@@ -260,33 +288,74 @@ def reprice(s, mode):
             if a["unit"] == s["unit"]
             and (not s["approval"] or a["site"] == s["approval"])
         )
-        routes = [a["edges"] for a in new["actions"] if a["unit"] == s["unit"]]
+        all_old = [a["edges"] for a in old["actions"] if a["unit"] == s["unit"]]
+        all_routes = [a["edges"] for a in new["actions"] if a["unit"] == s["unit"]]
+        target_routes = (
+            [
+                a["edges"]
+                for a in new["actions"]
+                if a["unit"] == s["unit"] and a["site"] == s["approval"]
+            ]
+            if s["approval"]
+            else all_routes
+        )
+
+        def matches_prefix(routes):
+            if not routes:
+                return False
+            rem = s["progress"]
+            for i, e in enumerate(previous):
+                if rem <= 0:
+                    break
+                if any(
+                    len(r) <= i
+                    or r[i]["id"] != e["id"]
+                    or r[i]["points"] != e["points"]
+                    for r in routes
+                ):
+                    return False
+                rem -= e["seconds"]
+            return True
+
+        if not matches_prefix(target_routes):
+            if allow_escalate:
+                s.update(
+                    phase="escalated",
+                    selected=0 if s["approval"] else None,
+                    message="Diversion expired on active route • manual coordination required",
+                )
+                return False
+            raise ValueError(
+                "Changed route cannot preserve position. Escalate for review"
+            )
         spent = s["progress"]
-        mapped = 0
+        mapped = 0.0
         for i, e in enumerate(previous):
             if spent <= 0:
                 break
-            if not routes or any(
-                len(r) <= i or r[i]["id"] != e["id"] or r[i]["points"] != e["points"]
-                for r in routes
-            ):
-                raise ValueError(
-                    "Changed route cannot preserve position. Escalate for review"
-                )
-            mapped += min(spent / e["seconds"], 1) * routes[0][i]["seconds"]
+            mapped += min(spent / e["seconds"], 1) * target_routes[0][i]["seconds"]
             spent -= e["seconds"]
-        s.update(phase="hold", progress=mapped, approval=None, selected=None)
+        keep_branch = bool(s["approval"]) and (
+            not matches_prefix(all_old) or not matches_prefix(all_routes)
+        )
+        s.update(
+            phase="hold",
+            progress=mapped,
+            approval=s["approval"] if keep_branch else None,
+            selected=0 if keep_branch else None,
+        )
     s.update(
         mode=mode,
         changedAt=s["elapsed"],
         message="Network recomputed" + (" • stopped for approval" if s["unit"] else ""),
     )
+    return True
 
 
 def transition(state, cmd):
     s = deepcopy(state)
     k = cmd.kind
-    f = load(s["scenario"])
+    f = _read(s["scenario"])
     view = project(s)
     d = view["decision"]
     graph = view["scene"]
@@ -386,6 +455,7 @@ def transition(state, cmd):
                 unit=None,
                 phase="discovered" if s.get("discovery") else "review",
                 progress=0,
+                moved=0,
                 approval=None,
             )
         s.update(message="Fleet updated • re-evaluate")
@@ -445,11 +515,25 @@ def transition(state, cmd):
         repeat = (
             scripted and (f.get("duplicate") or f.get("contradiction")) and index > 0
         ) or k == "report"
-        q = next(
-            (q for q in d["questions"] if q["id"] == (cmd.question or d["ask"])), None
-        )
-        if repeat and s["observations"]:
-            q = s["observations"][-1]["evidence"]
+        q = None
+        if k == "report" and cmd.question:
+            q = next((q for q in d["questions"] if q["id"] == cmd.question), None)
+            if q is None:
+                q = next(
+                    (
+                        o["evidence"]
+                        for o in reversed(s["observations"])
+                        if o["question"] == cmd.question
+                    ),
+                    None,
+                )
+        else:
+            q = next(
+                (q for q in d["questions"] if q["id"] == (cmd.question or d["ask"])),
+                None,
+            )
+            if repeat and s["observations"]:
+                q = s["observations"][-1]["evidence"]
         if scripted and index and not q and d["questions"]:
             q = d["questions"][0]
         if (
@@ -472,9 +556,20 @@ def transition(state, cmd):
                 s["ended"] = True
             if answer == "blind":
                 s["viewBlind"] = True
-            if not repeat:
+            if q["id"] not in s["asked"]:
                 s["asked"].append(q["id"])
-            s["p"] = posterior(d["p"], q["likelihood"][answer])
+            source_rel = f.get("source_reliability", {}).get(source, f["reliability"])
+            ev_q = q
+            if source_rel != f["reliability"]:
+                ev_q = next(
+                    (
+                        item
+                        for item in generate(graph, source_rel, f["duration"])
+                        if item["id"] == q["id"]
+                    ),
+                    q,
+                )
+            s["p"] = posterior(d["p"], ev_q["likelihood"][answer])
             elapse(
                 s,
                 f.get("timeout", q["duration"])
@@ -491,6 +586,9 @@ def transition(state, cmd):
                 "ignored": ignored,
                 "language": s["language"],
                 "evidence": q,
+                "reliability": f.get("source_reliability", {}).get(
+                    source, f["reliability"]
+                ),
                 "before": d["p"],
                 "after": s["p"] or d["p"],
             }
@@ -509,8 +607,8 @@ def transition(state, cmd):
         and s["elapsed"] >= expiry
         and s["mode"] != "base"
         and s["phase"] not in ("complete", "escalated")
+        and reprice(s, "base", allow_escalate=True)
     ):
-        reprice(s, "base")
         s["message"] = (
             "Diversion expired • stopped for approval"
             if s["unit"]

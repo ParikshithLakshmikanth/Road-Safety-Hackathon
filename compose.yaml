@@ -4,7 +4,6 @@ services:
     build: .
     restart: unless-stopped
     environment:
-      OQ_HOST: 0.0.0.0
       DATABASE_URL: sqlite:////state/demo.sqlite
     ports:
       - "127.0.0.1:8017:8017"

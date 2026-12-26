@@ -35,7 +35,7 @@ def main():
                 out["screens"].append(name)
 
             for w, h in [(1920, 1080), (1024, 768), (390, 844), (1366, 768)]:
-                p.set_viewport_size(dict(width=w, height=h))
+                p.set_viewport_size({"width": w, "height": h})
                 capture("screen-" + str(w))
                 assert p.locator("body").evaluate(
                     "(e)=>e.scrollWidth<=window.innerWidth"
@@ -43,10 +43,14 @@ def main():
             p.locator("html").evaluate("e=>e.style.zoom='150%'")
             capture("zoom")
             p.locator("html").evaluate("e=>e.style.zoom=''")
-            p.add_script_tag(path="frontend/node_modules/axe-core/axe.min.js")
-            violations = p.evaluate(
-                """async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>[v.id,v.impact,v.nodes.map(n=>n.target)])"""
-            )
+            def scan_axe(view_name):
+                p.add_script_tag(path="frontend/node_modules/axe-core/axe.min.js")
+                found = p.evaluate(
+                    """async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>[v.id,v.impact,v.nodes.map(n=>n.target)])"""
+                )
+                return [[view_name, *item] for item in found]
+
+            violations = scan_axe("command")
             print("a11y", violations, flush=True)
             out["axe"] = violations
             for lang in ["or", "hi", "kn", "en"]:
@@ -85,6 +89,7 @@ def main():
                 == 50
             )
             capture("library")
+            violations.extend(scan_axe("library"))
             btn(p, "Inspect real OSM crossing").click()
             p.locator(".corridorView").wait_for(timeout=45000)
             capture("osm")
@@ -92,9 +97,15 @@ def main():
             btn(p, "Performance").click()
             btn(p, "Ambiguity heatmap").wait_for()
             capture("policies")
+            violations.extend(scan_axe("policies"))
             btn(p, "Ambiguity heatmap").click()
             p.locator(".leaflet-container").wait_for()
             capture("heat")
+            violations.extend(scan_axe("heatmap"))
+            p.locator("nav").get_by_text("Replay").click()
+            p.locator(".event").first.wait_for()
+            violations.extend(scan_axe("replay"))
+            out["axe"] = violations
             out["guided"] = []
             for sid in ("S01", "S02", "S06", "S21", "S22", "S45", "S50"):
                 btn(p, "Scenarios").click()

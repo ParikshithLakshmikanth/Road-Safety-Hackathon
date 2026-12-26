@@ -84,25 +84,29 @@ class FixtureSource:
     def read(self):
         f = load(self.scenario)
         graph = f["graph"]
-        return dict(
-            simulation=True,
-            version="synthetic/1",
-            sequence=self.sequence,
-            intake=dict(scenario=f["id"], gps=f["gps"], radius_m=f["radius"]),
-            fleet=[
-                dict(
-                    unit=u["id"],
-                    gps=graph["nodes"][u["node"]],
-                    age_s=0,
-                    available=u.get("available", True),
-                )
+        return {
+            "simulation": True,
+            "version": "synthetic/1",
+            "sequence": self.sequence,
+            "intake": {"scenario": f["id"], "gps": f["gps"], "radius_m": f["radius"]},
+            "fleet": [
+                {
+                    "unit": u["id"],
+                    "gps": graph["nodes"][u["node"]],
+                    "age_s": 0,
+                    "available": u.get("available", True),
+                }
                 for u in graph["units"]
             ],
-            traffic=[
-                dict(edge=e["id"], speed_mps=e["speed"], closed=e.get("closed", False))
+            "traffic": [
+                {
+                    "edge": e["id"],
+                    "speed_mps": e["speed"],
+                    "closed": e.get("closed", False),
+                }
                 for e in graph["edges"]
             ],
-        )
+        }
 
 
 class OfflineHistory:

@@ -193,7 +193,13 @@ export default function Inspector({
             !(reviewable || s.phase === "discovered") ||
             !reason.trim() ||
             d.escalate ||
-            !a
+            !a ||
+            d.losses[pick] == null
+          }
+          title={
+            a && d.losses[pick] == null
+              ? "Selected approach has no feasible legal arrival for all plausible sites"
+              : undefined
           }
           onClick={() =>
             send("override", {
@@ -205,6 +211,12 @@ export default function Inspector({
         >
           Override and commit
         </button>
+        {a && d.losses[pick] == null && (
+          <p role="status">
+            Selected approach cannot legally cover all plausible locations and
+            cannot be committed.
+          </p>
+        )}
       </div>
     );
   return (

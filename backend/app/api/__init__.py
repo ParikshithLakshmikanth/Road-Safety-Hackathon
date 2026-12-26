@@ -2,20 +2,23 @@ import asyncio
 import hashlib
 import json
 import logging
+import math
 import re
 import secrets
 import time
 from collections import defaultdict, deque
-from datetime import datetime, timezone
+from contextlib import asynccontextmanager
+from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
 from threading import Lock
 from uuid import uuid4
 
+from anyio import to_thread
 from fastapi import FastAPI, Header, HTTPException, WebSocket
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.websockets import WebSocketDisconnect
@@ -29,12 +32,13 @@ from backend.app.simulation import cached, create, load, project, transition
 
 
 class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
     database_url: str = "sqlite:///.local/demo.db"
     oq_origins: str = "http://localhost:8017,http://127.0.0.1:8017,http://localhost:5173,http://127.0.0.1:5173"
 
 
 def now():
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 V = "/api/v1"
@@ -61,7 +65,19 @@ def road_outline(sid, checksum):
 def build(url=None):
     settings = Settings()
     store = Store(url or settings.database_url)
-    app = FastAPI(title="OneQuestion • synthetic dispatch", version="1.0.0")
+
+    @asynccontextmanager
+    async def lifespan(_app):
+        limiter = to_thread.current_default_thread_limiter()
+        limiter.total_tokens = max(limiter.total_tokens, 64)
+        try:
+            yield
+        finally:
+            store.close()
+
+    app = FastAPI(
+        title="OneQuestion • synthetic dispatch", version="1.0.0", lifespan=lifespan
+    )
     app.add_middleware(
         TrustedHostMiddleware,
         allowed_hosts=["127.0.0.1", "localhost", "testserver", "app"],
@@ -70,8 +86,9 @@ def build(url=None):
     clients = defaultdict(set)
     clocks = {}
     lease_lock = Lock()
+    stats_lock = Lock()
     times = deque(maxlen=1000)
-    stats = dict(inflight=0, errors=0, requests=0, expansions=0)
+    stats = {"inflight": 0, "errors": 0, "requests": 0, "expansions": 0}
     app.state.store = store
     origins = settings.oq_origins.split(",")
 
@@ -84,6 +101,7 @@ def build(url=None):
             return JSONResponse(
                 {"detail": "Overloaded"}, 503, headers={"Retry-After": "2"}
             )
+        # Bounded JSON contract: POST mutations require an explicit Content-Length <= 8192 bytes.
         if request.method == "POST" and (
             not request.headers.get("content-length", "").isdigit()
             or int(request.headers["content-length"]) > 8192
@@ -110,7 +128,7 @@ def build(url=None):
             ms = (time.perf_counter() - t) * 1000
             times.append(ms)
             logging.getLogger("oq").info(
-                json.dumps(dict(id=rid, method=request.method, ms=round(ms, 2)))
+                json.dumps({"id": rid, "method": request.method, "ms": round(ms, 2)})
             )
 
     @app.exception_handler(PermissionError)
@@ -132,11 +150,16 @@ def build(url=None):
 
     @app.get("/metrics")
     def metrics():
+        snapshot_times = sorted(times)
+        with stats_lock:
+            current_stats = dict(stats)
         return {
-            **stats,
+            **current_stats,
             "contention": store.busy,
             "cache": cached.cache_info()._asdict(),
-            "p95_ms": sorted(times)[int(0.95 * len(times))] if times else None,
+            "p95_ms": snapshot_times[math.ceil(0.95 * len(snapshot_times)) - 1]
+            if snapshot_times
+            else None,
             "sockets": sum(map(len, clients.values())),
         }
 
@@ -183,7 +206,8 @@ def build(url=None):
 
     def visible(s):
         v = project(s)
-        stats["expansions"] += v["scene"]["expansions"]
+        with stats_lock:
+            stats["expansions"] += v["scene"]["expansions"]
         return Incident.model_validate(v)
 
     @app.post(V + "/incidents")
@@ -225,37 +249,37 @@ def build(url=None):
                 raise HTTPException(404, "Revision not found")
             return visible(h[revision]["state"])
         return [
-            dict(
-                revision=r["state"]["revision"],
-                elapsed=r["state"]["elapsed"],
-                message=r["state"]["message"],
-                utc=r["utc"],
-                kind=r["command"]["kind"],
-                p=r["state"]["p"],
-                phase=r["state"]["phase"],
-                approval=r["state"]["approval"],
-            )
+            {
+                "revision": r["state"]["revision"],
+                "elapsed": r["state"]["elapsed"],
+                "message": r["state"]["message"],
+                "utc": r["utc"],
+                "kind": r["command"]["kind"],
+                "p": r["state"]["p"],
+                "phase": r["state"]["phase"],
+                "approval": r["state"]["approval"],
+            }
             for r in h
         ]
 
     def save(id, token, body):
         cmd = body.model_dump()
-        old = store.duplicate(id, token, body.key, cmd)
-        if old:
+        old, s, claims = store.prepare(id, token, body.key, cmd)
+        if old is not None:
             return visible(old)
-        s = store.get(id, token)
         if s["revision"] != body.revision:
             raise ValueError("Stale revision • refresh")
         unavailable = (
-            blocked(dict(s, phase="review")) if body.kind == "reset" else blocked(s)
+            s["blocked"]
+            if body.kind != "reset" and s["phase"] in ("complete", "escalated")
+            else sorted(u for u, owner in claims.items() if owner != s["id"])
         )
-        if (not s["unit"] or s["phase"] == "discovered") and body.kind in (
-            "approve",
-            "override",
-            "share",
+        if (
+            (not s["unit"] or s["phase"] == "discovered")
+            and body.kind in ("approve", "override", "share")
+            and body.value != ",".join(unavailable)
         ):
-            if body.value != ",".join(unavailable):
-                raise ValueError("Fleet changed • review new ranking")
+            raise ValueError("Fleet changed • review new ranking")
         if body.kind == "tick":
             with lease_lock:
                 stamp = time.monotonic()

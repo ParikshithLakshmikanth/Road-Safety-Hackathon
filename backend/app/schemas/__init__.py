@@ -7,7 +7,7 @@ Answer = Literal["yes", "no", "unsure", "unavailable", "left", "blind", "conflic
 Nonnegative = Annotated[float, Field(ge=0, allow_inf_nan=False)]
 Probability = Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
 Point = tuple[
-    Annotated[float, Field(ge=-90, le=90)], Annotated[float, Field(ge=-180, le=180)]
+    Annotated[float, Field(ge=-80, le=84)], Annotated[float, Field(ge=-180, lt=180)]
 ]
 
 

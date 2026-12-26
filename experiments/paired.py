@@ -184,6 +184,13 @@ def simulate(policy, state, meta, initial, oracle):
             trial["asking_s"] += q["duration"]
             trial["questions"] = len(asked)
             belief = posterior(d["p"], q["likelihood"][answer])
+            if answer == "blind":
+                working = dict(
+                    working,
+                    landmarks=[
+                        dict(m, visible=False) for m in working.get("landmarks", [])
+                    ],
+                )
             d = plan(working, belief, asked, meta["reliability"], meta["duration"])
             if answer in {"yes", "no"} and max(belief) >= CFG["confirmation_p"]:
                 trial.update(
@@ -192,7 +199,7 @@ def simulate(policy, state, meta, initial, oracle):
                     confirm_s=trial["asking_s"] + approval * trial["shared"],
                 )
                 break
-            if answer in {"left", "unavailable", "blind", "conflict"}:
+            if answer in {"left", "unavailable", "conflict"}:
                 if answer == "conflict":
                     trial["excluded"] = "conflict"
                     return trial

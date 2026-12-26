@@ -15,4 +15,4 @@ COPY experiments/reports experiments/reports
 COPY --from=web /src/dist frontend/dist
 USER 10001
 EXPOSE 8017
-CMD ["python","-m","uvicorn","backend.app.api:app","--host","0.0.0.0","--port","8017","--no-access-log"]
+CMD ["python","-m","uvicorn","backend.app.api:app","--host","0.0.0.0","--port","8017","--no-access-log","--ws-max-size","2048","--timeout-graceful-shutdown","5"]

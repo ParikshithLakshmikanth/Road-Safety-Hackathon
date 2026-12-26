@@ -46,12 +46,12 @@ def test_mock_contract(provider, task):
     data = {
         "review": {
             "findings": [
-                dict(
-                    topic="approval",
-                    severity="high",
-                    risk="stale",
-                    adversarial_test="duplicate",
-                )
+                {
+                    "topic": "approval",
+                    "severity": "high",
+                    "risk": "stale",
+                    "adversarial_test": "duplicate",
+                }
             ]
         },
         "wording": {"meaning": "uncertain", "concern": "ambiguity"},
@@ -63,10 +63,10 @@ def test_mock_contract(provider, task):
         payload = (
             {
                 "output": [
-                    dict(
-                        type="message",
-                        content=[dict(type="output_text", text=json.dumps(data))],
-                    )
+                    {
+                        "type": "message",
+                        "content": [{"type": "output_text", "text": json.dumps(data)}],
+                    }
                 ]
             }
             if provider == "gpt6"
@@ -99,9 +99,11 @@ def test_unsupported(status):
 
     with pytest.raises(Unavailable):
         assist(configured("local"), transport=httpx.MockTransport(send))
-    with httpx.Client(transport=httpx.MockTransport(send)) as client:
-        with pytest.raises(RouteFailure):
-            Valhalla(client).route((20, 85), (20.5, 85))
+    with (
+        httpx.Client(transport=httpx.MockTransport(send)) as client,
+        pytest.raises(RouteFailure),
+    ):
+        Valhalla(client).route((20, 85), (20.5, 85))
 
 
 def test_model_free_and_denied():
@@ -128,14 +130,18 @@ def test_swap_ports():
     with pytest.raises(ValueError):
         preview(source, after=10)
     for bad in [
-        dict(fleet=[]),
-        dict(traffic=[]),
-        dict(version="synthetic/2"),
-        dict(simulation=False),
+        {"fleet": []},
+        {"traffic": []},
+        {"version": "synthetic/2"},
+        {"simulation": False},
     ]:
         with pytest.raises(ValueError):
             preview(ReplaySource(data | bad))
-    data["caller"] = dict(question=result["ask"], answer="yes", human_confirmed=True)
+    data["caller"] = {
+        "question": result["ask"],
+        "answer": "yes",
+        "human_confirmed": True,
+    }
     assert preview(ReplaySource(data))["p"][1] > 0.9
     data["fleet"][0]["age_s"] = 16
     with pytest.raises(ValueError):
