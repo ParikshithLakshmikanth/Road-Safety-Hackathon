@@ -1,5 +1,11 @@
 # OneQuestion build log
 
+## Map and route revision · 26 December 2026
+
+The opening recommendation repeated in 23 of the original 50 cases when measured relative to GPS at metre resolution. The revised survey has 50 distinct road sets and opening paths across 19 district settings. Case S39 initially took a new median shortcut that bypassed its intended decision. Moving the crossing further along the road restored the decision. A first Chrome inspection also found overlapping markers. The revised placement passed a second 50-case mobile sweep. Code revision c9c37d4 passed python run.py full with 125 Python tests, four component tests, 100 Chrome playthroughs, 17 combined database checks and 50 clean-container launches. The native and integration source fingerprints matched. Updated the stress study, benchmarks and [test report](TEST_REPORT.md). The ten-operator target passed. The larger groups exceeded 500 ms. See [load evidence](LOAD.md). External dispatch and live providers remain disabled.
+
+Use http://127.0.0.1:8017 and start a fresh exercise. The prior native process was stopped with the project launcher. The detached Docker demo uses its own history. Chrome verified all 57 launch controls, reload of S21, desktop and phone library filters and preview counts. Container hashes matched the clean build. See [served evidence](served.json) and artifacts/Map-atlas.html. The next validation step is independent field review of the synthetic layouts and caller assumptions before any wider use.
+
 ## Scenario availability investigation · 26 December 2026
 
 The previous foreground server had exited and port 8017 refused connections. With a separate test server stopped after S01 opened, Chrome reproduced the reported S21 failure on POST /api/v1/incidents. See artifacts/before-scenario-outage.png. Revision 1b9af83 adds detached startup, readiness checks, explicit launch retry and recovery from a stale profile. The previous launcher and Compose histories stay separate.

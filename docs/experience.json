@@ -10,6 +10,7 @@
     "compare-Leaflet",
     "moving-MapLibre",
     "compare-MapLibre",
+    "library",
     "osm",
     "policies",
     "heat",
@@ -47,6 +48,6 @@
     "S45",
     "S50"
   ],
-  "expected_disconnect_messages": 7,
+  "expected_disconnect_messages": 6,
   "passed": true
 }

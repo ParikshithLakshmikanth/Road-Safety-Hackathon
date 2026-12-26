@@ -2,6 +2,12 @@
 
 OneQuestion is a local **emergency dispatch simulation** for investigating uncertain road access. Every incident, unit and caller is invented. No dispatch connection exists. Results do not demonstrate clinical benefit, safety, crash frequency or operational readiness.
 
+## Explore the roads
+
+Open **Scenarios** and use the district filter or the road previews. The green dot marks the reported GPS position. Compare the median opening in S02, the riverside crossing in S08, hospital gates in S15, the canal in S21 and the night village in S32. Each new exercise uses its own road geometry. Old incidents keep their saved network for replay. Use **Reset** or start a fresh scenario to load the revised layout.
+
+The [road notes](docs/ROADS.md) describe the 19 synthetic settings and how the 50 opening routes are checked. The separately attributed OSM crossing remains available in the library.
+
 ## Run
 
 **For a demo that stays open after the terminal closes**, start Docker Desktop with Linux containers, then run the following from this repository.

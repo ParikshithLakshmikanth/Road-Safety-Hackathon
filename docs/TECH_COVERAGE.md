@@ -5,7 +5,8 @@ All paths are project-relative. The Python lock is requirements.txt and the UI l
 | Stack or profile | Where used | Verification | Observed boundary |
 |---|---|---|---|
 | React 19, Vite 8, strict TypeScript 5.9, Tailwind 4 | frontend/src/main.tsx, Library.tsx, style.css, vite.config.ts, tsconfig.json | python run.py verify | Production bundle, 4 Vitest tests, guided launches, retry and paired UI passes. TypeScript 7 lacked the code generator API. 5.9 is pinned |
-| Leaflet, React Leaflet | frontend/src/Map.tsx, Corridor.tsx, Analytics.tsx | scripts/browser.py and scripts/experience.py | All named cases use local vector overlays. No tile service |
+| Leaflet, React Leaflet | frontend/src/Map.tsx, Corridor.tsx, Analytics.tsx | scripts/browser.py and scripts/experience.py | Local vector overlays on deterministic district backgrounds |
+| Canvas, SVG, UTM | frontend/src/terrain.ts, placeLabels.ts, Library.tsx, backend/app/simulation/landscapes.py | tests/test_roads.py and scripts/experience.py | 50 distinct opening paths and previews across 19 settings. Roads are simulated. No remote tile requests |
 | MapLibre GL JS | frontend/src/GL.tsx and shared Map.tsx | Same Chrome scripts | All six anchor cases, movement, selection and route update. Worker bundled via Vite. WebGL2 required for this renderer |
 | Python, FastAPI, Pydantic | backend/app/api, schemas, simulation | tests/test_api.py, tests/test_cases.py | Versioned state, typed discovery, capability checks, clock boundaries, atomic recovery claim, immutable closed snapshots. Single API process |
 | REST, JSON, OpenAPI and WebSockets | docs/openapi.json, frontend/src/api.d.ts, domain.ts and main.tsx | scripts/schema.py, generated type comparison, scripts/experience.py | Tested HTTP and revisioned socket sync including restart. Browser tokens limited to the tab session |

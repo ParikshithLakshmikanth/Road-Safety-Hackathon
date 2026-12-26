@@ -23,7 +23,9 @@ I08 | Emergency ambiguity heatmap | analytics, frontend/src/Analytics.tsx | Perf
 
 ## Named exercises
 
-All 50 are implemented via simulation/fixtures.py and the same simulation reducer. Open Scenarios, search for an ID, start the exercise and use its evidence and decision panels. Each row uses tests/test_cases.py::test_F07_replay_and_oracles with the matching ID, scripts/validate.py and scripts/browser.py. S49 and S50 also use tests/test_api.py, scripts/load.py and scripts/experience.py. The simulator uses shared graph primitives and invented observations. These are regression cases, not independent geographic samples.
+All 50 use simulation/fixtures.py, simulation/landscapes.py and the same simulation reducer. For F01 and F03, the revised survey changes actual directed road geometry, including alternative access and recovery links. F06 and F07 expose the 19 settings through a district filter, 50 road previews and interactive maps. The release check requires tests/test_roads.py::test_F07_distinct_geometry and the Chrome library inspection. See [road checks](ROADS.md) for interpretation and replay compatibility.
+
+Open Scenarios, search for an ID, start the exercise and use its evidence and decision panels. Each row uses tests/test_cases.py::test_F07_replay_and_oracles with the matching ID, scripts/validate.py and scripts/browser.py. S49 and S50 also use tests/test_api.py, scripts/load.py and scripts/experience.py. The simulator uses shared graph primitives and invented observations. These are regression cases, not independent geographic samples.
 
 Each row has two verified branches. [SCENARIOS.json](SCENARIOS.json) records outcomes, baseline, hashes and backend, UI, decision, counterfactual and replay status per ID. [browser.json](browser.json) records branch and renderer status. Regenerate detailed commands, actions and recommendations in artifacts/traces with `python run.py cases`. Use `python run.py browser` to require fresh Chrome evidence.
 
