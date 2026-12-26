@@ -35,7 +35,7 @@ The separate ablations choose the fastest direct pair regardless of location evi
 
 ### Timing and reporting
 
-A final approved approach costs 4 s for every method. A commitment below 0.90 posterior or with only one candidate incurs a simulated 30 s review, varied from 0 to 120 s in the sensitivity analysis. Review does not reveal truth. All action times include travel to discovery and the better legal continuation or reassignment from that moment. There is no extra penalty for an incorrect approach.
+A final approved approach costs 4 s for every method. A commitment below 0.90 posterior or with only one candidate incurs a simulated 30 s review, varied from 0 to 120 s in the sensitivity analysis. Review does not reveal truth. All action times include travel to discovery and the better legal continuation or reassignment from that moment. The paired benchmark assumes immediate approval at recovery with unchanged availability across methods. In interactive exercises the clock can accrue additional wait before that approval, and another incident can take a backup. There is no extra penalty for an incorrect approach.
 
 OneQuestion can separately approve the shared prefix for 4 s if the first response fits the usable window, a permitted hold exists and every immediate answer would retain the chosen unit. The unit stays locked. Travel during that first response covers its duration exactly once. The common prefix shifts all remaining costs for the locked unit by the same amount. A second question is stationary. Under this conservative rule a 10 s answer saves 6 s against stationary questioning when the terminal action is unchanged.
 

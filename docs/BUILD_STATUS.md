@@ -1,6 +1,10 @@
 # OneQuestion build log
 
-## Handover · 26 December 2026
+## Follow-up verification · 26 December 2026
+
+Reproduced an 84-second clock step returning a 206.36-second S01 arrival. Changed first arrival to stop for recovery authorisation and recheck competing claims. Added position-preserving speed changes and diversion expiry during movement, terminal snapshot protection and branch-specific question costs. The new fingerprint guard correctly rejected evidence from a run where the code changed mid-test. The complete `python run.py full` command passed in one run against code revision 09b457c. Both native and profile fingerprints match. The local gates include 122 native Python tests, three frontend tests, 100 Chrome branches and 15 combined storage checks. See artifacts/final-full.log and docs/release.json. The source and evidence archives are under artifacts. Next, independently review new road corridors and turn restrictions before a fresh holdout.
+
+## Earlier baseline · 26 December 2026
 
 Native demo and all exercised local profiles passed. Start with `python run.py` and open http://127.0.0.1:8017. Use `python run.py stop` before changing the app profile. See [test report](TEST_REPORT.md) and [release counters](release.json). The final source archive is generated from Git HEAD into artifacts/OneQuestion.zip. The terminal and installed Chrome via Playwright were used directly. No other project was read or reused.
 
