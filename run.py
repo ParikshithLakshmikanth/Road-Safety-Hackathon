@@ -102,6 +102,7 @@ def compose_running():
         capture_output=True,
         text=True,
         timeout=20,
+        check=False,
     )
     return result.returncode == 0 and bool(result.stdout.strip())
 
@@ -211,6 +212,7 @@ def verify():
         cwd=WEB,
     )
     module("pip", "check")
+    module("ruff", "check", "backend", "experiments", "scripts", "tests", "run.py")
     module(
         "pytest",
         "-q",

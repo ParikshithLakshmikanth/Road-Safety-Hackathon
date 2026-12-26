@@ -134,7 +134,13 @@ function TrialList({ path }: { path: string }) {
   const { data, pending } = useReport<Source[]>(path);
   if (!data) return pending;
   return (
-    <div className="oq-table" style={{ maxHeight: 244 }}>
+    <div
+      className="oq-table"
+      style={{ maxHeight: 244 }}
+      tabIndex={0}
+      role="region"
+      aria-label="Synthetic observations in selected cell"
+    >
       <table>
         <caption>{data.length} synthetic observations in this cell</caption>
         <thead>
@@ -439,7 +445,12 @@ function Results({ report }: { report: Report }) {
             Show ablations
           </label>
         </div>
-        <div className="oq-table">
+        <div
+          className="oq-table"
+          tabIndex={0}
+          role="region"
+          aria-label="Paired policy outcomes"
+        >
           <table>
             <thead>
               <tr>

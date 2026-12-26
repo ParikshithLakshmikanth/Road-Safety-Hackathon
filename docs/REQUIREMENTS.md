@@ -8,8 +8,8 @@ ID | Capability | Code | Operator path | Test or evidence | Boundary | Status
 ---|---|---|---|---|---|---
 F01 | Intelligent location ambiguity detection | geospatial, routing | Incident and Scenarios → OSM | roads / F01 | OSM turn data incomplete | Tested
 F02 | Smart ambulance selection | fleet | Response units and Engine | roads / F02, S06 | Synthetic fleet and speeds | Tested
-F03 | Dynamic route optimisation | routing/engine.py, simulation | Incident → network controls | roads / F03, api / F03_expiry, F03_update_after_approval, S13–25 | Position-preserving graph snapshots, scheduled traversal rejected | Tested
-F04 | Intelligent question generation | decision | Decision → Ask the caller | decision / hand_loss, S01–04 | Fixed likelihood model | Tested
+F03 | Dynamic route optimisation | routing/engine.py, simulation | Incident → network controls | roads / F03, api / F03_expiry, F03_update_after_approval, OQ_BUG_002, S13–25 | Position-preserving pre- and post-fork graph snapshots, scheduled traversal rejected | Tested
+F04 | Intelligent question generation | decision | Decision → Ask the caller | decision / hand_loss, OQ_BUG_001, S01–04 | Fixed likelihood model; complete 1-vs-(n-1) partitions for 3+ candidates | Tested
 F05 | Multilingual emergency assistance | multilingual | Caller language selector | api / manual_review_and_language, S35 | Draft scripts, road names preserved | Tested
 F06 | Interactive emergency dashboard | api, frontend/src/main.tsx | Command centre | api, components, experience.json including outage recovery | Single process, no production identity | Tested
 F07 | Emergency simulation engine | simulation, frontend/src/Library.tsx, persistence | Scenarios, [guided S01 and S21 walkthrough](../README.md#try-two-decisions-in-90-seconds), transport and Replay | cases, SCENARIOS.json, api / F07_idempotent_launch, experience.json, container.json | Named cases are known during development. Pending launch retry is scoped to one page | Tested

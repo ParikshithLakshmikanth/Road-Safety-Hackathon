@@ -11,7 +11,7 @@ import uuid
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
-from threading import Lock
+from threading import Lock, local
 from typing import ClassVar
 
 
@@ -46,6 +46,9 @@ class Store:
         self.busy = 0
         self._stats_lock = Lock()
         self._writer = Lock()
+        self._pool_lock = Lock()
+        self._conns: list[sqlite3.Connection] = []
+        self._local = local()
         self._keeper = None
         if self.pg:
             self._dsn = url
@@ -63,6 +66,7 @@ class Store:
                 conn = self._connect()
                 try:
                     conn.execute("PRAGMA journal_mode=WAL")
+                    conn.execute("PRAGMA synchronous=NORMAL")
                 finally:
                     conn.close()
         else:
@@ -85,11 +89,50 @@ class Store:
             isolation_level=None,
         )
         conn.execute("PRAGMA foreign_keys=ON")
+        if not self.memory:
+            conn.execute("PRAGMA synchronous=NORMAL")
         return conn
+
+    def close(self):
+        with self._pool_lock:
+            conns, self._conns = self._conns, []
+        self._local = local()
+        for conn in conns:
+            try:
+                conn.close()
+            except sqlite3.Error:
+                pass
+        if self._keeper is not None:
+            try:
+                self._keeper.close()
+            except sqlite3.Error:
+                pass
+            self._keeper = None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_exc):
+        self.close()
+
+    def __del__(self):
+        if hasattr(self, "_pool_lock"):
+            self.close()
+
+    def _acquire(self):
+        if self.pg:
+            return self._connect(), True
+        conn = getattr(self._local, "conn", None)
+        if conn is None:
+            conn = self._connect()
+            self._local.conn = conn
+            with self._pool_lock:
+                self._conns.append(conn)
+        return conn, False
 
     @contextmanager
     def _tx(self, *, write=False):
-        conn = self._connect()
+        conn, close_after = self._acquire()
         # SQLite can only grant a single writer. Queue local contenders before the
         # database busy handler, which still bounds waits on other processes.
         serialized = not self.pg and (write or self.memory)
@@ -124,7 +167,8 @@ class Store:
         finally:
             if serialized:
                 self._writer.release()
-            conn.close()
+            if close_after:
+                conn.close()
 
     def _migrate(self):
         with self._tx(write=True) as run:
@@ -222,6 +266,20 @@ class Store:
         with self._tx() as run:
             self._auth(run, id, token)
             return self._duplicate(run, id, key, command)
+
+    def prepare(self, id: str, token: str, key: str, command: dict):
+        """Run idempotency check, state read, and scope claims in a single read tx."""
+        with self._tx() as run:
+            _, raw = self._auth(run, id, token)
+            dup = self._duplicate(run, id, key, command)
+            if dup is not None:
+                return dup, None, None
+            state = json.loads(raw)
+            scope = state.get("scope", "default")
+            claims = dict(
+                run("SELECT unit,incident FROM oq_claim WHERE scope=?", (scope,))
+            )
+            return None, state, claims
 
     def claimed(self, scope: str = "default") -> dict[str, str]:
         with self._tx() as run:

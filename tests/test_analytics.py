@@ -182,3 +182,45 @@ def test_I08_contract_disabled_without_governance():
         validate_import([ApprovedCell(**record)])
     row = ApprovedCell(**record)
     assert validate_import([row], approvals=frozenset([row.governance_ref])) == (row,)
+
+
+def test_OQ_BUG_011_paired_blind_continues_with_nonvisual_question(monkeypatch):
+    from backend.app.schemas import Command
+    from backend.app.simulation import create, project, transition
+
+    # Live simulator on S36 after "blind" suppresses landmarks and asks direction
+    live = create("live-s36", "S36", "blind-parity-scope")
+    live0 = project(live)
+    assert live0["decision"]["ask"].startswith("landmark:")
+    live1 = transition(
+        live,
+        Command(
+            revision=0,
+            key="blind-01",
+            kind="answer",
+            question=live0["decision"]["ask"],
+            answer="blind",
+        ),
+    )
+    live_next_q = project(live1)["decision"]["ask"]
+    assert live_next_q and live_next_q.startswith("direction:")
+
+    # Paired simulator must match: blind strips landmarks and asks the same non-visual direction cue
+    state = scene(load("S36")) | {"hold": True}
+    meta = {
+        "truth": "B",
+        "trial": "blind-parity-1",
+        "stale": False,
+        "outage": False,
+        "reliability": 0.94,
+        "duration": 7,
+        "dropped": False,
+    }
+    monkeypatch.setattr(
+        "experiments.paired.respond",
+        lambda _meta, _sites, q: "blind" if q["kind"] == "landmark" else "no",
+    )
+    rows = {r["policy"]: r for r in evaluate(state, meta)}
+    oq = rows["onequestion"]
+    assert oq["questions"] == 2
+    assert f"{live0['decision']['ask']}=blind|{live_next_q}=no|" == oq["caller_log"]

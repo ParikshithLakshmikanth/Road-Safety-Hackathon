@@ -138,9 +138,13 @@ export default function Library({
             onChange={(e) => setExtra({ ...extra, [k]: e.target.value })}
           >
             <option value="">All {k}</option>
-            {[...new Set(items.flatMap((x) => x[k]))].sort().map((v) => (
-              <option key={v}>{v}</option>
-            ))}
+            {[...new Set(items.flatMap((x) => x[k]).filter(Boolean))]
+              .sort()
+              .map((v) => (
+                <option key={v} value={v}>
+                  {v}
+                </option>
+              ))}
           </select>
         ))}
       </div>

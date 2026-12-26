@@ -6,6 +6,7 @@ import json
 import math
 from collections import defaultdict
 from enum import Enum
+from functools import lru_cache
 from io import StringIO
 from pathlib import Path
 
@@ -76,6 +77,12 @@ def aggregate(trials, size, minimum, start, end, scenario):
             }
 
 
+@lru_cache(maxsize=6)
+def _load_trials(path_str: str, mtime_ns: int):
+    with gzip.open(path_str, "rt", encoding="utf8") as handle:
+        return json.load(handle)
+
+
 @router.get("/heat/{study}")
 def heat(
     study: Study,
@@ -91,8 +98,7 @@ def heat(
     path = REPORTS / f"{study.value}.points.json.gz"
     if not path.exists():
         raise HTTPException(503, "Run the local synthetic evaluation first")
-    with gzip.open(path, "rt", encoding="utf8") as handle:
-        trials = json.load(handle)
+    trials = _load_trials(str(path), path.stat().st_mtime_ns)
     result = []
     for point in aggregate(trials, size, minimum, start, end, scenario):
         if cell:

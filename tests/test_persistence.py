@@ -204,3 +204,21 @@ def test_sqlite_upgrade(tmp_path):
         assert run("SELECT incident FROM oq_incident").fetchone()[0] == "old"
         with pytest.raises(sqlite3.IntegrityError):
             run("INSERT INTO oq_claim VALUES('missing','group','unit')")
+    db.close()
+
+
+def test_prepare_single_read_tx(db_url):
+    db = Store(db_url)
+    try:
+        db.create("a", "tok-a", {"id": "a", "revision": 0, "scope": "s1"})
+        db.create("b", "tok-b", {"id": "b", "revision": 0, "scope": "s1"})
+        db.save("b", "tok-b", 0, "k-b", {"kind": "approve"}, {"id": "b", "revision": 1, "scope": "s1"}, "MED-01", "s1")
+        dup, state, claims = db.prepare("a", "tok-a", "k-a", {"kind": "approve"})
+        assert dup is None
+        assert state["id"] == "a"
+        assert claims == {"MED-01": "b"}
+        db.save("a", "tok-a", 0, "k-a", {"kind": "approve"}, {"id": "a", "revision": 1, "scope": "s1"}, "MED-02", "s1")
+        dup2, state2, claims2 = db.prepare("a", "tok-a", "k-a", {"kind": "approve"})
+        assert dup2["revision"] == 1 and state2 is None and claims2 is None
+    finally:
+        db.close()

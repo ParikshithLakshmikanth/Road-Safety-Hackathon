@@ -41,6 +41,8 @@ import {
   labels,
   colors,
   pct,
+  riskSummary,
+  shouldPauseAutoplay,
   stamp,
 } from "./domain";
 import RoadMap from "./Map";
@@ -78,6 +80,7 @@ function App() {
   function accept(snap: Snap) {
     if (active.current !== snap.id) return;
     revision.current = Math.max(revision.current, snap.revision);
+    if (shouldPauseAutoplay(snap)) run(false);
     set((prev) => newer(prev, snap));
   }
   function attach(r: Ref, snap: Snap) {
@@ -261,14 +264,21 @@ function App() {
     }
   };
   useEffect(() => {
-    if (play && !busy && online) {
+    if (
+      play &&
+      !busy &&
+      online &&
+      s &&
+      !shouldPauseAutoplay(s) &&
+      page !== 3
+    ) {
       const id = setTimeout(
         () => send("tick", { seconds: speed, value: "auto", source: clock }),
         1000,
       );
       return () => clearTimeout(id);
     }
-  }, [s, play, speed, busy, online]);
+  }, [s, play, speed, busy, online, page]);
   async function replay(n: number) {
     if (!ref) return;
     try {
@@ -777,16 +787,7 @@ function App() {
                               onClick={() => open("Compare")}
                             >
                               <TriangleAlert size={15} />
-                              Wrong approach · up to +
-                              {time(
-                                Math.max(
-                                  ...Object.values(best.outcomes).map(
-                                    (x) =>
-                                      (x.seconds ?? best.seconds) -
-                                      best.seconds,
-                                  ),
-                                ),
-                              )}
+                              {riskSummary(best)}
                               <ArrowRight size={15} />
                             </button>
                           )}

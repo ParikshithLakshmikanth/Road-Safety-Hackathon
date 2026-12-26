@@ -26,7 +26,9 @@ export default function GL({
   fail: () => void;
 }) {
   const div = useRef<HTMLDivElement>(null),
+    selectRef = useRef(select),
     [map, setMap] = useState<VectorMap>();
+  selectRef.current = select;
   useEffect(() => {
     let m: VectorMap;
     try {
@@ -140,10 +142,10 @@ export default function GL({
       el.innerHTML = m.html;
       el.title = m.tag;
       if (m.index >= 0) {
-        el.onclick = () => select(m.index);
+        el.onclick = () => selectRef.current(m.index);
         el.tabIndex = 0;
         el.onkeydown = (e) => {
-          if (e.key === "Enter") select(m.index);
+          if (e.key === "Enter") selectRef.current(m.index);
         };
       }
       return new Marker({ element: el }).setLngLat(ll(m.point)).addTo(map);
@@ -162,6 +164,6 @@ export default function GL({
       map.off("resize", place);
       marks.forEach((m) => m.remove());
     };
-  }, [map, data, select]);
+  }, [map, data]);
   return <div ref={div} style={{ height: "100%" }} />;
 }

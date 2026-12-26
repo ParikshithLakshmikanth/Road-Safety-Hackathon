@@ -39,25 +39,36 @@ def common(routes):
     return result
 
 
-def window(scene, best):
+def window(scene, best, belief=None):
     unit = scene["actions"][best]["unit"] if best is not None else None
-    paths = [a["edges"] for a in scene["actions"] if a["unit"] == unit]
+    candidates = scene["candidates"]
+    if belief is not None and len(belief) == len(candidates):
+        active_sites = {
+            c["id"] for c, prob in zip(candidates, belief, strict=True) if prob > 0
+        }
+    else:
+        active_sites = {c["id"] for c in candidates}
+    paths = [
+        a["edges"]
+        for a in scene["actions"]
+        if a["unit"] == unit and a["site"] in active_sites
+    ]
     edges = (
         common(paths)
-        if len(paths) > 1 and len(paths) == len(scene["candidates"])
+        if len(paths) > 1 and len(paths) == len(active_sites)
         else []
     )
     seconds = sum(e["seconds"] for e in edges)
     usable = max(0, seconds / 1.2 - 5)
     allowed = bool(usable and scene.get("hold") and not scene.get("stale"))
-    return dict(
-        unit=unit,
-        edges=edges,
-        seconds=seconds,
-        usable=usable,
-        allowed=allowed,
-        checkpoint=any(len(edges) == len(path) for path in paths) and bool(edges),
-        reason="Telemetry stale"
+    return {
+        "unit": unit,
+        "edges": edges,
+        "seconds": seconds,
+        "usable": usable,
+        "allowed": allowed,
+        "checkpoint": any(len(edges) == len(path) for path in paths) and bool(edges),
+        "reason": "Telemetry stale"
         if scene.get("stale")
         else "Routes split immediately or lack coverage"
         if not seconds
@@ -66,7 +77,7 @@ def window(scene, best):
         else "Insufficient margin"
         if not usable
         else "Approved holding zone available",
-    )
+    }
 
 
 def generate(scene, reliability, duration):
@@ -79,20 +90,20 @@ def generate(scene, reliability, duration):
         r = 0.5 + (reliability - 0.5) * quality
         signal = 0.9 * quality
         y = [signal * (r if m else 1 - r) for m in mask]
-        like = dict(yes=y, no=[signal - v for v in y])
+        like = {"yes": y, "no": [signal - v for v in y]}
         for k, f in zip(ANSWERS[2:], (0.45, 0.2, 0.08, 0.22, 0.05)):
             like[k] = [(1 - signal) * f] * len(c)
         qs.append(
-            dict(
-                id=kind + ":" + str(title),
-                kind=kind,
-                label=str(title),
-                partition=[x["id"] for x, m in zip(c, mask) if m],
-                reliability=r,
-                quality=quality,
-                duration=duration + extra,
-                likelihood=like,
-            )
+            {
+                "id": kind + ":" + str(title),
+                "kind": kind,
+                "label": str(title),
+                "partition": [x["id"] for x, m in zip(c, mask) if m],
+                "reliability": r,
+                "quality": quality,
+                "duration": duration + extra,
+                "likelihood": like,
+            }
         )
 
     levels = [x.get("level") for x in c]
@@ -107,7 +118,8 @@ def generate(scene, reliability, duration):
     add("service", ["service" in x["name"].lower() for x in c], "service")
     directions = [x.get("direction") for x in c]
     if all(directions) and "unknown" not in directions:
-        for d in sorted(set(directions))[:-1]:
+        unique_dirs = sorted(set(directions))
+        for d in unique_dirs[:1] if len(unique_dirs) == 2 else unique_dirs:
             add("direction", [x == d for x in directions], d, 0.88, 1)
     ranks = []
     for m in scene.get("landmarks", []):
@@ -131,7 +143,7 @@ def generate(scene, reliability, duration):
     for score, name, site in sorted(set(ranks), reverse=True):
         add("landmark", [x["id"] == site for x in c], name, score)
     if not qs:
-        for x in c[:-1]:
+        for x in c[:1] if len(c) == 2 else c:
             add("road", [s == x for s in c], x["name"], 0.76, 2)
     return qs
 
@@ -169,7 +181,7 @@ def plan(
         scene.get(k) for k in ("stale", "offsite", "missed", "conflict")
     )
     pool = [q for q in generate(scene, reliability, duration) if q["id"] not in asked]
-    win = window(scene, best)
+    win = window(scene, best, p)
     credit = (
         min(win["usable"], max(0, scene.get("approved_remaining", 0)))
         if win["allowed"] and not escalate
@@ -244,15 +256,15 @@ def plan(
     ask = questions[0]["id"] if reason == "Positive expected time saving" else None
     if escalate:
         win["allowed"] = False
-    return dict(
-        p=p,
-        best=best,
-        loss=risk,
-        losses=[float(x) if np.isfinite(x) else None for x in loss],
-        questions=questions,
-        ask=ask,
-        reason=reason,
-        escalate=escalate,
-        window=win,
-        entropy=entropy(p),
-    )
+    return {
+        "p": p,
+        "best": best,
+        "loss": risk,
+        "losses": [float(x) if np.isfinite(x) else None for x in loss],
+        "questions": questions,
+        "ask": ask,
+        "reason": reason,
+        "escalate": escalate,
+        "window": win,
+        "entropy": entropy(p),
+    }

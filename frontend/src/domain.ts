@@ -46,6 +46,17 @@ export const time = (s?: number | null) =>
       ? Math.floor(Math.round(s) / 60) + "m " + (Math.round(s) % 60) + "s"
       : Math.round(s) + "s";
 export const pct = (n: number) => Math.round(n * 100) + "%";
+export function riskSummary(best: T["Action"]) {
+  const outcomes = Object.values(best.outcomes);
+  if (outcomes.some((x) => x.seconds == null)) {
+    return "Wrong approach · unreachable recovery";
+  }
+  const worst = Math.max(
+    0,
+    ...outcomes.map((x) => (x.seconds as number) - best.seconds),
+  );
+  return "Wrong approach · up to +" + time(worst);
+}
 export class RequestError extends Error {
   constructor(
     public status: number,
@@ -105,4 +116,10 @@ export async function api<A>(
 export function newer(old: Snap | undefined, s: Snap) {
   if (s.v !== 1) throw Error("Incompatible server");
   return !old || old.id !== s.id || s.revision >= old.revision ? s : old;
+}
+export function shouldPauseAutoplay(snap: Snap) {
+  return (
+    snap.stale ||
+    ["complete", "escalated", "hold", "discovered"].includes(snap.phase)
+  );
 }
