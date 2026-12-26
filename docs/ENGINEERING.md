@@ -51,7 +51,13 @@ The service publishes [OpenAPI](openapi.json) and exposes interactive documentat
 {"scenario":"S01","scope":"training-workspace-417"}
 ```
 
-The response contains state and an opaque token. Keep it in the simulation tab. Send the raw token as Authorization on GET and POST /api/v1/incidents/{id}. For example, given revision zero and the original deck question, POST the following.
+The response contains state and an opaque token. Keep it in the simulation tab. Send the raw token as Authorization on GET and POST /api/v1/incidents/{id}.
+
+Creation supports an optional launch capability in the Authorization header. The browser generates a fresh 64-character hexadecimal secret per launch and keeps it in memory until the launch succeeds. The API derives a stable incident ID with a domain-separated digest. The store checks ownership and the original scenario and scope inside its write transaction. Concurrent copies and explicit retries with that capability return the current incident and emit exactly one creation event. A different scenario or scope conflicts. Never include the capability in a URL, log or screenshot. Requests without a launch capability still receive a server-issued token. A full page reload discards unacknowledged launch keys. There is no automatic replay of approvals or answers.
+
+The page keeps a saved reference for acknowledged incidents in session storage. After a profile change, the new database may reject that reference. The library then offers a new exercise without silently starting S01. The previous profile retains its own data. Reconnection requires a successful snapshot before the client enables live controls.
+
+Given revision zero and the original deck question, POST the following.
 
 ```json
 {"v":1,"revision":0,"key":"example-answer-417","kind":"answer","question":"deck:1","answer":"yes"}

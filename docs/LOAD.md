@@ -14,10 +14,10 @@ The repeat reached these warm answer latencies on Windows, 16 logical processors
 
 Operators | p50 ms | p95 ms | p99 ms | Successful requests/s | Acknowledgements
 ---|---|---|---|---|---
-1 | 10.86 | 11.98 | 11.98 | 96.58 | 17
-10 | 242.84 | 311.04 | 358.15 | 55.85 | 170
-25 | 634.64 | 718.15 | 735.45 | 59.67 | 425
-50 | 1086.24 | 1386.65 | 1541.82 | 58.95 | 850
+1 | 11.12 | 12.01 | 12.01 | 96.18 | 17
+10 | 178.64 | 285.41 | 313.13 | 67.73 | 170
+25 | 505.67 | 608.48 | 624.76 | 69.32 | 425
+50 | 970.59 | 1139.52 | 1185.69 | 68.06 | 850
 
 No HTTP errors were observed at these levels in the repeat. The ten-operator p95 met the 500 ms engineering goal. Both larger groups exceeded it. Throughput flattened while contention rose. Consider a PostGIS write benchmark and a shared event coordinator before targeting sustained concurrency above ten operators or scaling beyond one process. The measured limit is a load point, not a supported production capacity.
 

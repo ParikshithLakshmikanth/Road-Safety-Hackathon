@@ -9,8 +9,8 @@ F02 | Smart ambulance selection | fleet | Response units and Engine | roads / F0
 F03 | Dynamic route optimisation | routing/engine.py, simulation | Incident → network controls | roads / F03, api / F03_expiry, F03_update_after_approval, S13–25 | Position-preserving graph snapshots, scheduled traversal rejected | Tested
 F04 | Intelligent question generation | decision | Decision → Ask the caller | decision / hand_loss, S01–04 | Fixed likelihood model | Tested
 F05 | Multilingual emergency assistance | multilingual | Caller language selector | api / manual_review_and_language, S35 | Draft scripts, road names preserved | Tested
-F06 | Interactive emergency dashboard | api, frontend/src/main.tsx | Command centre | api, components, experience.json | Single process, no production identity | Tested
-F07 | Emergency simulation engine | simulation | Scenarios, transport and Replay | cases, SCENARIOS.json | Named cases are known during development | Tested
+F06 | Interactive emergency dashboard | api, frontend/src/main.tsx | Command centre | api, components, experience.json including outage recovery | Single process, no production identity | Tested
+F07 | Emergency simulation engine | simulation, frontend/src/Library.tsx, persistence | Scenarios, Guided demo, transport and Replay | cases, SCENARIOS.json, api / F07_idempotent_launch, experience.json, container.json | Named cases are known during development. Pending launch retry is scoped to one page | Tested
 F08 | Performance analytics | analytics, experiments | Performance | analytics / F08, experiments/reports | Synthetic holdout reused after importer changes | Tested
 I01 | Cost-aware location disambiguation | decision, fleet | S22 → Engine | roads / I01_hand_cost_matrix | Travel time is the only utility | Tested
 I02 | Minimum-question decision engine | decision | Engine → Lookahead | decision, analytics / exact_tree, S21 | Finite tree under fixed likelihoods | Tested

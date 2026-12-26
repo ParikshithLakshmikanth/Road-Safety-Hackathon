@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-26T03:52:15.158415+00:00",
+  "utc": "2026-12-26T04:24:02.876688+00:00",
   "simulation": true,
   "quick": false,
   "target_ms": 500,
@@ -8,7 +8,7 @@
   "ram_mib": 15658,
   "os": "Windows-11-10.0.26300-SP0",
   "python": "3.15.3",
-  "backend_sha256": "7317d548949edfa0759dab7e7470694bab7d435631ab17298e80337fec3051fd",
+  "backend_sha256": "e0c6099357f8976d5b3ea215116f6af4bf0cfa41fcf3125c6f88460b7d4d0321",
   "graphs": {
     "S01": {
       "nodes": 7,
@@ -46,7 +46,7 @@
       "operators": 1,
       "rounds": 8,
       "pace_s": 0,
-      "startup_ms": 1234.16,
+      "startup_ms": 1225.85,
       "duration_s": 0.26,
       "attempts": {
         "cold_create": 1,
@@ -56,44 +56,44 @@
       },
       "errors": {},
       "http_error_rate": 0.0,
-      "success_rps": 96.58,
+      "success_rps": 96.18,
       "ws_events": 32,
       "latency_ms": {
         "cold_create": {
           "n": 1,
-          "p50": 22.25,
-          "p95": 22.25,
-          "p99": 22.25
+          "p50": 26.87,
+          "p95": 26.87,
+          "p99": 26.87
         },
         "routes": {
           "n": 8,
-          "p50": 4.92,
-          "p95": 5.69,
-          "p99": 5.69
+          "p50": 5.07,
+          "p95": 6.44,
+          "p99": 6.44
         },
         "answer": {
           "n": 8,
-          "p50": 10.86,
-          "p95": 11.98,
-          "p99": 11.98
+          "p50": 11.12,
+          "p95": 12.01,
+          "p99": 12.01
         },
         "fanout": {
           "n": 16,
-          "p50": 11.26,
-          "p95": 15.43,
-          "p99": 15.43
+          "p50": 11.2,
+          "p95": 12.28,
+          "p99": 12.28
         },
         "reset": {
           "n": 8,
-          "p50": 11.31,
-          "p95": 15.35,
-          "p99": 15.35
+          "p50": 10.97,
+          "p95": 12.21,
+          "p99": 12.21
         }
       },
       "warm_target": true,
-      "cpu_pct": 60.4,
-      "peak_rss_mib": 102.2,
-      "min_available_mib": 2162,
+      "cpu_pct": 90.2,
+      "peak_rss_mib": 102.3,
+      "min_available_mib": 3166,
       "metrics": {
         "inflight": 1,
         "errors": 0,
@@ -106,7 +106,7 @@
           "maxsize": 160,
           "currsize": 1
         },
-        "p95_ms": 13.369799999054521,
+        "p95_ms": 9.983800002373755,
         "sockets": 0
       },
       "concurrent_background_trials": 0,
@@ -120,8 +120,8 @@
       "operators": 10,
       "rounds": 8,
       "pace_s": 0,
-      "startup_ms": 1122.84,
-      "duration_s": 4.48,
+      "startup_ms": 1120.81,
+      "duration_s": 3.69,
       "attempts": {
         "cold_create": 10,
         "routes": 80,
@@ -130,44 +130,44 @@
       },
       "errors": {},
       "http_error_rate": 0.0,
-      "success_rps": 55.85,
+      "success_rps": 67.73,
       "ws_events": 320,
       "latency_ms": {
         "cold_create": {
           "n": 10,
-          "p50": 164.73,
-          "p95": 334.23,
-          "p99": 334.23
+          "p50": 146.49,
+          "p95": 245.92,
+          "p99": 245.92
         },
         "routes": {
           "n": 80,
-          "p50": 39.2,
-          "p95": 81.26,
-          "p99": 110.09
+          "p50": 25.89,
+          "p95": 54.23,
+          "p99": 79.86
         },
         "answer": {
           "n": 80,
-          "p50": 242.84,
-          "p95": 311.04,
-          "p99": 358.15
+          "p50": 178.64,
+          "p95": 285.41,
+          "p99": 313.13
         },
         "fanout": {
           "n": 160,
-          "p50": 239.45,
-          "p95": 311.13,
-          "p99": 358.23
+          "p50": 184.65,
+          "p95": 285.49,
+          "p99": 305.61
         },
         "reset": {
           "n": 80,
-          "p50": 233.86,
-          "p95": 310.17,
-          "p99": 364.37
+          "p50": 186.84,
+          "p95": 280.71,
+          "p99": 305.51
         }
       },
       "warm_target": true,
-      "cpu_pct": 45.7,
-      "peak_rss_mib": 113.4,
-      "min_available_mib": 2113,
+      "cpu_pct": 50.0,
+      "peak_rss_mib": 114.5,
+      "min_available_mib": 3104,
       "metrics": {
         "inflight": 1,
         "errors": 0,
@@ -175,12 +175,12 @@
         "expansions": 9800,
         "contention": 169,
         "cache": {
-          "hits": 404,
-          "misses": 6,
+          "hits": 400,
+          "misses": 10,
           "maxsize": 160,
           "currsize": 4
         },
-        "p95_ms": 306.96390000230167,
+        "p95_ms": 275.93049999995856,
         "sockets": 0
       },
       "concurrent_background_trials": 0,
@@ -194,8 +194,8 @@
       "operators": 25,
       "rounds": 8,
       "pace_s": 0,
-      "startup_ms": 1121.86,
-      "duration_s": 10.47,
+      "startup_ms": 1128.45,
+      "duration_s": 9.02,
       "attempts": {
         "cold_create": 25,
         "routes": 200,
@@ -204,57 +204,57 @@
       },
       "errors": {},
       "http_error_rate": 0.0,
-      "success_rps": 59.67,
+      "success_rps": 69.32,
       "ws_events": 800,
       "latency_ms": {
         "cold_create": {
           "n": 25,
-          "p50": 330.54,
-          "p95": 661.62,
-          "p99": 719.93
+          "p50": 410.85,
+          "p95": 683.4,
+          "p99": 720.42
         },
         "routes": {
           "n": 200,
-          "p50": 39.1,
-          "p95": 76.67,
-          "p99": 83.57
+          "p50": 27.47,
+          "p95": 68.12,
+          "p99": 80.59
         },
         "answer": {
           "n": 200,
-          "p50": 634.64,
-          "p95": 718.15,
-          "p99": 735.45
+          "p50": 505.67,
+          "p95": 608.48,
+          "p99": 624.76
         },
         "fanout": {
           "n": 400,
-          "p50": 610.67,
-          "p95": 715.62,
-          "p99": 739.16
+          "p50": 503.66,
+          "p95": 600.22,
+          "p99": 621.6
         },
         "reset": {
           "n": 200,
-          "p50": 568.46,
-          "p95": 711.79,
-          "p99": 739.08
+          "p50": 502.87,
+          "p95": 591.29,
+          "p99": 603.51
         }
       },
       "warm_target": false,
-      "cpu_pct": 43.1,
-      "peak_rss_mib": 132.2,
-      "min_available_mib": 2088,
+      "cpu_pct": 54.4,
+      "peak_rss_mib": 133.3,
+      "min_available_mib": 3087,
       "metrics": {
         "inflight": 1,
         "errors": 0,
         "requests": 626,
         "expansions": 24350,
-        "contention": 425,
+        "contention": 427,
         "cache": {
-          "hits": 1005,
-          "misses": 20,
+          "hits": 1000,
+          "misses": 25,
           "maxsize": 160,
           "currsize": 4
         },
-        "p95_ms": 701.69299999543,
+        "p95_ms": 590.7714999993914,
         "sockets": 0
       },
       "concurrent_background_trials": 0,
@@ -268,8 +268,8 @@
       "operators": 50,
       "rounds": 8,
       "pace_s": 0,
-      "startup_ms": 1126.67,
-      "duration_s": 21.2,
+      "startup_ms": 1128.59,
+      "duration_s": 18.37,
       "attempts": {
         "cold_create": 50,
         "routes": 400,
@@ -278,44 +278,44 @@
       },
       "errors": {},
       "http_error_rate": 0.0,
-      "success_rps": 58.95,
+      "success_rps": 68.06,
       "ws_events": 1600,
       "latency_ms": {
         "cold_create": {
           "n": 50,
-          "p50": 753.11,
-          "p95": 1316.9,
-          "p99": 1351.22
+          "p50": 672.6,
+          "p95": 1316.57,
+          "p99": 1358.73
         },
         "routes": {
           "n": 400,
-          "p50": 246.21,
-          "p95": 434.43,
-          "p99": 512.5
+          "p50": 209.34,
+          "p95": 321.41,
+          "p99": 369.75
         },
         "answer": {
           "n": 400,
-          "p50": 1086.24,
-          "p95": 1386.65,
-          "p99": 1541.82
+          "p50": 970.59,
+          "p95": 1139.52,
+          "p99": 1185.69
         },
         "fanout": {
           "n": 800,
-          "p50": 1116.84,
-          "p95": 1478.85,
-          "p99": 1606.08
+          "p50": 959.19,
+          "p95": 1148.38,
+          "p99": 1184.28
         },
         "reset": {
           "n": 400,
-          "p50": 1139.33,
-          "p95": 1516.92,
-          "p99": 1636.92
+          "p50": 945.49,
+          "p95": 1151.42,
+          "p99": 1164.46
         }
       },
       "warm_target": false,
-      "cpu_pct": 47.6,
-      "peak_rss_mib": 159.2,
-      "min_available_mib": 2012,
+      "cpu_pct": 47.9,
+      "peak_rss_mib": 158.9,
+      "min_available_mib": 3050,
       "metrics": {
         "inflight": 1,
         "errors": 0,
@@ -323,12 +323,12 @@
         "expansions": 48800,
         "contention": 864,
         "cache": {
-          "hits": 2011,
-          "misses": 39,
+          "hits": 2012,
+          "misses": 38,
           "maxsize": 160,
           "currsize": 4
         },
-        "p95_ms": 1338.5441999998875,
+        "p95_ms": 1136.4489999978105,
         "sockets": 0
       },
       "concurrent_background_trials": 0,
@@ -343,8 +343,8 @@
     "operators": 4,
     "rounds": 240,
     "pace_s": 0.25,
-    "startup_ms": 1135.01,
-    "duration_s": 73.66,
+    "startup_ms": 1132.64,
+    "duration_s": 72.78,
     "attempts": {
       "cold_create": 4,
       "routes": 960,
@@ -353,57 +353,57 @@
     },
     "errors": {},
     "http_error_rate": 0.0,
-    "success_rps": 39.15,
+    "success_rps": 39.63,
     "ws_events": 3840,
     "latency_ms": {
       "cold_create": {
         "n": 4,
-        "p50": 47.94,
-        "p95": 98.7,
-        "p99": 98.7
+        "p50": 76.41,
+        "p95": 95.29,
+        "p99": 95.29
       },
       "routes": {
         "n": 960,
-        "p50": 8.67,
-        "p95": 27.8,
-        "p99": 54.13
+        "p50": 8.61,
+        "p95": 25.85,
+        "p99": 48.53
       },
       "answer": {
         "n": 960,
-        "p50": 11.58,
-        "p95": 55.56,
-        "p99": 77.75
+        "p50": 11.4,
+        "p95": 47.45,
+        "p99": 68.23
       },
       "fanout": {
         "n": 1920,
-        "p50": 11.83,
-        "p95": 58.27,
-        "p99": 83.73
+        "p50": 11.71,
+        "p95": 50.18,
+        "p99": 75.12
       },
       "reset": {
         "n": 960,
-        "p50": 11.88,
-        "p95": 61.26,
-        "p99": 87.53
+        "p50": 11.81,
+        "p95": 52.9,
+        "p99": 78.0
       }
     },
     "warm_target": true,
-    "cpu_pct": 25.4,
-    "peak_rss_mib": 106.9,
-    "min_available_mib": 2025,
+    "cpu_pct": 25.3,
+    "peak_rss_mib": 106.5,
+    "min_available_mib": 2997,
     "metrics": {
       "inflight": 1,
       "errors": 0,
       "requests": 2885,
       "expansions": 112476,
-      "contention": 177,
+      "contention": 203,
       "cache": {
         "hits": 4800,
         "misses": 4,
         "maxsize": 160,
         "currsize": 4
       },
-      "p95_ms": 47.5360999989789,
+      "p95_ms": 43.055500005721115,
       "sockets": 0
     },
     "concurrent_background_trials": 500,
@@ -421,7 +421,7 @@
       "claimed": "MED-01"
     },
     "S50": {
-      "restart_ms": 1145.61,
+      "restart_ms": 1121.89,
       "subscribers": 2,
       "replay": true,
       "duplicate_replayed": true,

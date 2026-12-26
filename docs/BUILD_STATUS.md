@@ -1,5 +1,11 @@
 # OneQuestion build log
 
+## Scenario availability investigation · 26 December 2026
+
+The previous foreground server had exited and port 8017 refused connections. With a separate test server stopped after S01 opened, Chrome reproduced the reported S21 failure on POST /api/v1/incidents. See artifacts/before-scenario-outage.png. Revision 1b9af83 adds detached startup, readiness checks, explicit launch retry and recovery from a stale profile. The previous launcher and Compose histories stay separate.
+
+Use `python run.py start` for the persistent demo and `python run.py stop` for shutdown. The foreground option `python run.py` requires an open terminal. The updated app is served at http://127.0.0.1:8017. The direct [Chrome handover check](served.json) covered 57 distinct launches, completed S21, and restored the completed record after a reload. The separate native run passed 124 Python tests, 4 frontend tests and 100 paired Chrome playthroughs. The full `python run.py full` command passed against the same source revision, including 17 dual-database checks and all 50 clean-container launches. See artifacts/switch-full.log, [measurements](LOAD.md) and [release status](release.json). The source archive and local evidence archive are under artifacts. Next, test independently reviewed corridors with new ground truth. Keep cloud and dispatch connections disabled.
+
 ## Follow-up verification · 26 December 2026
 
 Reproduced an 84-second clock step returning a 206.36-second S01 arrival. Changed first arrival to stop for recovery authorisation and recheck competing claims. Added position-preserving speed changes and diversion expiry during movement, terminal snapshot protection and branch-specific question costs. The new fingerprint guard correctly rejected evidence from a run where the code changed mid-test. The complete `python run.py full` command passed in one run against code revision 09b457c. Both native and profile fingerprints match. The local gates include 122 native Python tests, three frontend tests, 100 Chrome branches and 15 combined storage checks. See artifacts/final-full.log and docs/release.json. The source and evidence archives are under artifacts. Next, independently review new road corridors and turn restrictions before a fresh holdout.

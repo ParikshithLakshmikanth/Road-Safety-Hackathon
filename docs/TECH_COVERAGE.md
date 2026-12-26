@@ -4,7 +4,7 @@ All paths are project-relative. The Python lock is requirements.txt and the UI l
 
 | Stack or profile | Where used | Verification | Observed boundary |
 |---|---|---|---|
-| React 19, Vite 8, strict TypeScript 5.9, Tailwind 4 | frontend/src/main.tsx, style.css, vite.config.ts, tsconfig.json | python run.py verify | Production bundle, 3 Vitest tests and paired UI passes. TypeScript 7 lacked the code generator API. 5.9 is pinned |
+| React 19, Vite 8, strict TypeScript 5.9, Tailwind 4 | frontend/src/main.tsx, Library.tsx, style.css, vite.config.ts, tsconfig.json | python run.py verify | Production bundle, 4 Vitest tests, guided launches, retry and paired UI passes. TypeScript 7 lacked the code generator API. 5.9 is pinned |
 | Leaflet, React Leaflet | frontend/src/Map.tsx, Corridor.tsx, Analytics.tsx | scripts/browser.py and scripts/experience.py | All named cases use local vector overlays. No tile service |
 | MapLibre GL JS | frontend/src/GL.tsx and shared Map.tsx | Same Chrome scripts | All six anchor cases, movement, selection and route update. Worker bundled via Vite. WebGL2 required for this renderer |
 | Python, FastAPI, Pydantic | backend/app/api, schemas, simulation | tests/test_api.py, tests/test_cases.py | Versioned state, typed discovery, capability checks, clock boundaries, atomic recovery claim, immutable closed snapshots. Single API process |
@@ -18,7 +18,7 @@ All paths are project-relative. The Python lock is requirements.txt and the UI l
 | SQLite | backend/app/persistence, 001.sql, 002.sqlite.sql | tests/test_persistence.py, scripts/load.py | Migrations, writer lock, backup, recovery, contention and optimistic concurrency |
 | PostgreSQL with PostGIS | backend/app/persistence/profile.py, 002.postgres.sql, init.sql | python -m backend.app.persistence.profile verify | 15 combined profile tests including geographic round trips, claims and restart. Container on loopback |
 | Pytest, Hypothesis, Vitest, Testing Library, Playwright, axe | tests, frontend/src/app.test.tsx, scripts/browser.py, scripts/experience.py | python run.py verify | Backend and frontend results in release.json. WCAG rule scan covers the command screen only |
-| Docker, Docker Compose | Dockerfile, compose.yaml, scripts/container_smoke.py | python run.py profiles following verify | Digest-pinned base images, health checks, disposable clean Linux startup. Profiles require Docker and public downloads on first use |
+| Docker, Docker Compose | Dockerfile, compose.yaml, run.py, scripts/container_smoke.py | python run.py start and python run.py full | Detached demo with readiness check, digest-pinned base images, disposable clean Linux startup and 50 individual case launches. Docker and public downloads needed on first use |
 | Git, GitHub, GitHub Actions | .gitignore, .gitattributes, .github/workflows/verify.yml | python scripts/check_source.py, npm audit in frontend | Local Git and scan run. No remote or hosted workflow result |
 | Google Chrome, Antigravity | scripts/browser.py, scripts/experience.py, same workspace files | docs/browser.json and docs/experience.json | Chrome 159 via isolated Playwright. No Antigravity control interface or CLI found. Edits and diagnostics via project terminal |
 | GPT-6, Astra Pro, DeepSeek, OpenRouter, Gemini, Vertex AI, Qwen | backend/app/integrations/models.py | tests/test_integrations.py | Provider transport doubles only. Astra Pro identity unavailable. No paid or live account activity |

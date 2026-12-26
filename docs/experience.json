@@ -13,7 +13,8 @@
     "osm",
     "policies",
     "heat",
-    "disconnected"
+    "disconnected",
+    "scenario-offline"
   ],
   "languages": [
     "or",
@@ -25,7 +26,10 @@
     "refresh",
     "stale broadcast",
     "two-client restart",
-    "slow duplicate click"
+    "slow duplicate click",
+    "guided launch after outage",
+    "lost launch acknowledgement",
+    "profile change"
   ],
   "maps": [
     "Leaflet",
@@ -34,6 +38,15 @@
   "browser": "159.0.8154.113",
   "axe": [],
   "osm": true,
-  "expected_disconnect_messages": 1,
+  "guided": [
+    "S01",
+    "S02",
+    "S06",
+    "S21",
+    "S22",
+    "S45",
+    "S50"
+  ],
+  "expected_disconnect_messages": 7,
   "passed": true
 }
