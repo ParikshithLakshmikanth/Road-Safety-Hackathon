@@ -222,3 +222,209 @@ def test_prepare_single_read_tx(db_url):
         assert dup2["revision"] == 1 and state2 is None and claims2 is None
     finally:
         db.close()
+
+
+def test_sqlite_thread_local_reuse_and_cross_thread_close(tmp_path):
+    import threading
+
+    db_path = tmp_path / "reuse.db"
+    store = Store(f"sqlite:///{db_path}")
+    seen_per_thread: dict[int, list[int]] = {}
+    lock = threading.Lock()
+
+    def worker(i):
+        tid = threading.get_ident()
+        iid = f"inc-{i}"
+        store.create(iid, f"tok-{i}", {"id": iid, "revision": 0, "scope": "s"})
+        c1 = id(store._local.conn)
+        assert store.get(iid, f"tok-{i}")["id"] == iid
+        c2 = id(store._local.conn)
+        store.save(
+            iid,
+            f"tok-{i}",
+            0,
+            f"k-{i}",
+            {"kind": "tick"},
+            {"id": iid, "revision": 1, "scope": "s"},
+        )
+        c3 = id(store._local.conn)
+        with lock:
+            seen_per_thread.setdefault(tid, []).extend([c1, c2, c3])
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(worker, range(16)))
+
+    assert len(seen_per_thread) >= 2
+    for conn_ids in seen_per_thread.values():
+        assert len(set(conn_ids)) == 1
+    assert len({ids[0] for ids in seen_per_thread.values()}) == len(seen_per_thread)
+
+    registered = list(store._conns)
+    assert len(registered) >= len(seen_per_thread)
+
+    # Close from a separate shutdown thread distinct from all worker threads
+    close_errors = []
+
+    def closer():
+        try:
+            store.close()
+        except (sqlite3.Error, RuntimeError, AssertionError) as exc:
+            close_errors.append(exc)
+
+    t = threading.Thread(target=closer)
+    t.start()
+    t.join(timeout=5)
+    assert not t.is_alive() and not close_errors
+    assert store._conns == []
+
+    # Every registered connection must be genuinely closed
+    for conn in registered:
+        with pytest.raises(sqlite3.ProgrammingError):
+            conn.execute("SELECT 1")
+
+    # Closed store refuses new transactions
+    with pytest.raises(RuntimeError, match="closed"):
+        store.get("inc-0", "tok-0")
+
+    # Reopen, rename, and delete work cleanly on Windows after shutdown
+    with sqlite3.connect(db_path) as check:
+        assert check.execute("SELECT COUNT(*) FROM oq_incident").fetchone()[0] == 16
+    check.close()
+    renamed = tmp_path / "reuse-renamed.db"
+    db_path.rename(renamed)
+    assert renamed.exists() and not db_path.exists()
+    renamed.unlink()
+    assert not renamed.exists()
+
+
+def test_sqlite_close_waits_for_active_transaction(tmp_path):
+    import threading
+    import time
+
+    db_path = tmp_path / "active-tx.db"
+    store = Store(f"sqlite:///{db_path}")
+    entered = threading.Event()
+    release = threading.Event()
+    close_done = threading.Event()
+    worker_errors = []
+    close_errors = []
+
+    def long_tx():
+        try:
+            with store._tx(write=True) as run:
+                entered.set()
+                assert release.wait(timeout=5)
+                run(
+                    "INSERT INTO oq_site(collection,name,lat,lon) VALUES(?,?,?,?)",
+                    ("tx", "survived", 20.3, 85.8),
+                )
+        except (sqlite3.Error, RuntimeError, AssertionError) as exc:
+            worker_errors.append(exc)
+
+    def shutdown():
+        try:
+            store.close()
+        except (sqlite3.Error, RuntimeError, AssertionError) as exc:
+            close_errors.append(exc)
+        finally:
+            close_done.set()
+
+    t_tx = threading.Thread(target=long_tx)
+    t_tx.start()
+    assert entered.wait(timeout=5)
+
+    t_close = threading.Thread(target=shutdown)
+    t_close.start()
+    time.sleep(0.1)
+    # close() must still be waiting while transaction is active
+    assert not close_done.is_set()
+
+    # Reject new transactions while shutdown is pending
+    with pytest.raises(RuntimeError, match="closed"):
+        store.claimed()
+
+    release.set()
+    t_tx.join(timeout=5)
+    t_close.join(timeout=5)
+    assert not worker_errors and not close_errors and close_done.is_set()
+
+    # In-flight transaction committed intact and file is released
+    with Store(f"sqlite:///{db_path}") as reopened:
+        assert reopened.sites("tx") == {"survived": (20.3, 85.8)}
+    renamed = tmp_path / "active-tx-renamed.db"
+    db_path.rename(renamed)
+    renamed.unlink()
+
+
+def test_sqlite_close_surfaces_errors_instead_of_hiding(tmp_path):
+    db_path = tmp_path / "close-error.db"
+    store = Store(f"sqlite:///{db_path}")
+    real_conns = list(store._conns)
+
+    class FailingConn:
+        def close(self):
+            raise sqlite3.ProgrammingError("simulated thread-ownership error")
+
+    store._conns.insert(0, FailingConn())
+    with pytest.raises(sqlite3.ProgrammingError, match="simulated"):
+        store.close()
+
+    # Real connections must still have been closed even when one close failed
+    for conn in real_conns:
+        with pytest.raises(sqlite3.ProgrammingError):
+            conn.execute("SELECT 1")
+    db_path.unlink()
+
+
+def test_fastapi_lifespan_multithread_shutdown_releases_windows_files(tmp_path):
+    from fastapi.testclient import TestClient
+
+    from backend.app.api import build
+
+    db_path = tmp_path / "lifespan.db"
+    app = build(f"sqlite:///{db_path}")
+
+    with TestClient(app) as client:
+
+        def exercise(i):
+            created = client.post(
+                "/api/v1/incidents",
+                json={"scenario": "S01", "scope": f"lifespan-scope-{i:04d}"},
+            )
+            assert created.status_code == 200
+            body = created.json()
+            iid = body["state"]["id"]
+            headers = {"Authorization": body["token"]}
+            assert client.get(f"/api/v1/incidents/{iid}", headers=headers).status_code == 200
+            step = client.post(
+                f"/api/v1/incidents/{iid}",
+                headers=headers,
+                json={
+                    "kind": "tick",
+                    "key": f"tick-key-{i:04d}",
+                    "revision": 0,
+                    "seconds": 3,
+                },
+            )
+            assert step.status_code == 200 and step.json()["elapsed"] == 3
+            return iid
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            ids = list(pool.map(exercise, range(16)))
+        assert len(set(ids)) == 16
+
+    # After TestClient lifespan shutdown, every thread-local connection is closed
+    assert app.state.store._conns == []
+    assert app.state.store._closed is True
+
+    # Reopen, verify all 16 incidents persisted, then rename and delete on Windows
+    with sqlite3.connect(db_path) as check:
+        assert check.execute("SELECT COUNT(*) FROM oq_incident").fetchone()[0] == 16
+        assert check.execute("SELECT COUNT(*) FROM oq_event").fetchone()[0] == 32
+    check.close()
+
+    renamed = tmp_path / "lifespan-renamed.db"
+    db_path.rename(renamed)
+    assert renamed.exists() and not db_path.exists()
+    renamed.unlink()
+    assert not renamed.exists()

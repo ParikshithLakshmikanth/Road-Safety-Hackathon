@@ -11,7 +11,7 @@ import uuid
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
-from threading import Lock, local
+from threading import Condition, Lock, local
 from typing import ClassVar
 
 
@@ -32,7 +32,7 @@ def credential(token):
 
 
 class Store:
-    """Use a connection per transaction, and one authoritative database per process."""
+    """Reuse one SQLite connection per worker thread; drain and close all on shutdown."""
 
     tables: ClassVar[dict[str, str]] = {
         "oq_incident": "incident,credential,revision,snapshot",
@@ -47,7 +47,10 @@ class Store:
         self._stats_lock = Lock()
         self._writer = Lock()
         self._pool_lock = Lock()
+        self._pool_cond = Condition(self._pool_lock)
         self._conns: list[sqlite3.Connection] = []
+        self._active = 0
+        self._closed = False
         self._local = local()
         self._keeper = None
         if self.pg:
@@ -94,20 +97,28 @@ class Store:
         return conn
 
     def close(self):
-        with self._pool_lock:
+        with self._pool_cond:
+            if self._closed and not self._conns and self._keeper is None:
+                return
+            self._closed = True
+            while self._active > 0:
+                self._pool_cond.wait()
             conns, self._conns = self._conns, []
-        self._local = local()
+            keeper, self._keeper = self._keeper, None
+            self._local = local()
+        errors: list[sqlite3.Error] = []
         for conn in conns:
             try:
                 conn.close()
-            except sqlite3.Error:
-                pass
-        if self._keeper is not None:
+            except sqlite3.Error as exc:
+                errors.append(exc)
+        if keeper is not None:
             try:
-                self._keeper.close()
-            except sqlite3.Error:
-                pass
-            self._keeper = None
+                keeper.close()
+            except sqlite3.Error as exc:
+                errors.append(exc)
+        if errors:
+            raise errors[0]
 
     def __enter__(self):
         return self
@@ -116,7 +127,7 @@ class Store:
         self.close()
 
     def __del__(self):
-        if hasattr(self, "_pool_lock"):
+        if hasattr(self, "_pool_cond"):
             self.close()
 
     def _acquire(self):
@@ -132,43 +143,56 @@ class Store:
 
     @contextmanager
     def _tx(self, *, write=False):
-        conn, close_after = self._acquire()
-        # SQLite can only grant a single writer. Queue local contenders before the
-        # database busy handler, which still bounds waits on other processes.
-        serialized = not self.pg and (write or self.memory)
-
-        def run(sql, params=()):
-            return conn.execute(sql.replace("?", "%s") if self.pg else sql, params)
-
-        start = time.monotonic()
-        if serialized:
-            self._writer.acquire()
+        with self._pool_cond:
+            if self._closed:
+                raise RuntimeError("Database store is closed")
+            self._active += 1
+        conn = None
+        close_after = False
+        serialized = False
         try:
-            if not self.pg:
-                conn.execute("BEGIN IMMEDIATE" if write else "BEGIN")
-            elif not write:
-                conn.execute(
-                    "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY"
-                )
-            if time.monotonic() - start > 0.005:
-                with self._stats_lock:
-                    self.busy += 1
-            yield run
-            if self.pg:
-                conn.commit()
-            else:
-                conn.execute("COMMIT")
-        except BaseException:
-            if self.pg:
-                conn.rollback()
-            elif conn.in_transaction:
-                conn.execute("ROLLBACK")
-            raise
-        finally:
+            conn, close_after = self._acquire()
+            # SQLite can only grant a single writer. Queue local contenders before the
+            # database busy handler, which still bounds waits on other processes.
+            serialized = not self.pg and (write or self.memory)
+
+            def run(sql, params=()):
+                return conn.execute(sql.replace("?", "%s") if self.pg else sql, params)
+
+            start = time.monotonic()
             if serialized:
-                self._writer.release()
-            if close_after:
+                self._writer.acquire()
+            try:
+                if not self.pg:
+                    conn.execute("BEGIN IMMEDIATE" if write else "BEGIN")
+                elif not write:
+                    conn.execute(
+                        "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY"
+                    )
+                if time.monotonic() - start > 0.005:
+                    with self._stats_lock:
+                        self.busy += 1
+                yield run
+                if self.pg:
+                    conn.commit()
+                else:
+                    conn.execute("COMMIT")
+            except BaseException:
+                if self.pg:
+                    conn.rollback()
+                elif conn.in_transaction:
+                    conn.execute("ROLLBACK")
+                raise
+            finally:
+                if serialized:
+                    self._writer.release()
+        finally:
+            if close_after and conn is not None:
                 conn.close()
+            with self._pool_cond:
+                self._active -= 1
+                if self._active == 0:
+                    self._pool_cond.notify_all()
 
     def _migrate(self):
         with self._tx(write=True) as run:
