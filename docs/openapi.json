@@ -256,6 +256,24 @@
         }
       }
     },
+    "/api/v1/corridor": {
+      "get": {
+        "summary": "Corridor",
+        "operationId": "corridor_api_v1_corridor_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scene"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/incidents": {
       "post": {
         "summary": "Start",
@@ -1284,6 +1302,11 @@
             "type": "number",
             "title": "Reduction"
           },
+          "uncovered": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Uncovered"
+          },
           "value": {
             "type": "number",
             "title": "Value"
@@ -1302,6 +1325,7 @@
           "duration",
           "gain",
           "reduction",
+          "uncovered",
           "value"
         ],
         "title": "Question"

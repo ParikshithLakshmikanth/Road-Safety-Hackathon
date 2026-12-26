@@ -1,0 +1,39 @@
+name: OneQuestion local simulation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OQ_BROWSER: chromium
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.15'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '26'
+      - run: python run.py setup
+      - run: .venv/bin/python -m playwright install --with-deps chromium
+      - run: python scripts/check_source.py
+      - run: npm audit --audit-level=high
+        working-directory: frontend
+      - run: python run.py verify
+      - run: git diff --exit-code -- docs/openapi.json frontend/src/api.d.ts
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: synthetic-test-evidence
+          path: |
+            artifacts/*.png
+            artifacts/tests.xml
+            artifacts/components.json
+            docs/browser.json
+            docs/experience.json
+            docs/SCENARIOS.json
+            docs/release.json

@@ -3,7 +3,9 @@ node_modules/
 dist/
 *.log
 *.db*
-*.sqlite*
+*.sqlite
+*.sqlite3
+*.sqlite-*
 __pycache__/
 .pytest_cache/
 .hypothesis/

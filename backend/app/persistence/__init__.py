@@ -1,4 +1,5 @@
 """Transactional incident journal. All mutation checks share the write transaction."""
+
 from __future__ import annotations
 
 import hashlib
@@ -15,8 +16,13 @@ from typing import ClassVar
 
 
 def encode(value):
-    return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False,
-                      separators=(",", ":"))
+    return json.dumps(
+        value,
+        sort_keys=True,
+        ensure_ascii=False,
+        allow_nan=False,
+        separators=(",", ":"),
+    )
 
 
 def credential(token):
@@ -66,12 +72,18 @@ class Store:
     def _connect(self):
         if self.pg:
             import psycopg
+
             conn = psycopg.connect(self._dsn, connect_timeout=4)
             conn.execute("SET lock_timeout='4s'")
             conn.execute("SET statement_timeout='10s'")
             return conn
-        conn = sqlite3.connect(self._dsn, timeout=4, uri=self.memory,
-                               check_same_thread=False, isolation_level=None)
+        conn = sqlite3.connect(
+            self._dsn,
+            timeout=4,
+            uri=self.memory,
+            check_same_thread=False,
+            isolation_level=None,
+        )
         conn.execute("PRAGMA foreign_keys=ON")
         return conn
 
@@ -81,8 +93,10 @@ class Store:
         # SQLite can only grant a single writer. Queue local contenders before the
         # database busy handler, which still bounds waits on other processes.
         serialized = not self.pg and (write or self.memory)
+
         def run(sql, params=()):
             return conn.execute(sql.replace("?", "%s") if self.pg else sql, params)
+
         start = time.monotonic()
         if serialized:
             self._writer.acquire()
@@ -90,7 +104,9 @@ class Store:
             if not self.pg:
                 conn.execute("BEGIN IMMEDIATE" if write else "BEGIN")
             elif not write:
-                conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+                conn.execute(
+                    "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY"
+                )
             if time.monotonic() - start > 0.005:
                 with self._stats_lock:
                     self.busy += 1
@@ -115,7 +131,9 @@ class Store:
             if self.pg:
                 run("SELECT pg_advisory_xact_lock(751239551)")
             run("CREATE TABLE IF NOT EXISTS oq_migrations(version INTEGER PRIMARY KEY)")
-            current = run("SELECT COALESCE(MAX(version),0) FROM oq_migrations").fetchone()[0]
+            current = run(
+                "SELECT COALESCE(MAX(version),0) FROM oq_migrations"
+            ).fetchone()[0]
             dialect = "postgres" if self.pg else "sqlite"
             files = ("001.sql", f"002.{dialect}.sql")
             if current > len(files):
@@ -123,7 +141,9 @@ class Store:
             for i, name in enumerate(files, start=1):
                 if i <= current:
                     continue
-                for sql in Path(__file__).with_name(name).read_text(encoding="utf8").split(";"):
+                for sql in (
+                    Path(__file__).with_name(name).read_text(encoding="utf8").split(";")
+                ):
                     if sql.strip():
                         run(sql)
                 run("INSERT INTO oq_migrations VALUES (?)", (i,))
@@ -131,8 +151,11 @@ class Store:
     def _auth(self, run, id, token, *, lock=False):
         tail = " FOR UPDATE" if self.pg and lock else ""
         start = time.monotonic()
-        row = run("SELECT credential,revision,snapshot FROM oq_incident WHERE incident=?" + tail,
-                  (id,)).fetchone()
+        row = run(
+            "SELECT credential,revision,snapshot FROM oq_incident WHERE incident=?"
+            + tail,
+            (id,),
+        ).fetchone()
         if tail and time.monotonic() - start > 0.005:
             with self._stats_lock:
                 self.busy += 1
@@ -142,16 +165,20 @@ class Store:
 
     @staticmethod
     def _emit(run, id, rev, key, command, state):
-        run("INSERT INTO oq_event VALUES(?,?,?,?,?,?)",
-            (id, rev, key, encode(command), state, datetime.now(UTC).isoformat()))
+        run(
+            "INSERT INTO oq_event VALUES(?,?,?,?,?,?)",
+            (id, rev, key, encode(command), state, datetime.now(UTC).isoformat()),
+        )
 
     def create(self, id: str, token: str, state: dict) -> None:
         if not id or state.get("revision") != 0:
             raise ValueError("Incident and revision zero required")
         body = encode(state)
         with self._tx(write=True) as run:
-            if not run("INSERT INTO oq_incident VALUES(?,?,0,?) ON CONFLICT DO NOTHING",
-                       (id, credential(token), body)).rowcount:
+            if not run(
+                "INSERT INTO oq_incident VALUES(?,?,0,?) ON CONFLICT DO NOTHING",
+                (id, credential(token), body),
+            ).rowcount:
                 raise ValueError("Duplicate incident")
             self._emit(run, id, 0, "", {"kind": "create"}, body)
 
@@ -162,17 +189,24 @@ class Store:
     def history(self, id: str, token: str) -> list[dict]:
         with self._tx() as run:
             self._auth(run, id, token)
-            rows = run("SELECT snapshot,command,utc FROM oq_event "
-                       "WHERE incident=? ORDER BY revision", (id,))
-            return [{"state": json.loads(state), "command": json.loads(cmd), "utc": utc}
-                    for state, cmd, utc in rows]
+            rows = run(
+                "SELECT snapshot,command,utc FROM oq_event "
+                "WHERE incident=? ORDER BY revision",
+                (id,),
+            )
+            return [
+                {"state": json.loads(state), "command": json.loads(cmd), "utc": utc}
+                for state, cmd, utc in rows
+            ]
 
     @staticmethod
     def _duplicate(run, id, key, command):
         if not key:
             raise ValueError("Idempotency key required")
-        row = run("SELECT command,snapshot FROM oq_event WHERE incident=? AND idem=?",
-                  (id, key)).fetchone()
+        row = run(
+            "SELECT command,snapshot FROM oq_event WHERE incident=? AND idem=?",
+            (id, key),
+        ).fetchone()
         if row:
             if row[0] != encode(command):
                 raise ValueError("Idempotency key reused with different command")
@@ -186,10 +220,21 @@ class Store:
 
     def claimed(self, scope: str = "default") -> dict[str, str]:
         with self._tx() as run:
-            return dict(run("SELECT unit,incident FROM oq_claim WHERE scope=?", (scope,)))
+            return dict(
+                run("SELECT unit,incident FROM oq_claim WHERE scope=?", (scope,))
+            )
 
-    def save(self, id: str, token: str, expected: int, key: str, command: dict,
-             state: dict, unit: str | None = None, scope: str = "default") -> dict:
+    def save(
+        self,
+        id: str,
+        token: str,
+        expected: int,
+        key: str,
+        command: dict,
+        state: dict,
+        unit: str | None = None,
+        scope: str = "default",
+    ) -> dict:
         with self._tx(write=True) as run:
             revision, _ = self._auth(run, id, token, lock=True)
             duplicate = self._duplicate(run, id, key, command)
@@ -202,15 +247,21 @@ class Store:
             if unit is not None:
                 if not scope or not unit:
                     raise ValueError("Invalid unit or scope")
-                if not run("INSERT INTO oq_claim VALUES(?,?,?) ON CONFLICT DO NOTHING",
-                           (id, scope, unit)).rowcount:
+                if not run(
+                    "INSERT INTO oq_claim VALUES(?,?,?) ON CONFLICT DO NOTHING",
+                    (id, scope, unit),
+                ).rowcount:
                     raise ValueError("Unit already assigned")
-            run("UPDATE oq_incident SET revision=?, snapshot=? WHERE incident=?",
-                (expected + 1, body, id))
+            run(
+                "UPDATE oq_incident SET revision=?, snapshot=? WHERE incident=?",
+                (expected + 1, body, id),
+            )
             self._emit(run, id, expected + 1, key, command, body)
         return state
 
-    def import_sites(self, collection: str, points: dict[str, tuple[float, float]]) -> int:
+    def import_sites(
+        self, collection: str, points: dict[str, tuple[float, float]]
+    ) -> int:
         """Versioned collections of synthetic named sites. Never replace a previous import."""
         if not collection or not 1 <= len(points) <= 5000:
             raise ValueError("Expected a bounded, named site collection")
@@ -218,25 +269,39 @@ class Store:
             for name, (lat, lon) in points.items():
                 if not name or not (-90 <= lat <= 90 and -180 <= lon <= 180):
                     raise ValueError("Invalid WGS84 site")
-                run("INSERT INTO oq_site(collection,name,lat,lon) VALUES(?,?,?,?)",
-                    (collection, name, lat, lon))
-            return run("SELECT COUNT(*) FROM oq_site WHERE collection=?", (collection,)).fetchone()[0]
+                run(
+                    "INSERT INTO oq_site(collection,name,lat,lon) VALUES(?,?,?,?)",
+                    (collection, name, lat, lon),
+                )
+            return run(
+                "SELECT COUNT(*) FROM oq_site WHERE collection=?", (collection,)
+            ).fetchone()[0]
 
     def sites(self, collection, west=-180, south=-90, east=180, north=90):
         if not (-180 <= west < east <= 180 and -90 <= south < north <= 90):
             raise ValueError("Invalid WGS84 bounds")
-        predicate = ("ST_Intersects(geom,ST_MakeEnvelope(?,?,?,?,4326))" if self.pg else
-                     "lon>=? AND lat>=? AND lon<=? AND lat<=?")
+        predicate = (
+            "ST_Intersects(geom,ST_MakeEnvelope(?,?,?,?,4326))"
+            if self.pg
+            else "lon>=? AND lat>=? AND lon<=? AND lat<=?"
+        )
         with self._tx() as run:
-            return {name: (lat, lon) for name, lat, lon in
-                    run("SELECT name,lat,lon FROM oq_site WHERE collection=? AND " + predicate,
-                        (collection, west, south, east, north))}
+            return {
+                name: (lat, lon)
+                for name, lat, lon in run(
+                    "SELECT name,lat,lon FROM oq_site WHERE collection=? AND "
+                    + predicate,
+                    (collection, west, south, east, north),
+                )
+            }
 
     def backup(self, path: Path) -> dict[str, int]:
         """Portable consistent backup for small disposable demo databases."""
         with self._tx() as run:
-            data = {t: list(run(f"SELECT {columns} FROM {t}"))
-                    for t, columns in self.tables.items()}
+            data = {
+                t: list(run(f"SELECT {columns} FROM {t}"))
+                for t, columns in self.tables.items()
+            }
         with path.open("x", encoding="utf8") as output:
             output.write(encode({"version": 2, "tables": data}))
         return {t: len(rows) for t, rows in data.items()}
@@ -252,7 +317,9 @@ class Store:
                 params = ",".join("?" for _ in columns.split(","))
                 for row in data["tables"][t]:
                     run(f"INSERT INTO {t}({columns}) VALUES({params})", row)
-            counts = {t: run(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in self.tables}
+            counts = {
+                t: run(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in self.tables
+            }
             if any(counts[t] != len(rows) for t, rows in data["tables"].items()):
                 raise ValueError("Backup verification error")
             return counts

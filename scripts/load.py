@@ -294,9 +294,11 @@ async def measure(db, n, rounds, pace=0):
                     last_headroom = time.perf_counter()
                 if time.perf_counter() - last_headroom >= 3:
                     jobs.cancel()
+                    await asyncio.gather(jobs, return_exceptions=True)
                     raise RuntimeError("Host CPU at or above 95% for three seconds")
                 if available < 512 * MIB:
                     jobs.cancel()
+                    await asyncio.gather(jobs, return_exceptions=True)
                     raise MemoryError("Stopping at 512 MiB host headroom")
                 await asyncio.wait([jobs], timeout=0.15)
             await jobs
@@ -514,7 +516,9 @@ async def run(quick):
         for n in [1, 10] if quick else [1, 10, 25, 50]:
             row = await measure(directory / f"{n}.db", n, 2 if quick else 8)
             report["runs"].append(row)
-            out.write_text(json.dumps(report, indent=2), encoding="utf8")
+            (parent / "latest-load-progress.json").write_text(
+                json.dumps(report, indent=2), encoding="utf8"
+            )
         if not quick:
             report["soak"] = await measure(directory / "soak.db", 4, 240, 0.25)
         report["recovery"] = await recovery(directory / "recovery.db")

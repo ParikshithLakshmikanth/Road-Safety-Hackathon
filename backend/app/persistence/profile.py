@@ -1,4 +1,5 @@
 """Local disposable profile. Never target a user-supplied test database by default."""
+
 import argparse
 import os
 import secrets
@@ -11,7 +12,10 @@ from . import Store
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["prepare", "verify", "stop", "run", "backup", "restore", "migrate"])
+    parser.add_argument(
+        "action",
+        choices=["prepare", "verify", "stop", "run", "backup", "restore", "migrate"],
+    )
     parser.add_argument("path", nargs="?", type=Path)
     args = parser.parse_args()
     if args.action in {"backup", "restore", "migrate"}:
@@ -34,18 +38,40 @@ def main():
                 path.chmod(0o600)
                 output.write(secrets.token_hex(32))
     password = (local / "oq_app").read_text(encoding="ascii")
-    subprocess.run([*compose, "up", "-d", "--wait", "--wait-timeout", "120", "db"], check=True)
+    subprocess.run(
+        [*compose, "up", "-d", "--wait", "--wait-timeout", "120", "db"], check=True
+    )
     url = f"postgresql://oq_app:{password}@127.0.0.1:55437/oq"
     Store(url)
     if args.action == "verify":
         os.environ["OQ_TEST_POSTGRES"] = url
-        subprocess.run([sys.executable, "-m", "pytest", "-q", "--tb=short",
-                        "--basetemp=.local/pg-test-" + secrets.token_hex(6),
-                        "tests/test_persistence.py"], check=True)
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "pytest",
+                "-q",
+                "--tb=short",
+                "--basetemp=.local/pg-test-" + secrets.token_hex(6),
+                "tests/test_persistence.py",
+            ],
+            check=True,
+        )
     if args.action == "run":
         os.environ["DATABASE_URL"] = url
-        subprocess.run([sys.executable, "-m", "uvicorn", "backend.app.api:app",
-                        "--host", "127.0.0.1", "--port", "8017"], check=True)
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "uvicorn",
+                "backend.app.api:app",
+                "--host",
+                "127.0.0.1",
+                "--port",
+                "8017",
+            ],
+            check=True,
+        )
 
 
 if __name__ == "__main__":

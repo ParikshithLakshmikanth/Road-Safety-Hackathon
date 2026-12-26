@@ -1,4 +1,5 @@
 """Simulation-only adapters. No service credentials, radios, GPS or real calls."""
+
 from copy import deepcopy
 from typing import Literal, Protocol
 
@@ -65,6 +66,7 @@ class DispatchSink(Protocol):
 
 class ReplaySource:
     """Substitutable recording. A missing complete frame simulates provider loss."""
+
     def __init__(self, frame):
         self.frame = frame
 
@@ -82,12 +84,25 @@ class FixtureSource:
     def read(self):
         f = load(self.scenario)
         graph = f["graph"]
-        return dict(simulation=True, version="synthetic/1", sequence=self.sequence,
-                    intake=dict(scenario=f["id"], gps=f["gps"], radius_m=f["radius"]),
-                    fleet=[dict(unit=u["id"], gps=graph["nodes"][u["node"]], age_s=0,
-                                available=u.get("available", True)) for u in graph["units"]],
-                    traffic=[dict(edge=e["id"], speed_mps=e["speed"], closed=e.get("closed", False))
-                             for e in graph["edges"]])
+        return dict(
+            simulation=True,
+            version="synthetic/1",
+            sequence=self.sequence,
+            intake=dict(scenario=f["id"], gps=f["gps"], radius_m=f["radius"]),
+            fleet=[
+                dict(
+                    unit=u["id"],
+                    gps=graph["nodes"][u["node"]],
+                    age_s=0,
+                    available=u.get("available", True),
+                )
+                for u in graph["units"]
+            ],
+            traffic=[
+                dict(edge=e["id"], speed_mps=e["speed"], closed=e.get("closed", False))
+                for e in graph["edges"]
+            ],
+        )
 
 
 class OfflineHistory:
@@ -103,10 +118,19 @@ class SyntheticReceipt:
         self.records = {}
 
     def record(self, state):
-        if state["phase"] != "committed" or not state["unit"] or not state["approval"] or state["stale"]:
+        if (
+            state["phase"] != "committed"
+            or not state["unit"]
+            or not state["approval"]
+            or state["stale"]
+        ):
             raise PermissionError("Current dispatcher commitment required")
         key = state["id"], state["revision"]
-        receipt = {"simulation": True, "unit": state["unit"], "revision": state["revision"]}
+        receipt = {
+            "simulation": True,
+            "unit": state["unit"],
+            "revision": state["revision"],
+        }
         if self.records.setdefault(key, receipt) != receipt:
             raise ValueError("Conflicting dispatch receipt")
         return dict(receipt)
@@ -122,8 +146,12 @@ def preview(source: Source, after=-1):
     graph = f["graph"]
     by_unit = {u["id"]: u for u in graph["units"]}
     by_edge = {e["id"]: e for e in graph["edges"]}
-    if ({u.unit for u in frame.fleet} != by_unit.keys() or len(frame.fleet) != len(by_unit) or
-        {e.edge for e in frame.traffic} != by_edge.keys() or len(frame.traffic) != len(by_edge)):
+    if (
+        {u.unit for u in frame.fleet} != by_unit.keys()
+        or len(frame.fleet) != len(by_unit)
+        or {e.edge for e in frame.traffic} != by_edge.keys()
+        or len(frame.traffic) != len(by_edge)
+    ):
         raise ValueError("Incomplete or mismatched fleet/traffic snapshot")
     for fix in frame.fleet:
         nodes = [n for n, p in graph["nodes"].items() if tuple(p) == fix.gps]

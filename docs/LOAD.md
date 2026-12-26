@@ -6,3 +6,18 @@ Run `python -m scripts.load` in the activated environment. The harness binds 127
 
 The 1, 10, 25 and 50 operator runs use closed-loop clients. A separate paced soak overlaps a bounded paired evaluation in a separate process. Stop before exhausting memory. Dedicated recovery checks race assignments on S49 and restart near a fork on S50, verify stale writes are rejected, replay the journal and reconnect both subscribers. The JSON records the workload, cache, contention, measurements and outcomes separately.
 
+## Failure history and interpretation
+
+The first SQLite run had three HTTP 500 responses at 50 concurrent operators. Two creates and one reset exceeded the SQLite busy timeout at the writer boundary. See [before lock](load-before-lock.json). A process-local lock now serialises SQLite write transactions before BEGIN IMMEDIATE. Unique claims and revisions remain enforced inside each transaction. A later run stopped at the 512 MiB host headroom guard with container work still active. The profiles command now stops the project database and routing containers before exercising load. The same resource guard remains in force. Interrupted measurements stay in artifacts/latest-load-progress.json rather than replacing completed evidence.
+
+The repeat reached these warm answer latencies on Windows, 16 logical processors and about 15.3 GiB of RAM. RPS covers the entire HTTP mix, including reads and resets. The route graphs are small synthetic exercises. See [full measurements](load.json) for the measured sizes, sample counts, hardware and other quantiles.
+
+Operators | p50 ms | p95 ms | p99 ms | Successful requests/s | Acknowledgements
+---|---|---|---|---|---
+1 | 13.38 | 13.91 | 14.46 | 84.08 | 17
+10 | 194.72 | 265.64 | 278.85 | 69.24 | 170
+25 | 539.23 | 711.53 | 780.55 | 65.88 | 425
+50 | 931.50 | 1282.48 | 1331.14 | 68.01 | 850
+
+No HTTP errors were observed at these levels in the repeat. The ten-operator p95 met the 500 ms engineering goal. Both larger groups exceeded it. Throughput flattened while contention rose. Consider a PostGIS write benchmark and a shared event coordinator before targeting sustained concurrency above ten operators or scaling beyond one process. The measured limit is a load point, not a supported production capacity.
+

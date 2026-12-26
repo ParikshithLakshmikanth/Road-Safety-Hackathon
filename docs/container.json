@@ -1,0 +1,8 @@
+{
+  "simulation": true,
+  "ready": true,
+  "cases": 50,
+  "client": "159.0.8154.113",
+  "route_change": true,
+  "image": "sha256:7223c1614f25abb4e2e94d93ad81aee04747502c29f340c07b079b4ef921479d"
+}

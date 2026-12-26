@@ -1,0 +1,408 @@
+{
+  "S01": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet",
+      "MapLibre"
+    ]
+  },
+  "S02": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet",
+      "MapLibre"
+    ]
+  },
+  "S03": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet",
+      "MapLibre"
+    ]
+  },
+  "S04": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet",
+      "MapLibre"
+    ]
+  },
+  "S05": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet",
+      "MapLibre"
+    ]
+  },
+  "S06": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet",
+      "MapLibre"
+    ]
+  },
+  "S07": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S08": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S09": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S10": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S11": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S12": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S13": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S14": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S15": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S16": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S17": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S18": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S19": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S20": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S21": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S22": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S23": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S24": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S25": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S26": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S27": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S28": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S29": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S30": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S31": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S32": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S33": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S34": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S35": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S36": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S37": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S38": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S39": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S40": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S41": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S42": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S43": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S44": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S45": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S46": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S47": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S48": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S49": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  },
+  "S50": {
+    "chrome": "159.0.8154.113",
+    "script": true,
+    "alt": true,
+    "renderers": [
+      "Leaflet"
+    ]
+  }
+}

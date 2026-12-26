@@ -11,21 +11,32 @@ import pytest
 from backend.app.persistence import Store
 
 
-@pytest.fixture(params=["sqlite"] + (["postgis"] if os.environ.get("OQ_TEST_POSTGRES") else []))
+@pytest.fixture(
+    params=["sqlite"] + (["postgis"] if os.environ.get("OQ_TEST_POSTGRES") else [])
+)
 def db_url(request, tmp_path):
     if request.param == "sqlite":
         yield f"sqlite:///{tmp_path / 'case.db'}"
         return
     import psycopg
     from psycopg import sql
+
     url = os.environ["OQ_TEST_POSTGRES"]
     schema = "oq_test_" + uuid4().hex
     with psycopg.connect(url, autocommit=True) as conn:
         conn.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(schema)))
         try:
-            yield url + "?" + urlencode({"options": f"-c search_path={schema},public"}, quote_via=quote)
+            yield (
+                url
+                + "?"
+                + urlencode(
+                    {"options": f"-c search_path={schema},public"}, quote_via=quote
+                )
+            )
         finally:
-            conn.execute(sql.SQL("DROP SCHEMA {} CASCADE").format(sql.Identifier(schema)))
+            conn.execute(
+                sql.SQL("DROP SCHEMA {} CASCADE").format(sql.Identifier(schema))
+            )
 
 
 def test_authority_journal_and_restart(db_url):
@@ -69,13 +80,17 @@ def test_s49_assignment_race(db_url, same):
     db = Store(db_url)
     for id in ["a", "b"]:
         db.create(id, "token", {"revision": 0})
+
     def compete(i):
         id = "a" if same or i % 2 else "b"
         try:
-            db.save(id, "token", 0, str(i), {"approve": i}, {"revision": 1}, "U1", "queue")
+            db.save(
+                id, "token", 0, str(i), {"approve": i}, {"revision": 1}, "U1", "queue"
+            )
         except ValueError:
             return None
         return id
+
     with ThreadPoolExecutor(6) as pool:
         winners = list(filter(bool, pool.map(compete, range(12))))
     assert len(winners) == 1 and db.claimed("queue") == {"U1": winners[0]}
@@ -88,8 +103,10 @@ def test_geographic_round_trip(db_url):
     assert db.import_sites("v1", points) == 55
     assert db.sites("v1") == points
     assert db.sites("v1", 85.79, 20.30, 85.8, 20.31) == {
-        k: (lat, lon) for k, (lat, lon) in points.items()
-        if 85.79 <= lon <= 85.8 and 20.30 <= lat <= 20.31}
+        k: (lat, lon)
+        for k, (lat, lon) in points.items()
+        if 85.79 <= lon <= 85.8 and 20.30 <= lat <= 20.31
+    }
     with pytest.raises(ValueError):
         db.import_sites("v2", {"a": (20, 85), "b": (float("nan"), 90)})
     assert not db.sites("v2")
@@ -129,7 +146,9 @@ def test_api_snapshot_and_restart(db_url, monkeypatch):
     from backend.app.api import build
 
     with TestClient(build(db_url)) as client:
-        created = client.post("/api/v1/incidents", json={"scenario": "S01", "scope": uuid4().hex})
+        created = client.post(
+            "/api/v1/incidents", json={"scenario": "S01", "scope": uuid4().hex}
+        )
         assert created.status_code == 200
         state = created.json()["state"]
         path = "/api/v1/incidents/" + state["id"]
@@ -152,10 +171,14 @@ def test_sqlite_upgrade(tmp_path):
     path = tmp_path / "old.db"
     conn = sqlite3.connect(path)
     conn.executescript(Path("backend/app/persistence/001.sql").read_text())
-    conn.executescript("CREATE TABLE oq_migrations(version INTEGER PRIMARY KEY);"
-                       "INSERT INTO oq_migrations VALUES (1);")
-    conn.execute("INSERT INTO oq_incident VALUES ('old','hash',0,?)",
-                 (json.dumps({"revision": 0}),))
+    conn.executescript(
+        "CREATE TABLE oq_migrations(version INTEGER PRIMARY KEY);"
+        "INSERT INTO oq_migrations VALUES (1);"
+    )
+    conn.execute(
+        "INSERT INTO oq_incident VALUES ('old','hash',0,?)",
+        (json.dumps({"revision": 0}),),
+    )
     conn.commit()
     conn.close()
     db = Store(f"sqlite:///{path}")

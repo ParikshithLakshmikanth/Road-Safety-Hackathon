@@ -1,4 +1,5 @@
 """Offline Whisper demonstration. No microphone, audio upload, remote service or freeform input."""
+
 import argparse
 import hashlib
 import json
@@ -24,9 +25,14 @@ def prepare():
     WEIGHTS.parent.mkdir(exist_ok=True)
     if not WEIGHTS.exists():
         import httpx
+
         tmp = WEIGHTS.with_suffix(".part")
-        with httpx.stream("GET", URL, timeout=30, follow_redirects=True,
-                          trust_env=False) as response, tmp.open("wb") as out:
+        with (
+            httpx.stream(
+                "GET", URL, timeout=30, follow_redirects=True, trust_env=False
+            ) as response,
+            tmp.open("wb") as out,
+        ):
             response.raise_for_status()
             if response.url.scheme != "https":
                 raise ValueError("HTTPS required")
@@ -57,27 +63,42 @@ def synthesize():
             $voice.Speak($env:OQ_SYNTHETIC_PHRASE)
             $voice.Dispose()
         """
-        subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", command],
-                       env={**os.environ, "OQ_SYNTHETIC_PATH": str(WAV.resolve()),
-                            "OQ_SYNTHETIC_PHRASE": PHRASE}, check=True, timeout=20)
+        subprocess.run(
+            ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", command],
+            env={
+                **os.environ,
+                "OQ_SYNTHETIC_PATH": str(WAV.resolve()),
+                "OQ_SYNTHETIC_PHRASE": PHRASE,
+            },
+            check=True,
+            timeout=20,
+        )
     elif engine := (shutil.which("espeak-ng") or shutil.which("espeak")):
         subprocess.run([engine, "-w", str(WAV), PHRASE], timeout=20, check=True)
     else:
         raise RuntimeError("Install a local espeak-ng or use Windows System.Speech")
     with wave.open(str(WAV), "rb") as source:
         n, rate = source.getnframes(), source.getframerate()
-        if (source.getnchannels() != 1 or source.getsampwidth() != 2 or
-                not 8000 <= rate <= 48000 or not 0 < n <= rate * 10):
+        if (
+            source.getnchannels() != 1
+            or source.getsampwidth() != 2
+            or not 8000 <= rate <= 48000
+            or not 0 < n <= rate * 10
+        ):
             raise ValueError("Expected up to ten seconds of mono PCM16")
-        pcm = np.frombuffer(source.readframes(n), dtype="<i2").astype(np.float32) / 32768
+        pcm = (
+            np.frombuffer(source.readframes(n), dtype="<i2").astype(np.float32) / 32768
+        )
         if rate != 16000:
-            pcm = np.interp(np.arange(round(n * 16000 / rate)) * rate / 16000,
-                            np.arange(n), pcm).astype(np.float32)
+            pcm = np.interp(
+                np.arange(round(n * 16000 / rate)) * rate / 16000, np.arange(n), pcm
+            ).astype(np.float32)
         return np.pad(pcm, 8000)
 
 
 def transcribe():
     from pywhispercpp.model import Model
+
     verify(WEIGHTS)
     samples = synthesize()
     model = Model(str(WEIGHTS.resolve()), n_threads=2, redirect_whispercpp_logs_to=None)
@@ -90,13 +111,23 @@ def transcribe():
 
 def confirmed(state, transcript, answer, consent):
     if consent is not True or not transcript.strip() or not transcript.isprintable():
-        raise PermissionError("Review the transcript and explicitly confirm before submission")
+        raise PermissionError(
+            "Review the transcript and explicitly confirm before submission"
+        )
     question = project(state)["decision"]["ask"]
     if not question:
         raise ValueError("No pending question")
-    return transition(state, Command(revision=state["revision"], key="whisper-human-1",
-                                    kind="answer", answer=answer, question=question,
-                                    source="human-confirmed-synthetic"))
+    return transition(
+        state,
+        Command(
+            revision=state["revision"],
+            key="whisper-human-1",
+            kind="answer",
+            answer=answer,
+            question=question,
+            source="human-confirmed-synthetic",
+        ),
+    )
 
 
 def main():
@@ -114,7 +145,10 @@ def main():
         print("Awaiting review. No observations recorded.")
         return
     answer = input("Reviewed answer [yes/no/unsure], or enter to discard > ").strip()
-    if answer in {"yes", "no", "unsure"} and input(f"Type CONFIRM to record {answer} > ") == "CONFIRM":
+    if (
+        answer in {"yes", "no", "unsure"}
+        and input(f"Type CONFIRM to record {answer} > ") == "CONFIRM"
+    ):
         updated = confirmed(state, transcript, answer, True)
         print("Reviewed synthetic posterior", updated["p"])
     else:

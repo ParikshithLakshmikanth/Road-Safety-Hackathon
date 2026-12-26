@@ -1,4 +1,5 @@
 """Optional offline Qwen wording and evidence-order smoke test, never dispatch."""
+
 import argparse
 import hashlib
 import json
@@ -17,12 +18,16 @@ from .models import Profile, assist
 
 MODEL = Path(".local/qwen.gguf")
 MODEL_SHA = "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
-MODEL_URL = ("https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/"
-             "qwen2.5-0.5b-instruct-q4_k_m.gguf")
+MODEL_URL = (
+    "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/"
+    "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+)
 ARCHIVE = Path(".local/llama.zip")
 ARCHIVE_SHA = "6581956c33d377e206cb29090cbc36266412b47c2e9a20f710739e7f1ab3957a"
-ARCHIVE_URL = ("https://github.com/ggml-org/llama.cpp/releases/download/b13712/"
-               "llama-b13712-bin-win-cpu-x64.zip")
+ARCHIVE_URL = (
+    "https://github.com/ggml-org/llama.cpp/releases/download/b13712/"
+    "llama-b13712-bin-win-cpu-x64.zip"
+)
 
 
 def check(path, digest):
@@ -82,21 +87,53 @@ def smoke():
         key = Path(root) / "secret"
         key.write_text(secret, encoding="ascii")
         key.chmod(0o600)
-        cmd = [executable, "--offline", "--host", "127.0.0.1", "--port", "58003",
-               "--threads", "2", "--ctx-size", "2048", "--parallel", "1", "--gpu-layers", "0",
-               "--alias", "oq-qwen", "--no-ui", "--no-slots", "--no-ui-mcp-proxy",
-               "--api-key-file", str(key), "-m", str(MODEL)]
-        server = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                                  creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        cmd = [
+            executable,
+            "--offline",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            "58003",
+            "--threads",
+            "2",
+            "--ctx-size",
+            "2048",
+            "--parallel",
+            "1",
+            "--gpu-layers",
+            "0",
+            "--alias",
+            "oq-qwen",
+            "--no-ui",
+            "--no-slots",
+            "--no-ui-mcp-proxy",
+            "--api-key-file",
+            str(key),
+            "-m",
+            str(MODEL),
+        ]
+        server = subprocess.Popen(
+            cmd,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
         try:
             with httpx.Client(trust_env=False, timeout=2) as client:
                 for _ in range(60):
                     if server.poll() is not None:
-                        raise RuntimeError("Local model failed to start. Check port 58003 and binary support.")
+                        raise RuntimeError(
+                            "Local model failed to start. Check port 58003 and binary support."
+                        )
                     try:
-                        response = client.get("http://127.0.0.1:58003/v1/models",
-                                              headers={"Authorization": "Bearer " + secret})
-                        if response.status_code == 200 and response.json()["data"][0]["id"] == "oq-qwen":
+                        response = client.get(
+                            "http://127.0.0.1:58003/v1/models",
+                            headers={"Authorization": "Bearer " + secret},
+                        )
+                        if (
+                            response.status_code == 200
+                            and response.json()["data"][0]["id"] == "oq-qwen"
+                        ):
                             break
                     except httpx.HTTPError:
                         pass

@@ -1,0 +1,39 @@
+{
+  "simulation": true,
+  "screens": [
+    "screen-1920",
+    "screen-1024",
+    "screen-390",
+    "screen-1366",
+    "zoom",
+    "moving-Leaflet",
+    "compare-Leaflet",
+    "moving-MapLibre",
+    "compare-MapLibre",
+    "osm",
+    "policies",
+    "heat",
+    "disconnected"
+  ],
+  "languages": [
+    "or",
+    "hi",
+    "kn",
+    "en"
+  ],
+  "faults": [
+    "refresh",
+    "stale broadcast",
+    "two-client restart",
+    "slow duplicate click"
+  ],
+  "maps": [
+    "Leaflet",
+    "MapLibre"
+  ],
+  "browser": "159.0.8154.113",
+  "axe": [],
+  "osm": true,
+  "expected_disconnect_messages": 1,
+  "passed": true
+}

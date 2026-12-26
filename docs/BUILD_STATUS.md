@@ -1,7 +1,24 @@
 # OneQuestion build log
+
+## Handover · 26 December 2026
+
+Native demo and all exercised local profiles passed. Start with `python run.py` and open http://127.0.0.1:8017. Use `python run.py stop` before changing the app profile. See [test report](TEST_REPORT.md) and [release counters](release.json). The final source archive is generated from Git HEAD into artifacts/OneQuestion.zip. The terminal and installed Chrome via Playwright were used directly. No other project was read or reused.
+
+The native gates of `python run.py full` passed, followed by a guarded resource stop during integration load. After isolating the resource-intensive stages, `python run.py profiles` completed all remaining checks. The clean Linux container, default Compose volume and native launcher each passed readiness. SQLite and PostGIS tests passed. Valhalla and NetworkX matched reachability. Whisper and local Qwen ran on synthetic inputs. The default demo was restarted after testing shutdown. The disposable scale and route containers were stopped.
+
+The local results cover 8 feature checks, 8 innovation checks, 50 cases, 100 paired branch traces, 7 UI experiences and 4 draft language packs. All 115 native Python tests and 3 component tests passed. The 15-test storage suite includes both database profiles. Warm answer p95 met the 500 ms target at ten operators and exceeded it at 25 and 50. See LOAD.md for the original failures and repeat measurements.
+
+External verification remains incomplete. Hosted CI has no authorised remote. Cloud provider requests require verified accounts, current price review and separate spending authorisation. Astra Pro has no verified distinct interface. Antigravity automation was unavailable. No operational, medical or clinical validation is claimed. For the most valuable next engineering step, freeze new independently audited Indian corridors with reviewed turn restrictions and evaluate the model before seeing their outcomes. Keep the current bank as regression coverage.
+
+## Initial environment
 Fresh root on Windows, Python 3.15, Node 26, Chrome installed. Docker CLI initially lacked a running engine. No Antigravity connector detected. No PDF supplied. No remote.
 Initial scope and gates in the master brief. Target warm 10-operator decision p95 below 500 ms with zero lost acknowledged events and zero duplicate claims. First step is S01 answer to route replay, followed by the complete scenario and integration gates.
  
 ## Native implementation
 S01 rendered in installed Chrome 159 via Playwright. Answer changed A (56%) to B (92%). npm run build, python -m scripts.validate, OSM import, paired evaluation, profile DB and Valhalla comparison have run. First SQLite concurrency failure preserved in load-before-lock.json. Serialized writers corrected it. Geometry and lookup quality remain simulation assumptions. Docker image built. Local Qwen ran offline. No hosted runs or paid calls.
-Remaining gates include full paired UI automation, map sizing after WebGL switch, fault tests, packaging and independent release evidence. New instructions remain identical to the original master, reread end-to-end. Parallel tasks lost access after delivering the existing files. Resume directly from disk.
+Paired UI automation, map sizing after WebGL switch, fault tests and packaging were still pending at this milestone. The master was reread end-to-end on continuation.
+
+## Acceptance verification
+At 08:58 IST the native release command passed 115 Pytests and three component tests, plus the generated OpenAPI client comparison. Both traces of every S01 through S50 case passed the Chrome and API gates. Six anchor cases ran Leaflet and MapLibre. The full-profile repeat is in progress. Evidence is under docs and artifacts. S01 moved from Lower road to Flyover deck after Yes. Separate restart, two-tab WebSocket resync, 150% layout, slow duplicate click and four language switches passed. The test command found no A/AA rule violations via axe on the command screen. This is not an accessibility certification.
+
+Reproduction uses python run.py, python run.py verify and python run.py full. The original full run and integration repeat logs are retained locally under artifacts/full.log and artifacts/profiles.log.

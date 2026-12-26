@@ -1,4 +1,5 @@
 """Local-only road comparison. Service errors never silently fall back to another router."""
+
 import math
 
 import httpx
@@ -46,12 +47,24 @@ class Valhalla:
         self.client = client
 
     def route(self, origin, destination):
-        body = {"locations": [dict(point(*p), radius=2, search_cutoff=2,
-                                   minimum_reachability=0) for p in (origin, destination)],
-                "costing": "auto", "units": "kilometers", "shape_format": "polyline6"}
+        body = {
+            "locations": [
+                dict(point(*p), radius=2, search_cutoff=2, minimum_reachability=0)
+                for p in (origin, destination)
+            ],
+            "costing": "auto",
+            "units": "kilometers",
+            "shape_format": "polyline6",
+        }
         try:
-            response = self.client.post("http://127.0.0.1:58002/route", json=body, timeout=4)
-            if response.status_code == 400 and response.json().get("error_code") in (170, 171, 442):
+            response = self.client.post(
+                "http://127.0.0.1:58002/route", json=body, timeout=4
+            )
+            if response.status_code == 400 and response.json().get("error_code") in (
+                170,
+                171,
+                442,
+            ):
                 return None
             response.raise_for_status()
             trip = response.json()["trip"]
@@ -63,8 +76,7 @@ class Valhalla:
                 raise ValueError
             for lat, lon in shape:
                 point(lat, lon)
-            return {"points": shape,
-                    "meters": length * 1000, "seconds": seconds}
+            return {"points": shape, "meters": length * 1000, "seconds": seconds}
         except httpx.HTTPStatusError as exc:
             raise RouteFailure(f"Valhalla HTTP {exc.response.status_code}") from None
         except httpx.RequestError:

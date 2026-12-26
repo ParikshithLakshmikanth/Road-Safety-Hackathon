@@ -16,3 +16,5 @@ psutil
 python-multipart
 playwright
 ruff
+httpx2
+osmium
