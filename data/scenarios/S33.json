@@ -1,0 +1,367 @@
+{
+  "id": "S33",
+  "version": 1,
+  "seed": 450,
+  "title": "Renamed landmark",
+  "environment": "Urban",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Stale landmark",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.355,
+    85.821
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.354974089,
+        85.817168253
+      ],
+      "depot": [
+        20.354035538,
+        85.812002313
+      ],
+      "reserve": [
+        20.351241915,
+        85.813058275
+      ],
+      "inA": [
+        20.354784444,
+        85.819852054
+      ],
+      "outA": [
+        20.354801258,
+        85.822342688
+      ],
+      "inB": [
+        20.355172923,
+        85.819849102
+      ],
+      "outB": [
+        20.355189737,
+        85.822339743
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.354035538,
+            85.812002313
+          ],
+          [
+            20.354139945,
+            85.81407075
+          ],
+          [
+            20.354918399,
+            85.815616741
+          ],
+          [
+            20.354974089,
+            85.817168253
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.351241915,
+            85.813058275
+          ],
+          [
+            20.352047975,
+            85.812017513
+          ],
+          [
+            20.354035538,
+            85.812002313
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Mill road",
+        "points": [
+          [
+            20.354974089,
+            85.817168253
+          ],
+          [
+            20.354312289,
+            85.818169593
+          ],
+          [
+            20.354718222,
+            85.819277766
+          ],
+          [
+            20.354784444,
+            85.819852054
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Mill road",
+        "points": [
+          [
+            20.354784444,
+            85.819852054
+          ],
+          [
+            20.354801258,
+            85.822342688
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.354801258,
+            85.822342688
+          ],
+          [
+            20.354783565,
+            85.825887371
+          ],
+          [
+            20.354042671,
+            85.826419861
+          ],
+          [
+            20.353135687,
+            85.825899826
+          ],
+          [
+            20.35308011,
+            85.817661662
+          ],
+          [
+            20.354974089,
+            85.817168253
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Clinic road",
+        "points": [
+          [
+            20.354974089,
+            85.817168253
+          ],
+          [
+            20.355649379,
+            85.81815942
+          ],
+          [
+            20.355223245,
+            85.819273927
+          ],
+          [
+            20.355172923,
+            85.819849102
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Clinic road",
+        "points": [
+          [
+            20.355172923,
+            85.819849102
+          ],
+          [
+            20.355189737,
+            85.822339743
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.355189737,
+            85.822339743
+          ],
+          [
+            20.355249741,
+            85.825883847
+          ],
+          [
+            20.356030243,
+            85.826404844
+          ],
+          [
+            20.356930143,
+            85.825871144
+          ],
+          [
+            20.356874554,
+            85.817632778
+          ],
+          [
+            20.354974089,
+            85.817168253
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Old mill",
+        "site": "A",
+        "point": [
+          20.354692054,
+          85.820887379
+        ],
+        "visible": true,
+        "quality": 0.96,
+        "stale": true,
+        "freshness": 0
+      },
+      {
+        "name": "Clinic",
+        "site": "B",
+        "point": [
+          20.355308334,
+          85.821170098
+        ],
+        "visible": true,
+        "quality": 0.96
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [
+    "Mill listing stale. Do not rely on the old name."
+  ],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "The old mill is excluded."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "The old mill is excluded.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.354974089,
+      85.817168253
+    ]
+  ],
+  "decision_points": [
+    [
+      20.354974089,
+      85.817168253
+    ]
+  ],
+  "checksum": "da10559160aab28f0dba0d8d8f727316ecbef2f3830e07f7caa17a6535067c99"
+}

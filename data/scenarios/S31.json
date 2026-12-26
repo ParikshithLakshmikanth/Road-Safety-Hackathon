@@ -1,0 +1,364 @@
+{
+  "id": "S31",
+  "version": 1,
+  "seed": 448,
+  "title": "Screened petrol station",
+  "environment": "Urban",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Obstructed view",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.341,
+    85.893
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.340975684,
+        85.889168501
+      ],
+      "depot": [
+        20.340039263,
+        85.884002473
+      ],
+      "reserve": [
+        20.337245134,
+        85.885057055
+      ],
+      "inA": [
+        20.340821056,
+        85.891851774
+      ],
+      "outA": [
+        20.340836832,
+        85.894342247
+      ],
+      "inB": [
+        20.341146303,
+        85.891849455
+      ],
+      "outB": [
+        20.34116208,
+        85.894339933
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.340039263,
+            85.884002473
+          ],
+          [
+            20.340142811,
+            85.886070818
+          ],
+          [
+            20.340920639,
+            85.887617069
+          ],
+          [
+            20.340975684,
+            85.889168501
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.337245134,
+            85.885057055
+          ],
+          [
+            20.338051647,
+            85.884016741
+          ],
+          [
+            20.340039263,
+            85.884002473
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Barrier side",
+        "points": [
+          [
+            20.340975684,
+            85.889168501
+          ],
+          [
+            20.340313451,
+            85.890169464
+          ],
+          [
+            20.340765913,
+            85.891277417
+          ],
+          [
+            20.340821056,
+            85.891851774
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Barrier side",
+        "points": [
+          [
+            20.340821056,
+            85.891851774
+          ],
+          [
+            20.340836832,
+            85.894342247
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.340836832,
+            85.894342247
+          ],
+          [
+            20.340824891,
+            85.897886629
+          ],
+          [
+            20.34004039,
+            85.898419044
+          ],
+          [
+            20.339133603,
+            85.89789862
+          ],
+          [
+            20.339081455,
+            85.88966099
+          ],
+          [
+            20.340975684,
+            85.889168501
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Bus bay",
+        "points": [
+          [
+            20.340975684,
+            85.889168501
+          ],
+          [
+            20.341650577,
+            85.890159917
+          ],
+          [
+            20.341188734,
+            85.891274401
+          ],
+          [
+            20.341146303,
+            85.891849455
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Bus bay",
+        "points": [
+          [
+            20.341146303,
+            85.891849455
+          ],
+          [
+            20.34116208,
+            85.894339933
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.34116208,
+            85.894339933
+          ],
+          [
+            20.341215188,
+            85.897883862
+          ],
+          [
+            20.342028016,
+            85.898404958
+          ],
+          [
+            20.342928159,
+            85.897871717
+          ],
+          [
+            20.342876001,
+            85.889633885
+          ],
+          [
+            20.340975684,
+            85.889168501
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Petrol station",
+        "site": "A",
+        "point": [
+          20.340891584,
+          85.893000772
+        ],
+        "visible": false,
+        "quality": 0.96,
+        "visibility": 0
+      },
+      {
+        "name": "Bus shelter",
+        "site": "B",
+        "point": [
+          20.341199976,
+          85.89319016
+        ],
+        "visible": true,
+        "quality": 0.96
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "The blocked petrol station cue is suppressed."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "The blocked petrol station cue is suppressed.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.340975684,
+      85.889168501
+    ]
+  ],
+  "decision_points": [
+    [
+      20.340975684,
+      85.889168501
+    ]
+  ],
+  "checksum": "6b370a5a29339879d29ba07427249334facf410925bfad9fc7c5b123fc07fd6e"
+}

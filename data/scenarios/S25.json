@@ -1,0 +1,371 @@
+{
+  "id": "S25",
+  "version": 1,
+  "seed": 442,
+  "title": "Scheduled direction reversal",
+  "environment": "Urban",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Time dependence",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.341,
+    85.821
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.340974106,
+        85.817168598
+      ],
+      "depot": [
+        20.340035576,
+        85.812003119
+      ],
+      "reserve": [
+        20.337241945,
+        85.813058972
+      ],
+      "inA": [
+        20.340865759,
+        85.819851539
+      ],
+      "outA": [
+        20.340882561,
+        85.82234195
+      ],
+      "inB": [
+        20.341134234,
+        85.822148463
+      ],
+      "outB": [
+        20.341117428,
+        85.819658048
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.340035576,
+            85.812003119
+          ],
+          [
+            20.340139974,
+            85.81407137
+          ],
+          [
+            20.340918422,
+            85.815617226
+          ],
+          [
+            20.340974106,
+            85.817168598
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.337241945,
+            85.813058972
+          ],
+          [
+            20.338048011,
+            85.812018308
+          ],
+          [
+            20.340035576,
+            85.812003119
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Eastbound",
+        "points": [
+          [
+            20.340974106,
+            85.817168598
+          ],
+          [
+            20.3403123,
+            85.818169845
+          ],
+          [
+            20.340823932,
+            85.819277117
+          ],
+          [
+            20.340865759,
+            85.819851539
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Eastbound",
+        "points": [
+          [
+            20.340865759,
+            85.819851539
+          ],
+          [
+            20.340882561,
+            85.82234195
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.340882561,
+            85.82234195
+          ],
+          [
+            20.340881115,
+            85.825886193
+          ],
+          [
+            20.340042645,
+            85.826419368
+          ],
+          [
+            20.339135663,
+            85.825899376
+          ],
+          [
+            20.339080122,
+            85.817661953
+          ],
+          [
+            20.340974106,
+            85.817168598
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Westbound",
+        "points": [
+          [
+            20.340974106,
+            85.817168598
+          ],
+          [
+            20.341649392,
+            85.818159679
+          ],
+          [
+            20.341152784,
+            85.819274619
+          ],
+          [
+            20.341134234,
+            85.822148463
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Westbound",
+        "points": [
+          [
+            20.341134234,
+            85.822148463
+          ],
+          [
+            20.341117428,
+            85.819658048
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 0,
+        "direction": "west",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.341117428,
+            85.819658048
+          ],
+          [
+            20.341184672,
+            85.8258839
+          ],
+          [
+            20.34203022,
+            85.826404362
+          ],
+          [
+            20.342930124,
+            85.825870715
+          ],
+          [
+            20.342874572,
+            85.817633091
+          ],
+          [
+            20.340974106,
+            85.817168598
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Bus shelter",
+        "point": [
+          20.340657015,
+          85.821050496
+        ],
+        "site": "A",
+        "visible": true,
+        "quality": 0.71
+      },
+      {
+        "name": "Water tower",
+        "point": [
+          20.341327695,
+          85.821361517
+        ],
+        "site": "B",
+        "visible": false,
+        "quality": 0.5
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [
+    "schedule"
+  ],
+  "updates": {
+    "schedule": {
+      "note": "Timed reversal unsupported. Manual routing required.",
+      "edges": {},
+      "unsupported": true
+    }
+  },
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "The unsupported timed reversal blocks routing."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "The unsupported timed reversal blocks routing.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.340974106,
+      85.817168598
+    ]
+  ],
+  "decision_points": [
+    [
+      20.340974106,
+      85.817168598
+    ]
+  ],
+  "checksum": "aadc73a0b3a9101ece11f7a593a3e243308af8d2fa5a24000f2007a3072efdec"
+}

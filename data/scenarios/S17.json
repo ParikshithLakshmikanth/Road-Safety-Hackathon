@@ -1,0 +1,353 @@
+{
+  "id": "S17",
+  "version": 1,
+  "seed": 434,
+  "title": "Booth on the toll slip",
+  "environment": "Highway",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Toll booth",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.326999999999998,
+    85.821
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.326974123,
+        85.817168943
+      ],
+      "depot": [
+        20.326035615,
+        85.812003925
+      ],
+      "reserve": [
+        20.323241974,
+        85.813059668
+      ],
+      "inA": [
+        20.326865764,
+        85.819851642
+      ],
+      "outA": [
+        20.326882555,
+        85.822341829
+      ],
+      "inB": [
+        20.327118728,
+        85.819849723
+      ],
+      "outB": [
+        20.327135519,
+        85.822339914
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.326035615,
+            85.812003925
+          ],
+          [
+            20.326140004,
+            85.81407199
+          ],
+          [
+            20.326918446,
+            85.81561771
+          ],
+          [
+            20.326974123,
+            85.817168943
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.323241974,
+            85.813059668
+          ],
+          [
+            20.324048046,
+            85.812019102
+          ],
+          [
+            20.326035615,
+            85.812003925
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Through lane",
+        "points": [
+          [
+            20.326974123,
+            85.817168943
+          ],
+          [
+            20.326312312,
+            85.818170096
+          ],
+          [
+            20.326823939,
+            85.819277272
+          ],
+          [
+            20.326865764,
+            85.819851642
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Through lane",
+        "points": [
+          [
+            20.326865764,
+            85.819851642
+          ],
+          [
+            20.326882555,
+            85.822341829
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.326882555,
+            85.822341829
+          ],
+          [
+            20.326881093,
+            85.825885752
+          ],
+          [
+            20.32604262,
+            85.826418875
+          ],
+          [
+            20.325135638,
+            85.825898925
+          ],
+          [
+            20.325080134,
+            85.817662244
+          ],
+          [
+            20.326974123,
+            85.817168943
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Toll slip",
+        "points": [
+          [
+            20.327118728,
+            85.819849723
+          ],
+          [
+            20.327135519,
+            85.822339914
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "motorway_link"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.327135519,
+            85.822339914
+          ],
+          [
+            20.327184651,
+            85.825883461
+          ],
+          [
+            20.328030198,
+            85.826403881
+          ],
+          [
+            20.328930105,
+            85.825870286
+          ],
+          [
+            20.32887459,
+            85.817633404
+          ],
+          [
+            20.326974123,
+            85.817168943
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Entry slip",
+        "points": [
+          [
+            20.326974123,
+            85.817168943
+          ],
+          [
+            20.328371253,
+            85.818020359
+          ],
+          [
+            20.327926975,
+            85.819125226
+          ],
+          [
+            20.327118728,
+            85.819849723
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Toll booth",
+        "site": "B",
+        "point": [
+          20.327405257,
+          85.820805365
+        ],
+        "visible": true,
+        "quality": 0.96
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "The booth cue distinguishes the slip from through traffic."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "The booth cue distinguishes the slip from through traffic.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.326974123,
+      85.817168943
+    ]
+  ],
+  "decision_points": [
+    [
+      20.326974123,
+      85.817168943
+    ]
+  ],
+  "checksum": "272eef3cd4edeb436b6f761b8dec61a772fed6b218ea9a4075391575f9786ba6"
+}

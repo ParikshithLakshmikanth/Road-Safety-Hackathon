@@ -1,0 +1,547 @@
+{
+  "id": "S42",
+  "version": 1,
+  "seed": 459,
+  "title": "Diffuse urban GPS",
+  "environment": "Urban",
+  "region": "Odisha",
+  "difficulty": "Advanced",
+  "ambiguity": "Large radius",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.369,
+    85.833
+  ],
+  "crs": "EPSG:4326",
+  "radius": 310,
+  "sigma": 240,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.368974335,
+        85.829167891
+      ],
+      "depot": [
+        20.368036114,
+        85.824001398
+      ],
+      "reserve": [
+        20.365242418,
+        85.825057257
+      ],
+      "inA": [
+        20.368350865,
+        85.831855194
+      ],
+      "outA": [
+        20.368367518,
+        85.834346057
+      ],
+      "inB": [
+        20.369281411,
+        85.831848191
+      ],
+      "outB": [
+        20.369298065,
+        85.834339068
+      ],
+      "inC": [
+        20.370094509,
+        85.831842071
+      ],
+      "outC": [
+        20.370111163,
+        85.834332962
+      ],
+      "inD": [
+        20.367582939,
+        85.831860973
+      ],
+      "outD": [
+        20.367599592,
+        85.834351824
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.368036114,
+            85.824001398
+          ],
+          [
+            20.368140388,
+            85.826070036
+          ],
+          [
+            20.368918745,
+            85.82761623
+          ],
+          [
+            20.368974335,
+            85.829167891
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.365242418,
+            85.825057257
+          ],
+          [
+            20.366048546,
+            85.824016455
+          ],
+          [
+            20.368036114,
+            85.824001398
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Main road",
+        "points": [
+          [
+            20.368974335,
+            85.829167891
+          ],
+          [
+            20.368312469,
+            85.830169277
+          ],
+          [
+            20.368154584,
+            85.831281829
+          ],
+          [
+            20.368350865,
+            85.831855194
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Main road",
+        "points": [
+          [
+            20.368350865,
+            85.831855194
+          ],
+          [
+            20.368367518,
+            85.834346057
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.368367518,
+            85.834346057
+          ],
+          [
+            20.368262867,
+            85.837891711
+          ],
+          [
+            20.36804232,
+            85.838420301
+          ],
+          [
+            20.367135368,
+            85.837900152
+          ],
+          [
+            20.36708032,
+            85.829661209
+          ],
+          [
+            20.368974335,
+            85.829167891
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Deck",
+        "points": [
+          [
+            20.368974335,
+            85.829167891
+          ],
+          [
+            20.369649563,
+            85.8301592
+          ],
+          [
+            20.369364293,
+            85.83127272
+          ],
+          [
+            20.369281411,
+            85.831848191
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Deck",
+        "points": [
+          [
+            20.369281411,
+            85.831848191
+          ],
+          [
+            20.369298065,
+            85.834339068
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 1,
+        "direction": "east",
+        "weight": 1,
+        "bridge": true,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.369298065,
+            85.834339068
+          ],
+          [
+            20.369379524,
+            85.83788335
+          ],
+          [
+            20.370029897,
+            85.838405427
+          ],
+          [
+            20.370929833,
+            85.837871742
+          ],
+          [
+            20.370874775,
+            85.829632598
+          ],
+          [
+            20.368974335,
+            85.829167891
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterC",
+        "u": "split",
+        "v": "inC",
+        "name": "Tunnel",
+        "points": [
+          [
+            20.368974335,
+            85.829167891
+          ],
+          [
+            20.369649563,
+            85.8301592
+          ],
+          [
+            20.37042132,
+            85.83126476
+          ],
+          [
+            20.370094509,
+            85.831842071
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadC",
+        "u": "inC",
+        "v": "outC",
+        "name": "Tunnel",
+        "points": [
+          [
+            20.370094509,
+            85.831842071
+          ],
+          [
+            20.370111163,
+            85.834332962
+          ]
+        ],
+        "speed": 12,
+        "site": "C",
+        "level": -1,
+        "direction": "east",
+        "weight": 1,
+        "tunnel": true,
+        "class": "primary"
+      },
+      {
+        "id": "returnC",
+        "u": "outC",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.370111163,
+            85.834332962
+          ],
+          [
+            20.370355243,
+            85.837876044
+          ],
+          [
+            20.370029897,
+            85.838405427
+          ],
+          [
+            20.370929833,
+            85.837871742
+          ],
+          [
+            20.370874775,
+            85.829632598
+          ],
+          [
+            20.368974335,
+            85.829167891
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterD",
+        "u": "split",
+        "v": "inD",
+        "name": "Service lane",
+        "points": [
+          [
+            20.368974335,
+            85.829167891
+          ],
+          [
+            20.368312469,
+            85.830169277
+          ],
+          [
+            20.367156281,
+            85.831289346
+          ],
+          [
+            20.367582939,
+            85.831860973
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadD",
+        "u": "inD",
+        "v": "outD",
+        "name": "Service lane",
+        "points": [
+          [
+            20.367582939,
+            85.831860973
+          ],
+          [
+            20.367599592,
+            85.834351824
+          ]
+        ],
+        "speed": 12,
+        "site": "D",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnD",
+        "u": "outD",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.367599592,
+            85.834351824
+          ],
+          [
+            20.367341353,
+            85.83789861
+          ],
+          [
+            20.36804232,
+            85.838420301
+          ],
+          [
+            20.367135368,
+            85.837900152
+          ],
+          [
+            20.36708032,
+            85.829661209
+          ],
+          [
+            20.368974335,
+            85.829167891
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Bus shelter",
+        "point": [
+          20.368657012,
+          85.833050483
+        ],
+        "site": "A",
+        "visible": true,
+        "quality": 0.71
+      },
+      {
+        "name": "Water tower",
+        "point": [
+          20.369327673,
+          85.833361606
+        ],
+        "site": "B",
+        "visible": false,
+        "quality": 0.5
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "All four hypotheses retain nonzero mass."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "All four hypotheses retain nonzero mass.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.368974335,
+      85.829167891
+    ]
+  ],
+  "decision_points": [
+    [
+      20.368974335,
+      85.829167891
+    ]
+  ],
+  "checksum": "c48e821e4606c9e8d40af2940ea6ea985148187c3097cdb9bc788216e8c0dc8f"
+}

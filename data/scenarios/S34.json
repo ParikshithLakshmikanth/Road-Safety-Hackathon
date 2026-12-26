@@ -1,0 +1,373 @@
+{
+  "id": "S34",
+  "version": 1,
+  "seed": 451,
+  "title": "Market and depot share a name",
+  "environment": "Urban",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Shared name",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.355,
+    85.833
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.354974352,
+        85.829168236
+      ],
+      "depot": [
+        20.354036152,
+        85.824002205
+      ],
+      "reserve": [
+        20.351242447,
+        85.825057955
+      ],
+      "inA": [
+        20.354856798,
+        85.831851489
+      ],
+      "outA": [
+        20.35487344,
+        85.834342136
+      ],
+      "inB": [
+        20.35522721,
+        85.831848704
+      ],
+      "outB": [
+        20.355243853,
+        85.834339356
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.354036152,
+            85.824002205
+          ],
+          [
+            20.354140418,
+            85.826070657
+          ],
+          [
+            20.354918768,
+            85.827616715
+          ],
+          [
+            20.354974352,
+            85.829168236
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.351242447,
+            85.825057955
+          ],
+          [
+            20.352048581,
+            85.824017251
+          ],
+          [
+            20.354036152,
+            85.824002205
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Janata market",
+        "points": [
+          [
+            20.354974352,
+            85.829168236
+          ],
+          [
+            20.354312481,
+            85.830169529
+          ],
+          [
+            20.354812297,
+            85.831277031
+          ],
+          [
+            20.354856798,
+            85.831851489
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Janata market",
+        "points": [
+          [
+            20.354856798,
+            85.831851489
+          ],
+          [
+            20.35487344,
+            85.834342136
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.35487344,
+            85.834342136
+          ],
+          [
+            20.354869959,
+            85.837886724
+          ],
+          [
+            20.354042295,
+            85.838419808
+          ],
+          [
+            20.353135344,
+            85.837899701
+          ],
+          [
+            20.353080332,
+            85.829661501
+          ],
+          [
+            20.354974352,
+            85.829168236
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Janata depot",
+        "points": [
+          [
+            20.354974352,
+            85.829168236
+          ],
+          [
+            20.355649576,
+            85.830159459
+          ],
+          [
+            20.355293833,
+            85.831273408
+          ],
+          [
+            20.35522721,
+            85.831848704
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Janata depot",
+        "points": [
+          [
+            20.35522721,
+            85.831848704
+          ],
+          [
+            20.355243853,
+            85.834339356
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.355243853,
+            85.834339356
+          ],
+          [
+            20.355314455,
+            85.837883398
+          ],
+          [
+            20.356029875,
+            85.838404944
+          ],
+          [
+            20.356929815,
+            85.837871312
+          ],
+          [
+            20.356874792,
+            85.829632911
+          ],
+          [
+            20.354974352,
+            85.829168236
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Janata",
+        "site": "A",
+        "point": [
+          20.354801242,
+          85.833001493
+        ],
+        "visible": true,
+        "quality": 0.96
+      },
+      {
+        "name": "Janata",
+        "site": "B",
+        "point": [
+          20.355198758,
+          85.832998507
+        ],
+        "visible": true,
+        "quality": 0.96
+      },
+      {
+        "name": "Depot entrance",
+        "site": "B",
+        "point": [
+          20.355252068,
+          85.832863987
+        ],
+        "visible": true,
+        "quality": 0.96
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "The depot entrance identifies a unique location."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "The depot entrance identifies a unique location.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.354974352,
+      85.829168236
+    ]
+  ],
+  "decision_points": [
+    [
+      20.354974352,
+      85.829168236
+    ]
+  ],
+  "checksum": "cd7d551ee406a26bcdd6815162607b660a547e64a35fde6beab787a3143080a8"
+}

@@ -1,0 +1,377 @@
+{
+  "id": "S26",
+  "version": 1,
+  "seed": 443,
+  "title": "Two villages named Balianta",
+  "environment": "Rural",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Duplicate locality",
+  "language": "or",
+  "source": "Synthetic",
+  "gps": [
+    20.341,
+    85.833
+  ],
+  "crs": "EPSG:4326",
+  "radius": 185,
+  "sigma": 130,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.340974369,
+        85.829168581
+      ],
+      "depot": [
+        20.340036191,
+        85.824003011
+      ],
+      "reserve": [
+        20.337242476,
+        85.825058652
+      ],
+      "inA": [
+        20.340179219,
+        85.831856684
+      ],
+      "outA": [
+        20.34019585,
+        85.834347095
+      ],
+      "inB": [
+        20.341986109,
+        85.831843105
+      ],
+      "outB": [
+        20.342002742,
+        85.834333545
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.340036191,
+            85.824003011
+          ],
+          [
+            20.340140447,
+            85.826071277
+          ],
+          [
+            20.340918792,
+            85.827617199
+          ],
+          [
+            20.340974369,
+            85.829168581
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.337242476,
+            85.825058652
+          ],
+          [
+            20.338048617,
+            85.824018046
+          ],
+          [
+            20.340036191,
+            85.824003011
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Balianta West",
+        "points": [
+          [
+            20.340974369,
+            85.829168581
+          ],
+          [
+            20.340312492,
+            85.830169781
+          ],
+          [
+            20.339931446,
+            85.831283808
+          ],
+          [
+            20.340179219,
+            85.831856684
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Balianta West",
+        "points": [
+          [
+            20.340179219,
+            85.831856684
+          ],
+          [
+            20.34019585,
+            85.834347095
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "locality": "West block",
+        "alias": "Balianta",
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.34019585,
+            85.834347095
+          ],
+          [
+            20.340056835,
+            85.837892362
+          ],
+          [
+            20.340042269,
+            85.838419315
+          ],
+          [
+            20.339135319,
+            85.83789925
+          ],
+          [
+            20.339080344,
+            85.829661792
+          ],
+          [
+            20.340974369,
+            85.829168581
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Balianta East",
+        "points": [
+          [
+            20.340974369,
+            85.829168581
+          ],
+          [
+            20.34164959,
+            85.830159718
+          ],
+          [
+            20.342280402,
+            85.831266147
+          ],
+          [
+            20.341986109,
+            85.831843105
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Balianta East",
+        "points": [
+          [
+            20.341986109,
+            85.831843105
+          ],
+          [
+            20.342002742,
+            85.834333545
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "locality": "East block",
+        "alias": "Balianta",
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.342002742,
+            85.834333545
+          ],
+          [
+            20.342225108,
+            85.837876151
+          ],
+          [
+            20.342029853,
+            85.838404462
+          ],
+          [
+            20.342929797,
+            85.837870882
+          ],
+          [
+            20.34287481,
+            85.829633223
+          ],
+          [
+            20.340974369,
+            85.829168581
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Balianta",
+        "site": "A",
+        "point": [
+          20.340232071,
+          85.833005765
+        ],
+        "visible": true,
+        "quality": 0.96
+      },
+      {
+        "name": "Balianta",
+        "site": "B",
+        "point": [
+          20.341767929,
+          85.832994235
+        ],
+        "visible": true,
+        "quality": 0.96
+      },
+      {
+        "name": "Block office",
+        "site": "B",
+        "point": [
+          20.341951176,
+          85.833376023
+        ],
+        "visible": true,
+        "quality": 0.96
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "The two blocks keep separate IDs."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "The two blocks keep separate IDs.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.340974369,
+      85.829168581
+    ]
+  ],
+  "decision_points": [
+    [
+      20.340974369,
+      85.829168581
+    ]
+  ],
+  "checksum": "d80031312a06db954ccdbc7d7d013509255857a404c2d3b7adfa487522c220bf"
+}

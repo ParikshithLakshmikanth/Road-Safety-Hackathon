@@ -1,0 +1,16 @@
+{
+  "type": "FeatureCollection",
+  "name": "Fictional training cues on an illustrative road overlay",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {"type":"Point","coordinates":[85.824679,20.295151]},
+      "properties": {"name":"Simulated blue railing","visible":true,"quality":0.78,"simulation":true}
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type":"Point","coordinates":[85.824862,20.295085]},
+      "properties": {"name":"Simulated bus bay","visible":false,"quality":0.65,"simulation":true}
+    }
+  ]
+}

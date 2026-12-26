@@ -1,0 +1,368 @@
+{
+  "id": "S09",
+  "version": 1,
+  "seed": 426,
+  "title": "Last fix at tunnel portal",
+  "environment": "Urban",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Aged GPS",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.313,
+    85.821
+  ],
+  "crs": "EPSG:4326",
+  "radius": 135,
+  "sigma": 72,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.31297414,
+        85.817169287
+      ],
+      "depot": [
+        20.312035654,
+        85.812004729
+      ],
+      "reserve": [
+        20.309242004,
+        85.813060364
+      ],
+      "inA": [
+        20.312992251,
+        85.819850786
+      ],
+      "outA": [
+        20.313009031,
+        85.822340751
+      ],
+      "inB": [
+        20.313606593,
+        85.819846128
+      ],
+      "outB": [
+        20.313623374,
+        85.822336103
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.312035654,
+            85.812004729
+          ],
+          [
+            20.312140033,
+            85.814072609
+          ],
+          [
+            20.31291847,
+            85.815618194
+          ],
+          [
+            20.31297414,
+            85.817169287
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.309242004,
+            85.813060364
+          ],
+          [
+            20.310048082,
+            85.812019895
+          ],
+          [
+            20.312035654,
+            85.812004729
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Portal",
+        "points": [
+          [
+            20.31297414,
+            85.817169287
+          ],
+          [
+            20.312312323,
+            85.818170347
+          ],
+          [
+            20.312988373,
+            85.819276179
+          ],
+          [
+            20.312992251,
+            85.819850786
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Portal",
+        "points": [
+          [
+            20.312992251,
+            85.819850786
+          ],
+          [
+            20.313009031,
+            85.822340751
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.313009031,
+            85.822340751
+          ],
+          [
+            20.31303285,
+            85.825884167
+          ],
+          [
+            20.312042594,
+            85.826418383
+          ],
+          [
+            20.311135613,
+            85.825898475
+          ],
+          [
+            20.311080146,
+            85.817662535
+          ],
+          [
+            20.31297414,
+            85.817169287
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Tunnel interior",
+        "points": [
+          [
+            20.31297414,
+            85.817169287
+          ],
+          [
+            20.31364942,
+            85.818160197
+          ],
+          [
+            20.313787018,
+            85.819270121
+          ],
+          [
+            20.313606593,
+            85.819846128
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Tunnel interior",
+        "points": [
+          [
+            20.313606593,
+            85.819846128
+          ],
+          [
+            20.313623374,
+            85.822336103
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": -1,
+        "direction": "east",
+        "weight": 1,
+        "tunnel": true,
+        "quality": 0.68,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.313623374,
+            85.822336103
+          ],
+          [
+            20.313770062,
+            85.825878607
+          ],
+          [
+            20.314030176,
+            85.8264034
+          ],
+          [
+            20.314930087,
+            85.825869857
+          ],
+          [
+            20.314874608,
+            85.817633716
+          ],
+          [
+            20.31297414,
+            85.817169287
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Tunnel lighting",
+        "site": "B",
+        "point": [
+          20.313407131,
+          85.821083112
+        ],
+        "visible": true,
+        "quality": 0.96
+      },
+      {
+        "name": "Portal sign",
+        "site": "A",
+        "point": [
+          20.312951923,
+          85.820569387
+        ],
+        "visible": true,
+        "quality": 0.63
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [
+    "Fix age 45 s. Error scale expanded to 72 m."
+  ],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "The stale portal point retains interior probability."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "age": 45,
+  "oracle": "The stale portal point retains interior probability.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.31297414,
+      85.817169287
+    ]
+  ],
+  "decision_points": [
+    [
+      20.31297414,
+      85.817169287
+    ]
+  ],
+  "checksum": "6369bb9500f2defd4bd2100d81d54313d35d8c9f6f8c8e19b33cf73a688f4883"
+}

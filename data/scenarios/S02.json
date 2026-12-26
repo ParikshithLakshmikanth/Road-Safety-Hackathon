@@ -1,0 +1,352 @@
+{
+  "id": "S02",
+  "version": 1,
+  "seed": 419,
+  "title": "Distant median opening",
+  "environment": "Highway",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Carriageway",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.299,
+    85.833
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.298974419,
+        85.829169615
+      ],
+      "depot": [
+        20.298036305,
+        85.824005425
+      ],
+      "reserve": [
+        20.295242564,
+        85.825060739
+      ],
+      "inA": [
+        20.298865852,
+        85.831851832
+      ],
+      "outA": [
+        20.29888245,
+        85.834341582
+      ],
+      "inB": [
+        20.299134141,
+        85.83414817
+      ],
+      "outB": [
+        20.299117539,
+        85.831658416
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.298036305,
+            85.824005425
+          ],
+          [
+            20.298140535,
+            85.826073135
+          ],
+          [
+            20.298918863,
+            85.827618651
+          ],
+          [
+            20.298974419,
+            85.829169615
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.295242564,
+            85.825060739
+          ],
+          [
+            20.296048722,
+            85.824020426
+          ],
+          [
+            20.298036305,
+            85.824005425
+          ]
+        ],
+        "speed": 2,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Eastbound",
+        "points": [
+          [
+            20.298974419,
+            85.829169615
+          ],
+          [
+            20.298312526,
+            85.830170535
+          ],
+          [
+            20.298824071,
+            85.83127756
+          ],
+          [
+            20.298865852,
+            85.831851832
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Eastbound",
+        "points": [
+          [
+            20.298865852,
+            85.831851832
+          ],
+          [
+            20.29888245,
+            85.834341582
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Westbound",
+        "points": [
+          [
+            20.299134141,
+            85.83414817
+          ],
+          [
+            20.299117539,
+            85.831658416
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 0,
+        "direction": "west",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Median opening",
+        "points": [
+          [
+            20.298974419,
+            85.829169615
+          ],
+          [
+            20.298150628,
+            85.841146307
+          ],
+          [
+            20.299058518,
+            85.841809907
+          ],
+          [
+            20.299541945,
+            85.841135958
+          ],
+          [
+            20.299134141,
+            85.83414817
+          ]
+        ],
+        "speed": 19,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "West crossover",
+        "points": [
+          [
+            20.299117539,
+            85.831658416
+          ],
+          [
+            20.299879789,
+            85.829450106
+          ],
+          [
+            20.298974419,
+            85.829169615
+          ]
+        ],
+        "speed": 12,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "cross",
+        "u": "outA",
+        "v": "inB",
+        "name": "East crossover",
+        "points": [
+          [
+            20.29888245,
+            85.834341582
+          ],
+          [
+            20.298927598,
+            85.841140528
+          ],
+          [
+            20.299055095,
+            85.841292803
+          ],
+          [
+            20.299180564,
+            85.841138646
+          ],
+          [
+            20.299134141,
+            85.83414817
+          ]
+        ],
+        "speed": 12,
+        "turnaround": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Bus shelter",
+        "point": [
+          20.298657008,
+          85.833050451
+        ],
+        "site": "A",
+        "visible": true,
+        "quality": 0.71
+      },
+      {
+        "name": "Water tower",
+        "point": [
+          20.299327668,
+          85.833361451
+        ],
+        "site": "B",
+        "visible": false,
+        "quality": 0.5
+      }
+    ]
+  },
+  "truth": "A",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "A to B recovery passes through the east crossover."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "A to B recovery passes through the east crossover.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.298974419,
+      85.829169615
+    ]
+  ],
+  "decision_points": [
+    [
+      20.298974419,
+      85.829169615
+    ]
+  ],
+  "checksum": "7c379f74233263a33835337b0b41c9e35c456a6470a27f4b68c7ed773e684d59"
+}

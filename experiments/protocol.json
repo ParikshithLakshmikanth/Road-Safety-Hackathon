@@ -1,0 +1,399 @@
+{
+  "version": "simulation-1",
+  "synthetic": true,
+  "seed": 417,
+  "heldout": {
+    "graph_family": "directed nested bypasses",
+    "trial_seed": 59417,
+    "layouts": [
+      {
+        "id": "H01",
+        "seed": 20011,
+        "center": [
+          20.406,
+          85.75
+        ]
+      },
+      {
+        "id": "H02",
+        "seed": 20040,
+        "center": [
+          20.406,
+          85.761
+        ]
+      },
+      {
+        "id": "H03",
+        "seed": 20069,
+        "center": [
+          20.406,
+          85.772
+        ]
+      },
+      {
+        "id": "H04",
+        "seed": 20098,
+        "center": [
+          20.406,
+          85.783
+        ]
+      },
+      {
+        "id": "H05",
+        "seed": 20127,
+        "center": [
+          20.406,
+          85.794
+        ]
+      },
+      {
+        "id": "H06",
+        "seed": 20156,
+        "center": [
+          20.406,
+          85.805
+        ]
+      },
+      {
+        "id": "H07",
+        "seed": 20185,
+        "center": [
+          20.406,
+          85.816
+        ]
+      },
+      {
+        "id": "H08",
+        "seed": 20214,
+        "center": [
+          20.406,
+          85.827
+        ]
+      },
+      {
+        "id": "H09",
+        "seed": 20243,
+        "center": [
+          20.418,
+          85.75
+        ]
+      },
+      {
+        "id": "H10",
+        "seed": 20272,
+        "center": [
+          20.418,
+          85.761
+        ]
+      },
+      {
+        "id": "H11",
+        "seed": 20301,
+        "center": [
+          20.418,
+          85.772
+        ]
+      },
+      {
+        "id": "H12",
+        "seed": 20330,
+        "center": [
+          20.418,
+          85.783
+        ]
+      },
+      {
+        "id": "H13",
+        "seed": 20359,
+        "center": [
+          20.418,
+          85.794
+        ]
+      },
+      {
+        "id": "H14",
+        "seed": 20388,
+        "center": [
+          20.418,
+          85.805
+        ]
+      },
+      {
+        "id": "H15",
+        "seed": 20417,
+        "center": [
+          20.418,
+          85.816
+        ]
+      },
+      {
+        "id": "H16",
+        "seed": 20446,
+        "center": [
+          20.418,
+          85.827
+        ]
+      },
+      {
+        "id": "H17",
+        "seed": 20475,
+        "center": [
+          20.43,
+          85.75
+        ]
+      },
+      {
+        "id": "H18",
+        "seed": 20504,
+        "center": [
+          20.43,
+          85.761
+        ]
+      },
+      {
+        "id": "H19",
+        "seed": 20533,
+        "center": [
+          20.43,
+          85.772
+        ]
+      },
+      {
+        "id": "H20",
+        "seed": 20562,
+        "center": [
+          20.43,
+          85.783
+        ]
+      },
+      {
+        "id": "H21",
+        "seed": 20591,
+        "center": [
+          20.43,
+          85.794
+        ]
+      },
+      {
+        "id": "H22",
+        "seed": 20620,
+        "center": [
+          20.43,
+          85.805
+        ]
+      },
+      {
+        "id": "H23",
+        "seed": 20649,
+        "center": [
+          20.43,
+          85.816
+        ]
+      },
+      {
+        "id": "H24",
+        "seed": 20678,
+        "center": [
+          20.43,
+          85.827
+        ]
+      },
+      {
+        "id": "H25",
+        "seed": 20707,
+        "center": [
+          20.442,
+          85.75
+        ]
+      },
+      {
+        "id": "H26",
+        "seed": 20736,
+        "center": [
+          20.442,
+          85.761
+        ]
+      },
+      {
+        "id": "H27",
+        "seed": 20765,
+        "center": [
+          20.442,
+          85.772
+        ]
+      },
+      {
+        "id": "H28",
+        "seed": 20794,
+        "center": [
+          20.442,
+          85.783
+        ]
+      },
+      {
+        "id": "H29",
+        "seed": 20823,
+        "center": [
+          20.442,
+          85.794
+        ]
+      },
+      {
+        "id": "H30",
+        "seed": 20852,
+        "center": [
+          20.442,
+          85.805
+        ]
+      },
+      {
+        "id": "H31",
+        "seed": 20881,
+        "center": [
+          20.442,
+          85.816
+        ]
+      },
+      {
+        "id": "H32",
+        "seed": 20910,
+        "center": [
+          20.442,
+          85.827
+        ]
+      },
+      {
+        "id": "H33",
+        "seed": 20939,
+        "center": [
+          20.454,
+          85.75
+        ]
+      },
+      {
+        "id": "H34",
+        "seed": 20968,
+        "center": [
+          20.454,
+          85.761
+        ]
+      },
+      {
+        "id": "H35",
+        "seed": 20997,
+        "center": [
+          20.454,
+          85.772
+        ]
+      },
+      {
+        "id": "H36",
+        "seed": 21026,
+        "center": [
+          20.454,
+          85.783
+        ]
+      },
+      {
+        "id": "H37",
+        "seed": 21055,
+        "center": [
+          20.454,
+          85.794
+        ]
+      },
+      {
+        "id": "H38",
+        "seed": 21084,
+        "center": [
+          20.454,
+          85.805
+        ]
+      },
+      {
+        "id": "H39",
+        "seed": 21113,
+        "center": [
+          20.454,
+          85.816
+        ]
+      },
+      {
+        "id": "H40",
+        "seed": 21142,
+        "center": [
+          20.454,
+          85.827
+        ]
+      }
+    ],
+    "per_layout": 100
+  },
+  "stress": {
+    "trial_seed": 417,
+    "per_layout": 100
+  },
+  "smoke": {
+    "trial_seed": 417,
+    "per_layout": 3
+  },
+  "primary": [
+    "nearest",
+    "network",
+    "posterior",
+    "onequestion"
+  ],
+  "ablations": [
+    "fastest",
+    "no_question",
+    "stationary",
+    "information"
+  ],
+  "gps_sigma_m": [
+    8,
+    20,
+    40,
+    60,
+    90
+  ],
+  "radius_sigma": [
+    1.4,
+    2,
+    3
+  ],
+  "traffic_factor": [
+    0.55,
+    1.15
+  ],
+  "unit_offline": 0.12,
+  "missing_tag": 0.2,
+  "obscured_sign": 0.25,
+  "stale": 0.025,
+  "network_down": 0.02,
+  "reliability": [
+    0.6,
+    0.97
+  ],
+  "dropout": 0.12,
+  "question_s": [
+    5,
+    15
+  ],
+  "budget": 2,
+  "confirmation_p": 0.9,
+  "approval_delay_s": 4,
+  "shared_rule": "lock approved common prefix for the first caller response only if all immediate answer branches retain that unit and the response fits the usable interval. Final approval at answer completion incurs a separate delay.",
+  "review_delay_s": [
+    0,
+    30,
+    60,
+    90,
+    120
+  ],
+  "base_review_s": 30,
+  "review_rule": "Before committing to a branch, review if fewer than two candidates survive or the intended site's posterior is below 0.90. A reviewer adds delay without revealing the site.",
+  "truth_rule": "Uniform among tagged site edges. Simulate an observation around the middle of its geometry. Evaluate approach identification at the projected point on that edge.",
+  "failure_rule": "Block automatic decisions on stale telemetry, outages or no complete feasible action. A missed ground truth has no arrival. No external resolution assumed.",
+  "missing_time_floor_s": 900,
+  "bootstrap": 1000
+}

@@ -1,0 +1,363 @@
+{
+  "id": "S03",
+  "version": 1,
+  "seed": 420,
+  "title": "Service road exit",
+  "environment": "Highway",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Service road",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.299,
+    85.845
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.298974682,
+        85.841169599
+      ],
+      "depot": [
+        20.298036919,
+        85.836005316
+      ],
+      "reserve": [
+        20.295243094,
+        85.837060419
+      ],
+      "inA": [
+        20.29886593,
+        85.843851818
+      ],
+      "outA": [
+        20.298882358,
+        85.846341578
+      ],
+      "inB": [
+        20.299118897,
+        85.84384994
+      ],
+      "outB": [
+        20.299135325,
+        85.846339705
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.298036919,
+            85.836005316
+          ],
+          [
+            20.298141006,
+            85.838073042
+          ],
+          [
+            20.298919232,
+            85.839618625
+          ],
+          [
+            20.298974682,
+            85.841169599
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.295243094,
+            85.837060419
+          ],
+          [
+            20.296049326,
+            85.836020165
+          ],
+          [
+            20.298036919,
+            85.836005316
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Main highway",
+        "points": [
+          [
+            20.298974682,
+            85.841169599
+          ],
+          [
+            20.298312718,
+            85.842170471
+          ],
+          [
+            20.298824189,
+            85.84327754
+          ],
+          [
+            20.29886593,
+            85.843851818
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Main highway",
+        "points": [
+          [
+            20.29886593,
+            85.843851818
+          ],
+          [
+            20.298882358,
+            85.846341578
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 0.6,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.298882358,
+            85.846341578
+          ],
+          [
+            20.298880379,
+            85.84988489
+          ],
+          [
+            20.298041818,
+            85.850417784
+          ],
+          [
+            20.297134903,
+            85.849897775
+          ],
+          [
+            20.297080601,
+            85.841662504
+          ],
+          [
+            20.298974682,
+            85.841169599
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Service lane",
+        "points": [
+          [
+            20.298974682,
+            85.841169599
+          ],
+          [
+            20.299649828,
+            85.842160534
+          ],
+          [
+            20.299153046,
+            85.843275098
+          ],
+          [
+            20.299118897,
+            85.84384994
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Service lane",
+        "points": [
+          [
+            20.299118897,
+            85.84384994
+          ],
+          [
+            20.299135325,
+            85.846339705
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 0,
+        "direction": "east",
+        "weight": 0.4,
+        "class": "service"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.299135325,
+            85.846339705
+          ],
+          [
+            20.29918394,
+            85.849882649
+          ],
+          [
+            20.30002942,
+            85.850403118
+          ],
+          [
+            20.300929415,
+            85.849869763
+          ],
+          [
+            20.300875101,
+            85.841634292
+          ],
+          [
+            20.298974682,
+            85.841169599
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Local shops",
+        "site": "B",
+        "point": [
+          20.299126484,
+          85.844999062
+        ],
+        "visible": true,
+        "quality": 1
+      },
+      {
+        "name": "Weighbridge",
+        "site": "A",
+        "point": [
+          20.298546377,
+          85.844716069
+        ],
+        "visible": true,
+        "quality": 0.63
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "The shops distinguish the service approach."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "The shops distinguish the service approach.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.298974682,
+      85.841169599
+    ]
+  ],
+  "decision_points": [
+    [
+      20.298974682,
+      85.841169599
+    ]
+  ],
+  "checksum": "08872e12c40f0da9c76202861a1be1f5a6465fb596a790e2fb66e017c76e84d3"
+}

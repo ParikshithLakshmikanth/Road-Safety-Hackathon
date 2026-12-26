@@ -1,0 +1,363 @@
+{
+  "id": "S04",
+  "version": 1,
+  "seed": 421,
+  "title": "Village railway crossing",
+  "environment": "Rural",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Landmark",
+  "language": "or",
+  "source": "Synthetic",
+  "gps": [
+    20.299,
+    85.857
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.298963642,
+        85.851445897
+      ],
+      "depot": [
+        20.297604272,
+        85.843957597
+      ],
+      "reserve": [
+        20.293553143,
+        85.845487275
+      ],
+      "inA": [
+        20.298805709,
+        85.855335115
+      ],
+      "outA": [
+        20.298829282,
+        85.858945282
+      ],
+      "inB": [
+        20.299172513,
+        85.85533242
+      ],
+      "outB": [
+        20.299196086,
+        85.858942596
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.297604272,
+            85.843957597
+          ],
+          [
+            20.297755055,
+            85.846955808
+          ],
+          [
+            20.298883366,
+            85.849196972
+          ],
+          [
+            20.298963642,
+            85.851445897
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.293553143,
+            85.845487275
+          ],
+          [
+            20.294722255,
+            85.843978979
+          ],
+          [
+            20.297604272,
+            85.843957597
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Village road",
+        "points": [
+          [
+            20.298963642,
+            85.851445897
+          ],
+          [
+            20.298003704,
+            85.8528971
+          ],
+          [
+            20.298745238,
+            85.854502405
+          ],
+          [
+            20.298805709,
+            85.855335115
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Village road",
+        "points": [
+          [
+            20.298805709,
+            85.855335115
+          ],
+          [
+            20.298829282,
+            85.858945282
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": null,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.298829282,
+            85.858945282
+          ],
+          [
+            20.298826018,
+            85.864083104
+          ],
+          [
+            20.297610037,
+            85.86485569
+          ],
+          [
+            20.296295066,
+            85.864101555
+          ],
+          [
+            20.296217173,
+            85.852160426
+          ],
+          [
+            20.298963642,
+            85.851445897
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Station approach",
+        "points": [
+          [
+            20.298963642,
+            85.851445897
+          ],
+          [
+            20.29994252,
+            85.852882825
+          ],
+          [
+            20.299222083,
+            85.854498899
+          ],
+          [
+            20.299172513,
+            85.85533242
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Station approach",
+        "points": [
+          [
+            20.299172513,
+            85.85533242
+          ],
+          [
+            20.299196086,
+            85.858942596
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": null,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.299196086,
+            85.858942596
+          ],
+          [
+            20.299266184,
+            85.864079895
+          ],
+          [
+            20.300492074,
+            85.864834691
+          ],
+          [
+            20.301797135,
+            85.86406144
+          ],
+          [
+            20.301719219,
+            85.852119889
+          ],
+          [
+            20.298963642,
+            85.851445897
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Railway crossing",
+        "site": "B",
+        "point": [
+          20.299394455,
+          85.857219282
+        ],
+        "visible": true,
+        "quality": 0.96
+      },
+      {
+        "name": "Temple",
+        "site": "A",
+        "point": [
+          20.298544396,
+          85.857447691
+        ],
+        "visible": true,
+        "quality": 0.6
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "A draft rail crossing cue partitions the candidates."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "A draft rail crossing cue partitions the candidates.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.298963642,
+      85.851445897
+    ]
+  ],
+  "decision_points": [
+    [
+      20.298963642,
+      85.851445897
+    ]
+  ],
+  "checksum": "fba2d68096dbd96158a5495245348b44eadf588604f19f5148fd290f8c1dd2f2"
+}

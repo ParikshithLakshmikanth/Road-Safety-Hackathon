@@ -1,0 +1,357 @@
+{
+  "id": "S08",
+  "version": 1,
+  "seed": 425,
+  "title": "Riverside crossing",
+  "environment": "Urban",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Missing layer",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.299,
+    85.905
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.298975995,
+        85.90116952
+      ],
+      "depot": [
+        20.298039985,
+        85.896004782
+      ],
+      "reserve": [
+        20.295245747,
+        85.897058828
+      ],
+      "inA": [
+        20.298866321,
+        85.903851745
+      ],
+      "outA": [
+        20.298881896,
+        85.906341557
+      ],
+      "inB": [
+        20.299119293,
+        85.903849965
+      ],
+      "outB": [
+        20.299134868,
+        85.906339782
+      ],
+      "north": [
+        20.300264861,
+        85.90499111
+      ],
+      "south": [
+        20.297735139,
+        85.90500889
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.298039985,
+            85.896004782
+          ],
+          [
+            20.298143366,
+            85.898072585
+          ],
+          [
+            20.298921075,
+            85.899618496
+          ],
+          [
+            20.298975995,
+            85.90116952
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.295245747,
+            85.897058828
+          ],
+          [
+            20.296052351,
+            85.896018865
+          ],
+          [
+            20.298039985,
+            85.896004782
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Bridge",
+        "points": [
+          [
+            20.298975995,
+            85.90116952
+          ],
+          [
+            20.298313675,
+            85.902170155
+          ],
+          [
+            20.298824776,
+            85.903277441
+          ],
+          [
+            20.298866321,
+            85.903851745
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Bridge",
+        "points": [
+          [
+            20.298866321,
+            85.903851745
+          ],
+          [
+            20.298881896,
+            85.906341557
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 1,
+        "direction": "east",
+        "weight": 1,
+        "bridge": true,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.298881896,
+            85.906341557
+          ],
+          [
+            20.298878702,
+            85.909884933
+          ],
+          [
+            20.298039943,
+            85.910417513
+          ],
+          [
+            20.29713319,
+            85.909897145
+          ],
+          [
+            20.29708171,
+            85.901661704
+          ],
+          [
+            20.298975995,
+            85.90116952
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "south",
+        "name": "Bank access",
+        "points": [
+          [
+            20.298975995,
+            85.90116952
+          ],
+          [
+            20.297090717,
+            85.903098116
+          ],
+          [
+            20.297735139,
+            85.90500889
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "south",
+        "v": "north",
+        "name": "Bank road",
+        "points": [
+          [
+            20.297735139,
+            85.90500889
+          ],
+          [
+            20.300264861,
+            85.90499111
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "direction": "north",
+        "level": null,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "north",
+        "v": "split",
+        "name": "Upper turnaround",
+        "points": [
+          [
+            20.300264861,
+            85.90499111
+          ],
+          [
+            20.301147331,
+            85.901633042
+          ],
+          [
+            20.298975995,
+            85.90116952
+          ]
+        ],
+        "speed": 12,
+        "turnaround": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Bus shelter",
+        "point": [
+          20.29865698,
+          85.905050294
+        ],
+        "site": "A",
+        "visible": true,
+        "quality": 0.71
+      },
+      {
+        "name": "Water tower",
+        "point": [
+          20.299327526,
+          85.905361611
+        ],
+        "site": "B",
+        "visible": false,
+        "quality": 0.5
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [
+    "No layer tag on bank road. Connectivity comes from explicit links."
+  ],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "The crossing lacks a shared graph vertex."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "The crossing lacks a shared graph vertex.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.298975995,
+      85.90116952
+    ]
+  ],
+  "decision_points": [
+    [
+      20.298975995,
+      85.90116952
+    ]
+  ],
+  "checksum": "37427504d4e23eabff7d24ea4f5311159121e93c46f33e14fb61aa7c55580c20"
+}

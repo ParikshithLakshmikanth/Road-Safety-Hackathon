@@ -1,0 +1,377 @@
+{
+  "id": "S30",
+  "version": 1,
+  "seed": 447,
+  "title": "District bus stop",
+  "environment": "Rural",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Duplicate stop",
+  "language": "or",
+  "source": "Synthetic",
+  "gps": [
+    20.341,
+    85.881
+  ],
+  "crs": "EPSG:4326",
+  "radius": 310,
+  "sigma": 230,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.340961867,
+        85.875061204
+      ],
+      "depot": [
+        20.33950971,
+        85.867054056
+      ],
+      "reserve": [
+        20.335178987,
+        85.868689099
+      ],
+      "inA": [
+        20.339756262,
+        85.879227244
+      ],
+      "outA": [
+        20.339780978,
+        85.883087436
+      ],
+      "inB": [
+        20.342669017,
+        85.879206243
+      ],
+      "outB": [
+        20.342693737,
+        85.883066507
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.33950971,
+            85.867054056
+          ],
+          [
+            20.339670508,
+            85.870259948
+          ],
+          [
+            20.340876347,
+            85.872656503
+          ],
+          [
+            20.340961867,
+            85.875061204
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.335178987,
+            85.868689099
+          ],
+          [
+            20.336428923,
+            85.867076506
+          ],
+          [
+            20.33950971,
+            85.867054056
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Central West",
+        "points": [
+          [
+            20.340961867,
+            85.875061204
+          ],
+          [
+            20.339935533,
+            85.876612778
+          ],
+          [
+            20.33938085,
+            85.878339099
+          ],
+          [
+            20.339756262,
+            85.879227244
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Central West",
+        "points": [
+          [
+            20.339756262,
+            85.879227244
+          ],
+          [
+            20.339780978,
+            85.883087436
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "locality": "West block",
+        "alias": "Central bus stop",
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.339780978,
+            85.883087436
+          ],
+          [
+            20.339569539,
+            85.888582558
+          ],
+          [
+            20.339513114,
+            85.889399578
+          ],
+          [
+            20.338107555,
+            85.888593009
+          ],
+          [
+            20.338025885,
+            85.875824818
+          ],
+          [
+            20.340961867,
+            85.875061204
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Central East",
+        "points": [
+          [
+            20.340961867,
+            85.875061204
+          ],
+          [
+            20.342008069,
+            85.8765978
+          ],
+          [
+            20.343167431,
+            85.878311776
+          ],
+          [
+            20.342669017,
+            85.879206243
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Central East",
+        "points": [
+          [
+            20.342669017,
+            85.879206243
+          ],
+          [
+            20.342693737,
+            85.883066507
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "locality": "East block",
+        "alias": "Central bus stop",
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.342693737,
+            85.883066507
+          ],
+          [
+            20.343064856,
+            85.888557566
+          ],
+          [
+            20.342593924,
+            85.889377567
+          ],
+          [
+            20.343989099,
+            85.888550957
+          ],
+          [
+            20.343907403,
+            85.875782283
+          ],
+          [
+            20.340961867,
+            85.875061204
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Central bus stop",
+        "site": "A",
+        "point": [
+          20.339809691,
+          85.881008568
+        ],
+        "visible": true,
+        "quality": 0.96
+      },
+      {
+        "name": "Central bus stop",
+        "site": "B",
+        "point": [
+          20.342190309,
+          85.880991431
+        ],
+        "visible": true,
+        "quality": 0.96
+      },
+      {
+        "name": "Block office",
+        "site": "B",
+        "point": [
+          20.342474185,
+          85.881583301
+        ],
+        "visible": true,
+        "quality": 0.96
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "Both matching stops remain plausible."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "Both matching stops remain plausible.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.340961867,
+      85.875061204
+    ]
+  ],
+  "decision_points": [
+    [
+      20.340961867,
+      85.875061204
+    ]
+  ],
+  "checksum": "7bbdbb2ed813ea88686381dc7645996ac7b1a6b43b119df0a173c70b6fa1a8d7"
+}

@@ -1,0 +1,1614 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OneQuestion • synthetic dispatch",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/analytics/summary/{study}": {
+      "get": {
+        "tags": [
+          "synthetic analytics"
+        ],
+        "summary": "Summary",
+        "operationId": "summary_api_v1_analytics_summary__study__get",
+        "parameters": [
+          {
+            "name": "study",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Study"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/export/{study}": {
+      "get": {
+        "tags": [
+          "synthetic analytics"
+        ],
+        "summary": "Export",
+        "operationId": "export_api_v1_analytics_export__study__get",
+        "parameters": [
+          {
+            "name": "study",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Study"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/heat/{study}": {
+      "get": {
+        "tags": [
+          "synthetic analytics"
+        ],
+        "summary": "Heat",
+        "operationId": "heat_api_v1_analytics_heat__study__get",
+        "parameters": [
+          {
+            "name": "study",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Study"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 5000,
+              "minimum": 100,
+              "default": 500,
+              "title": "Size"
+            }
+          },
+          {
+            "name": "minimum",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 5000,
+              "minimum": 1,
+              "default": 3,
+              "title": "Minimum"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 23,
+              "minimum": 0,
+              "default": 0,
+              "title": "Start"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 23,
+              "minimum": 0,
+              "default": 23,
+              "title": "End"
+            }
+          },
+          {
+            "name": "scenario",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^([HS][0-9]{2})?$",
+              "default": "",
+              "title": "Scenario"
+            }
+          },
+          {
+            "name": "cell",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 50,
+              "default": "",
+              "title": "Cell"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "summary": "Ready",
+        "operationId": "ready_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/metrics": {
+      "get": {
+        "summary": "Metrics",
+        "operationId": "metrics_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/catalog": {
+      "get": {
+        "summary": "Catalog",
+        "operationId": "catalog_api_v1_catalog_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/incidents": {
+      "post": {
+        "summary": "Start",
+        "operationId": "start_api_v1_incidents_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Start"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/incidents/{id}": {
+      "get": {
+        "summary": "Snapshot",
+        "operationId": "snapshot_api_v1_incidents__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Incident"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Update",
+        "operationId": "update_api_v1_incidents__id__post",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Command"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Incident"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/incidents/{id}/history": {
+      "get": {
+        "summary": "Replay",
+        "operationId": "replay_api_v1_incidents__id__history_get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Revision"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Action": {
+        "properties": {
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "site": {
+            "type": "string",
+            "title": "Site"
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Seconds"
+          },
+          "meters": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Meters"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/Segment"
+            },
+            "type": "array",
+            "title": "Edges"
+          },
+          "outcomes": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Outcome"
+            },
+            "type": "object",
+            "title": "Outcomes"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "unit",
+          "site",
+          "seconds",
+          "meters",
+          "edges",
+          "outcomes"
+        ],
+        "title": "Action"
+      },
+      "Candidate": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "point": {
+            "prefixItems": [
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": -90.0
+              },
+              {
+                "type": "number",
+                "maximum": 180.0,
+                "minimum": -180.0
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Point"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "distance": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Distance"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          },
+          "direction": {
+            "type": "string",
+            "title": "Direction"
+          },
+          "evidence": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "quality": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Quality"
+          },
+          "access": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Access"
+          },
+          "edge": {
+            "type": "string",
+            "title": "Edge"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "point",
+          "name",
+          "distance",
+          "level",
+          "direction",
+          "evidence",
+          "quality",
+          "access",
+          "edge"
+        ],
+        "title": "Candidate"
+      },
+      "Command": {
+        "properties": {
+          "v": {
+            "type": "integer",
+            "const": 1,
+            "title": "V",
+            "default": 1
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Revision"
+          },
+          "key": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 8,
+            "title": "Key"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "answer",
+              "approve",
+              "share",
+              "tick",
+              "escalate",
+              "reset",
+              "change",
+              "language",
+              "report",
+              "override",
+              "withdraw",
+              "stale",
+              "recover",
+              "review",
+              "script",
+              "depth"
+            ],
+            "title": "Kind"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "en",
+                  "hi",
+                  "kn",
+                  "or"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "answer": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "yes",
+                  "no",
+                  "unsure",
+                  "unavailable",
+                  "left",
+                  "blind",
+                  "conflict"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answer"
+          },
+          "question": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 150,
+            "title": "Reason",
+            "default": ""
+          },
+          "action": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action"
+          },
+          "seconds": {
+            "type": "number",
+            "maximum": 600.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Seconds",
+            "default": 1
+          },
+          "branch": {
+            "type": "string",
+            "enum": [
+              "script",
+              "alt"
+            ],
+            "title": "Branch",
+            "default": "script"
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 50,
+            "title": "Source",
+            "default": "witness-1"
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Value",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "revision",
+          "key",
+          "kind"
+        ],
+        "title": "Command"
+      },
+      "Decision": {
+        "properties": {
+          "p": {
+            "items": {
+              "type": "number",
+              "maximum": 1.0,
+              "minimum": 0.0
+            },
+            "type": "array",
+            "title": "P"
+          },
+          "best": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best"
+          },
+          "loss": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loss"
+          },
+          "losses": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Losses"
+          },
+          "ask": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ask"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "escalate": {
+            "type": "boolean",
+            "title": "Escalate"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            },
+            "type": "array",
+            "title": "Questions"
+          },
+          "window": {
+            "$ref": "#/components/schemas/Window"
+          },
+          "entropy": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Entropy"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "p",
+          "best",
+          "loss",
+          "losses",
+          "ask",
+          "reason",
+          "escalate",
+          "questions",
+          "window",
+          "entropy"
+        ],
+        "title": "Decision"
+      },
+      "Edge": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "points": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "maximum": 90.0,
+                  "minimum": -90.0
+                },
+                {
+                  "type": "number",
+                  "maximum": 180.0,
+                  "minimum": -180.0
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "minItems": 2,
+            "title": "Points"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "points"
+        ],
+        "title": "Edge"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Incident": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "v": {
+            "type": "integer",
+            "const": 1,
+            "title": "V"
+          },
+          "scenario": {
+            "type": "string",
+            "title": "Scenario"
+          },
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "updated": {
+            "type": "string",
+            "title": "Updated"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "review",
+              "moving",
+              "hold",
+              "committed",
+              "complete",
+              "escalated"
+            ],
+            "title": "Phase"
+          },
+          "elapsed": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Elapsed"
+          },
+          "progress": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Progress"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "hi",
+              "kn",
+              "or"
+            ],
+            "title": "Language"
+          },
+          "observations": {
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            },
+            "type": "array",
+            "title": "Observations"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "mode": {
+            "type": "string",
+            "title": "Mode"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale"
+          },
+          "changes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Changes"
+          },
+          "scene": {
+            "$ref": "#/components/schemas/Scene"
+          },
+          "decision": {
+            "$ref": "#/components/schemas/Decision"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "depth": {
+            "type": "integer",
+            "title": "Depth"
+          },
+          "selected": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result"
+          },
+          "graph": {
+            "type": "string",
+            "title": "Graph"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "disputed": {
+            "type": "boolean",
+            "title": "Disputed"
+          },
+          "withdrawn": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Withdrawn"
+          },
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          },
+          "scriptIndex": {
+            "type": "integer",
+            "title": "Scriptindex"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "v",
+          "scenario",
+          "revision",
+          "updated",
+          "phase",
+          "elapsed",
+          "progress",
+          "language",
+          "observations",
+          "unit",
+          "mode",
+          "stale",
+          "changes",
+          "scene",
+          "decision",
+          "message",
+          "depth",
+          "selected",
+          "result",
+          "graph",
+          "model",
+          "disputed",
+          "withdrawn",
+          "scope",
+          "scriptIndex"
+        ],
+        "title": "Incident"
+      },
+      "Landmark": {
+        "properties": {
+          "point": {
+            "prefixItems": [
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": -90.0
+              },
+              {
+                "type": "number",
+                "maximum": 180.0,
+                "minimum": -180.0
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Point"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "site": {
+            "type": "string",
+            "title": "Site"
+          },
+          "visible": {
+            "type": "boolean",
+            "title": "Visible"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "point",
+          "name",
+          "site",
+          "visible"
+        ],
+        "title": "Landmark"
+      },
+      "Observation": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "answer": {
+            "type": "string",
+            "enum": [
+              "yes",
+              "no",
+              "unsure",
+              "unavailable",
+              "left",
+              "blind",
+              "conflict"
+            ],
+            "title": "Answer"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "hi",
+              "kn",
+              "or"
+            ],
+            "title": "Language"
+          },
+          "at": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "At"
+          },
+          "ignored": {
+            "type": "boolean",
+            "title": "Ignored"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "question",
+          "answer",
+          "source",
+          "language",
+          "at",
+          "ignored"
+        ],
+        "title": "Observation"
+      },
+      "Outcome": {
+        "properties": {
+          "seconds": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seconds"
+          },
+          "meters": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meters"
+          },
+          "recovery": {
+            "items": {
+              "$ref": "#/components/schemas/Segment"
+            },
+            "type": "array",
+            "title": "Recovery"
+          },
+          "via": {
+            "type": "string",
+            "title": "Via"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "seconds",
+          "meters",
+          "recovery",
+          "via"
+        ],
+        "title": "Outcome"
+      },
+      "Question": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "partition": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Partition"
+          },
+          "quality": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Quality"
+          },
+          "reliability": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Reliability"
+          },
+          "likelihood": {
+            "additionalProperties": {
+              "items": {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Likelihood"
+          },
+          "duration": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Duration"
+          },
+          "gain": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Gain"
+          },
+          "reduction": {
+            "type": "number",
+            "title": "Reduction"
+          },
+          "value": {
+            "type": "number",
+            "title": "Value"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "partition",
+          "quality",
+          "reliability",
+          "likelihood",
+          "duration",
+          "gain",
+          "reduction",
+          "value"
+        ],
+        "title": "Question"
+      },
+      "Scene": {
+        "properties": {
+          "gps": {
+            "prefixItems": [
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": -90.0
+              },
+              {
+                "type": "number",
+                "maximum": 180.0,
+                "minimum": -180.0
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Gps"
+          },
+          "radius": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Radius"
+          },
+          "units": {
+            "items": {
+              "$ref": "#/components/schemas/Unit"
+            },
+            "type": "array",
+            "title": "Units"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/Candidate"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "type": "array",
+            "title": "Actions"
+          },
+          "landmarks": {
+            "items": {
+              "$ref": "#/components/schemas/Landmark"
+            },
+            "type": "array",
+            "title": "Landmarks"
+          },
+          "roads": {
+            "items": {
+              "$ref": "#/components/schemas/Edge"
+            },
+            "type": "array",
+            "title": "Roads"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "gps",
+          "radius",
+          "units",
+          "candidates",
+          "actions",
+          "landmarks",
+          "roads",
+          "notes"
+        ],
+        "title": "Scene"
+      },
+      "Segment": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "points": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "maximum": 90.0,
+                  "minimum": -90.0
+                },
+                {
+                  "type": "number",
+                  "maximum": 180.0,
+                  "minimum": -180.0
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "minItems": 2,
+            "title": "Points"
+          },
+          "meters": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Meters"
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Seconds"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "points",
+          "meters",
+          "seconds"
+        ],
+        "title": "Segment"
+      },
+      "Start": {
+        "properties": {
+          "scenario": {
+            "type": "string",
+            "pattern": "^S(0[1-9]|[1-4][0-9]|50)$",
+            "title": "Scenario"
+          },
+          "scope": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 16,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Scope"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario",
+          "scope"
+        ],
+        "title": "Start"
+      },
+      "Study": {
+        "type": "string",
+        "enum": [
+          "stress",
+          "heldout",
+          "smoke"
+        ],
+        "title": "Study"
+      },
+      "Unit": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "point": {
+            "prefixItems": [
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": -90.0
+              },
+              {
+                "type": "number",
+                "maximum": 180.0,
+                "minimum": -180.0
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Point"
+          },
+          "available": {
+            "type": "boolean",
+            "title": "Available"
+          },
+          "distance": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Distance"
+          },
+          "vehicle": {
+            "type": "string",
+            "title": "Vehicle"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "id",
+          "point",
+          "available",
+          "distance",
+          "vehicle"
+        ],
+        "title": "Unit"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Window": {
+        "properties": {
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/Segment"
+            },
+            "type": "array",
+            "title": "Edges"
+          },
+          "usable": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Usable"
+          },
+          "seconds": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Seconds"
+          },
+          "allowed": {
+            "type": "boolean",
+            "title": "Allowed"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "required": [
+          "unit",
+          "edges",
+          "usable",
+          "seconds",
+          "allowed",
+          "reason"
+        ],
+        "title": "Window"
+      }
+    }
+  }
+}

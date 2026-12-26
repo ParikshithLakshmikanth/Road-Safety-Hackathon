@@ -1,0 +1,281 @@
+{
+  "id": "S21",
+  "version": 1,
+  "seed": 438,
+  "title": "Two stops on one path",
+  "environment": "Urban",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Ordered checkpoints",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.326999999999998,
+    85.869
+  ],
+  "crs": "EPSG:4326",
+  "radius": 110,
+  "sigma": 80,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.326975174,
+        85.865168878
+      ],
+      "depot": [
+        20.326038071,
+        85.860003492
+      ],
+      "reserve": [
+        20.323244099,
+        85.86105839
+      ],
+      "inA": [
+        20.326866077,
+        85.867851583
+      ],
+      "outA": [
+        20.326882185,
+        85.870341813
+      ],
+      "inB": [
+        20.327119045,
+        85.867849742
+      ],
+      "outB": [
+        20.327135153,
+        85.870339976
+      ],
+      "before": [
+        20.326996529,
+        85.868463643
+      ],
+      "after": [
+        20.327004026,
+        85.869622558
+      ],
+      "beyond": [
+        20.327014237,
+        85.871202898
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.326038071,
+            85.860003492
+          ],
+          [
+            20.326141893,
+            85.862071621
+          ],
+          [
+            20.326919923,
+            85.863617605
+          ],
+          [
+            20.326975174,
+            85.865168878
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.323244099,
+            85.86105839
+          ],
+          [
+            20.324050468,
+            85.860018056
+          ],
+          [
+            20.326038071,
+            85.860003492
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "split",
+        "v": "before",
+        "name": "First stop",
+        "points": [
+          [
+            20.326975174,
+            85.865168878
+          ],
+          [
+            20.326996529,
+            85.868463643
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "class": "primary"
+      },
+      {
+        "id": "middle",
+        "u": "before",
+        "v": "after",
+        "name": "Through road",
+        "points": [
+          [
+            20.326996529,
+            85.868463643
+          ],
+          [
+            20.327004026,
+            85.869622558
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "after",
+        "v": "beyond",
+        "name": "Second stop",
+        "points": [
+          [
+            20.327004026,
+            85.869622558
+          ],
+          [
+            20.327014237,
+            85.871202898
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 0,
+        "direction": "east",
+        "class": "primary"
+      },
+      {
+        "id": "loop",
+        "u": "beyond",
+        "v": "split",
+        "name": "Legal return",
+        "points": [
+          [
+            20.327014237,
+            85.871202898
+          ],
+          [
+            20.328593125,
+            85.870856198
+          ],
+          [
+            20.328656511,
+            85.866689149
+          ],
+          [
+            20.326975174,
+            85.865168878
+          ]
+        ],
+        "speed": 12,
+        "turnaround": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "First shelter",
+        "site": "A",
+        "point": [
+          20.327177221,
+          85.868462328
+        ],
+        "visible": true,
+        "quality": 0.96
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": false,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "Information gain is positive but net time value is negative."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "Information gain is positive but net time value is negative.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [],
+  "decision_points": [
+    [
+      20.326975174,
+      85.865168878
+    ]
+  ],
+  "checksum": "4e90b7168caaf99fe1a62d9934e9d3ea1c7fa967b3982890475a68fd89e121f1"
+}

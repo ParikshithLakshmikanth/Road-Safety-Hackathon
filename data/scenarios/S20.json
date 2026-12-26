@@ -1,0 +1,363 @@
+{
+  "id": "S20",
+  "version": 1,
+  "seed": 437,
+  "title": "Shared kilometre marker",
+  "environment": "Highway",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Shared landmark",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.326999999999998,
+    85.857
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.326974911,
+        85.853168894
+      ],
+      "depot": [
+        20.326037457,
+        85.8480036
+      ],
+      "reserve": [
+        20.323243567,
+        85.849058709
+      ],
+      "inA": [
+        20.326865999,
+        85.855851598
+      ],
+      "outA": [
+        20.326882278,
+        85.858341817
+      ],
+      "inB": [
+        20.327133994,
+        85.858148405
+      ],
+      "outB": [
+        20.327117712,
+        85.855658182
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.326037457,
+            85.8480036
+          ],
+          [
+            20.326141421,
+            85.850071712
+          ],
+          [
+            20.326919554,
+            85.851617631
+          ],
+          [
+            20.326974911,
+            85.853168894
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.323243567,
+            85.849058709
+          ],
+          [
+            20.324049863,
+            85.848018317
+          ],
+          [
+            20.326037457,
+            85.8480036
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Eastbound",
+        "points": [
+          [
+            20.326974911,
+            85.853168894
+          ],
+          [
+            20.326312887,
+            85.854169905
+          ],
+          [
+            20.326824292,
+            85.855277211
+          ],
+          [
+            20.326865999,
+            85.855851598
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Eastbound",
+        "points": [
+          [
+            20.326865999,
+            85.855851598
+          ],
+          [
+            20.326882278,
+            85.858341817
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.326882278,
+            85.858341817
+          ],
+          [
+            20.326880086,
+            85.861885779
+          ],
+          [
+            20.326041493,
+            85.862418715
+          ],
+          [
+            20.325134608,
+            85.861898549
+          ],
+          [
+            20.325080799,
+            85.853661762
+          ],
+          [
+            20.326974911,
+            85.853168894
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Westbound",
+        "points": [
+          [
+            20.326974911,
+            85.853168894
+          ],
+          [
+            20.327649998,
+            85.854160056
+          ],
+          [
+            20.327153149,
+            85.855274792
+          ],
+          [
+            20.327133994,
+            85.858148405
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Westbound",
+        "points": [
+          [
+            20.327133994,
+            85.858148405
+          ],
+          [
+            20.327117712,
+            85.855658182
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 0,
+        "direction": "west",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.327117712,
+            85.855658182
+          ],
+          [
+            20.327183647,
+            85.861883558
+          ],
+          [
+            20.328029097,
+            85.86240418
+          ],
+          [
+            20.328929124,
+            85.861870787
+          ],
+          [
+            20.328875304,
+            85.8536338
+          ],
+          [
+            20.326974911,
+            85.853168894
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "KM 42",
+        "site": "A",
+        "point": [
+          20.327,
+          85.857
+        ],
+        "visible": true,
+        "quality": 0.96
+      },
+      {
+        "name": "KM 42",
+        "site": "B",
+        "point": [
+          20.327,
+          85.857
+        ],
+        "visible": true,
+        "quality": 0.96
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "KM 42 does not distinguish carriageways."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "KM 42 does not distinguish carriageways.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.326974911,
+      85.853168894
+    ]
+  ],
+  "decision_points": [
+    [
+      20.326974911,
+      85.853168894
+    ]
+  ],
+  "checksum": "791deb4ae5a78abbcd463a4965eb11c98ab7301307fb9a77b4f887b0e0dc1e09"
+}

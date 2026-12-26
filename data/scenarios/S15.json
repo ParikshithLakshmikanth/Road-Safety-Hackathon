@@ -1,0 +1,386 @@
+{
+  "id": "S15",
+  "version": 1,
+  "seed": 432,
+  "title": "Hospital campus",
+  "environment": "Urban",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Campus barrier",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.313,
+    85.893
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.312975716,
+        85.889169191
+      ],
+      "depot": [
+        20.312039335,
+        85.884004084
+      ],
+      "reserve": [
+        20.309245189,
+        85.885058449
+      ],
+      "inA": [
+        20.312703614,
+        85.891852815
+      ],
+      "outA": [
+        20.31271937,
+        85.894342838
+      ],
+      "inB": [
+        20.313390249,
+        85.891847927
+      ],
+      "outB": [
+        20.313406005,
+        85.894337961
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.312039335,
+            85.884004084
+          ],
+          [
+            20.312142866,
+            85.886072057
+          ],
+          [
+            20.312920684,
+            85.887618037
+          ],
+          [
+            20.312975716,
+            85.889169191
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.309245189,
+            85.885058449
+          ],
+          [
+            20.310051713,
+            85.88401833
+          ],
+          [
+            20.312039335,
+            85.884004084
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Pharmacy gate",
+        "points": [
+          [
+            20.312975716,
+            85.889169191
+          ],
+          [
+            20.312313473,
+            85.890169967
+          ],
+          [
+            20.31261324,
+            85.891278812
+          ],
+          [
+            20.312703614,
+            85.891852815
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Pharmacy gate",
+        "points": [
+          [
+            20.312703614,
+            85.891852815
+          ],
+          [
+            20.31271937,
+            85.894342838
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "last_m": 64,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.31271937,
+            85.894342838
+          ],
+          [
+            20.312683908,
+            85.897886746
+          ],
+          [
+            20.312040342,
+            85.89841806
+          ],
+          [
+            20.311133556,
+            85.897897721
+          ],
+          [
+            20.311081477,
+            85.889661573
+          ],
+          [
+            20.312975716,
+            85.889169191
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Emergency gate",
+        "points": [
+          [
+            20.312975716,
+            85.889169191
+          ],
+          [
+            20.313650603,
+            85.890160434
+          ],
+          [
+            20.313505866,
+            85.891272455
+          ],
+          [
+            20.313390249,
+            85.891847927
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Emergency gate",
+        "points": [
+          [
+            20.313390249,
+            85.891847927
+          ],
+          [
+            20.313406005,
+            85.894337961
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "last_m": 85,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.313406005,
+            85.894337961
+          ],
+          [
+            20.313507872,
+            85.897880913
+          ],
+          [
+            20.314027974,
+            85.898403995
+          ],
+          [
+            20.314928124,
+            85.897870858
+          ],
+          [
+            20.314876035,
+            85.889634509
+          ],
+          [
+            20.312975716,
+            85.889169191
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "internal",
+        "u": "inA",
+        "v": "inB",
+        "name": "Campus barrier",
+        "points": [
+          [
+            20.312703614,
+            85.891852815
+          ],
+          [
+            20.313390249,
+            85.891847927
+          ]
+        ],
+        "speed": 12,
+        "closed": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Emergency sign",
+        "site": "B",
+        "point": [
+          20.313362599,
+          85.893188971
+        ],
+        "visible": true,
+        "quality": 0.96
+      },
+      {
+        "name": "Pharmacy",
+        "site": "A",
+        "point": [
+          20.312593925,
+          85.893079507
+        ],
+        "visible": true,
+        "quality": 0.8
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [
+    "Internal barrier. Last 64 m or 85 m beyond vehicle access require manual coordination."
+  ],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "The gate access time excludes unresolved on-foot distances."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "The gate access time excludes unresolved on-foot distances.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.312975716,
+      85.889169191
+    ]
+  ],
+  "decision_points": [
+    [
+      20.312975716,
+      85.889169191
+    ]
+  ],
+  "checksum": "04c50ab23369df0a45c7ea67b2acb172219585c132fbd37ea089f76cfc357626"
+}

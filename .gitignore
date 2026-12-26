@@ -1,0 +1,17 @@
+/.venv*/
+node_modules/
+dist/
+*.log
+*.db*
+*.sqlite*
+__pycache__/
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+.env
+artifacts/
+playwright-report/
+test-results/
+*.pyc
+.local/
+*.pbf

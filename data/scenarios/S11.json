@@ -1,0 +1,411 @@
+{
+  "id": "S11",
+  "version": 1,
+  "seed": 428,
+  "title": "Cloverleaf slip road",
+  "environment": "Highway",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Turn restriction",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.313,
+    85.845
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.312974665,
+        85.841169255
+      ],
+      "depot": [
+        20.312036881,
+        85.836004512
+      ],
+      "reserve": [
+        20.309243065,
+        85.837059724
+      ],
+      "inA": [
+        20.312865925,
+        85.843851715
+      ],
+      "outA": [
+        20.312882364,
+        85.8463417
+      ],
+      "inB": [
+        20.313118892,
+        85.843849836
+      ],
+      "outB": [
+        20.313135331,
+        85.846339825
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.312036881,
+            85.836004512
+          ],
+          [
+            20.312140977,
+            85.838072424
+          ],
+          [
+            20.312919208,
+            85.839618141
+          ],
+          [
+            20.312974665,
+            85.841169255
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.309243065,
+            85.837059724
+          ],
+          [
+            20.310049292,
+            85.836019372
+          ],
+          [
+            20.312036881,
+            85.836004512
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Mainline",
+        "points": [
+          [
+            20.312974665,
+            85.841169255
+          ],
+          [
+            20.312312706,
+            85.84217022
+          ],
+          [
+            20.312824181,
+            85.843277386
+          ],
+          [
+            20.312865925,
+            85.843851715
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Mainline",
+        "points": [
+          [
+            20.312865925,
+            85.843851715
+          ],
+          [
+            20.312882364,
+            85.8463417
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.312882364,
+            85.8463417
+          ],
+          [
+            20.3128804,
+            85.84988533
+          ],
+          [
+            20.312041843,
+            85.850418276
+          ],
+          [
+            20.311134927,
+            85.849898224
+          ],
+          [
+            20.311080589,
+            85.841662213
+          ],
+          [
+            20.312974665,
+            85.841169255
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Slip road",
+        "points": [
+          [
+            20.313118892,
+            85.843849836
+          ],
+          [
+            20.313135331,
+            85.846339825
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 1,
+        "direction": "east",
+        "weight": 1,
+        "bridge": true,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.313135331,
+            85.846339825
+          ],
+          [
+            20.313183961,
+            85.849883088
+          ],
+          [
+            20.314029442,
+            85.850403599
+          ],
+          [
+            20.314929433,
+            85.849870192
+          ],
+          [
+            20.314875084,
+            85.84163398
+          ],
+          [
+            20.312974665,
+            85.841169255
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Loop ramp",
+        "points": [
+          [
+            20.312974665,
+            85.841169255
+          ],
+          [
+            20.313253437,
+            85.842335616
+          ],
+          [
+            20.313396429,
+            85.843464681
+          ],
+          [
+            20.313807097,
+            85.84408416
+          ],
+          [
+            20.314637956,
+            85.844030103
+          ],
+          [
+            20.31493103,
+            85.84326173
+          ],
+          [
+            20.314692966,
+            85.842784628
+          ],
+          [
+            20.314031926,
+            85.842559684
+          ],
+          [
+            20.313547483,
+            85.843080464
+          ],
+          [
+            20.313118892,
+            85.843849836
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "forbidden",
+        "u": "split",
+        "v": "inB",
+        "name": "No right turn",
+        "points": [
+          [
+            20.312974665,
+            85.841169255
+          ],
+          [
+            20.313118892,
+            85.843849836
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      }
+    ],
+    "turns": [
+      [
+        "trunk",
+        "forbidden"
+      ]
+    ],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Bus shelter",
+        "point": [
+          20.312657004,
+          85.845050431
+        ],
+        "site": "A",
+        "visible": true,
+        "quality": 0.71
+      },
+      {
+        "name": "Water tower",
+        "point": [
+          20.313327645,
+          85.845361509
+        ],
+        "site": "B",
+        "visible": false,
+        "quality": 0.5
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "The incoming turn ban forces the legal loop."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "The incoming turn ban forces the legal loop.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.312974665,
+      85.841169255
+    ]
+  ],
+  "decision_points": [
+    [
+      20.312974665,
+      85.841169255
+    ]
+  ],
+  "checksum": "50583f37f933cfa3cdb30000f8fca5b9f88dcc56d70a7d2e983243e30aff84ca"
+}

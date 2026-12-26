@@ -1,0 +1,405 @@
+{
+  "id": "S13",
+  "version": 1,
+  "seed": 430,
+  "title": "Railway gate closure",
+  "environment": "Urban",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Gate closure",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.313,
+    85.869
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.312975191,
+        85.865169222
+      ],
+      "depot": [
+        20.312038108,
+        85.860004297
+      ],
+      "reserve": [
+        20.309244127,
+        85.861059086
+      ],
+      "inA": [
+        20.312866082,
+        85.867851686
+      ],
+      "outA": [
+        20.312882179,
+        85.870341691
+      ],
+      "inB": [
+        20.31311905,
+        85.867849846
+      ],
+      "outB": [
+        20.313135148,
+        85.870339856
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.312038108,
+            85.860004297
+          ],
+          [
+            20.312141922,
+            85.86207224
+          ],
+          [
+            20.312919946,
+            85.863618089
+          ],
+          [
+            20.312975191,
+            85.865169222
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.309244127,
+            85.861059086
+          ],
+          [
+            20.310050502,
+            85.86001885
+          ],
+          [
+            20.312038108,
+            85.860004297
+          ]
+        ],
+        "speed": 2,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Underpass",
+        "points": [
+          [
+            20.312975191,
+            85.865169222
+          ],
+          [
+            20.31231309,
+            85.866170093
+          ],
+          [
+            20.312824417,
+            85.867277346
+          ],
+          [
+            20.312866082,
+            85.867851686
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Underpass",
+        "points": [
+          [
+            20.312866082,
+            85.867851686
+          ],
+          [
+            20.312882179,
+            85.870341691
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": -1,
+        "direction": "east",
+        "weight": 1,
+        "tunnel": true,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.312882179,
+            85.870341691
+          ],
+          [
+            20.312879729,
+            85.873885348
+          ],
+          [
+            20.312041093,
+            85.874418168
+          ],
+          [
+            20.311134241,
+            85.873897973
+          ],
+          [
+            20.311081033,
+            85.865661893
+          ],
+          [
+            20.312975191,
+            85.865169222
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Railway gate",
+        "points": [
+          [
+            20.312975191,
+            85.865169222
+          ],
+          [
+            20.313650209,
+            85.866160355
+          ],
+          [
+            20.313153276,
+            85.867274953
+          ],
+          [
+            20.31311905,
+            85.867849846
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Level crossing",
+        "points": [
+          [
+            20.31311905,
+            85.867849846
+          ],
+          [
+            20.313135148,
+            85.870339856
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.313135148,
+            85.870339856
+          ],
+          [
+            20.313183292,
+            85.873883152
+          ],
+          [
+            20.314028708,
+            85.874403798
+          ],
+          [
+            20.314928779,
+            85.873870525
+          ],
+          [
+            20.31487556,
+            85.865634244
+          ],
+          [
+            20.312975191,
+            85.865169222
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "bypass",
+        "u": "split",
+        "v": "inB",
+        "name": "Outer bypass",
+        "points": [
+          [
+            20.312975191,
+            85.865169222
+          ],
+          [
+            20.315654671,
+            85.867352527
+          ],
+          [
+            20.315495034,
+            85.870610057
+          ],
+          [
+            20.313686877,
+            85.870431627
+          ],
+          [
+            20.31311905,
+            85.867849846
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Bus shelter",
+        "point": [
+          20.312656995,
+          85.869050379
+        ],
+        "site": "A",
+        "visible": true,
+        "quality": 0.71
+      },
+      {
+        "name": "Water tower",
+        "point": [
+          20.313327598,
+          85.869361562
+        ],
+        "site": "B",
+        "visible": false,
+        "quality": 0.5
+      }
+    ]
+  },
+  "truth": "A",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [
+    "gate"
+  ],
+  "updates": {
+    "gate": {
+      "note": "Railway gate closed. Outer bypass required.",
+      "edges": {
+        "enterB": {
+          "closed": true
+        }
+      }
+    }
+  },
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "The closed crossing gate increases arrival time."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "The closed crossing gate increases arrival time.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.312975191,
+      85.865169222
+    ]
+  ],
+  "decision_points": [
+    [
+      20.312975191,
+      85.865169222
+    ]
+  ],
+  "checksum": "7580577ea74e6290f11e23f7c5ad7f50f119154ee634995e2879e50013388cdb"
+}

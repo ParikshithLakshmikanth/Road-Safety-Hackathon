@@ -1,0 +1,419 @@
+{
+  "id": "S28",
+  "version": 1,
+  "seed": 445,
+  "title": "Flooded village link",
+  "environment": "Rural",
+  "region": "Odisha",
+  "difficulty": "Advanced",
+  "ambiguity": "Inundation",
+  "language": "or",
+  "source": "Synthetic",
+  "gps": [
+    20.341,
+    85.857
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.340974895,
+        85.853168549
+      ],
+      "depot": [
+        20.340037419,
+        85.848002794
+      ],
+      "reserve": [
+        20.337243539,
+        85.849058012
+      ],
+      "inA": [
+        20.340865994,
+        85.855851495
+      ],
+      "outA": [
+        20.340882283,
+        85.858341938
+      ],
+      "inB": [
+        20.341118961,
+        85.855849633
+      ],
+      "outB": [
+        20.34113525,
+        85.85834008
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.340037419,
+            85.848002794
+          ],
+          [
+            20.340141392,
+            85.850071093
+          ],
+          [
+            20.340919531,
+            85.851617147
+          ],
+          [
+            20.340974895,
+            85.853168549
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.337243539,
+            85.849058012
+          ],
+          [
+            20.338049828,
+            85.848017523
+          ],
+          [
+            20.340037419,
+            85.848002794
+          ]
+        ],
+        "speed": 2,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "River path",
+        "points": [
+          [
+            20.340974895,
+            85.853168549
+          ],
+          [
+            20.340312876,
+            85.854169654
+          ],
+          [
+            20.340824285,
+            85.855277057
+          ],
+          [
+            20.340865994,
+            85.855851495
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "River path",
+        "points": [
+          [
+            20.340865994,
+            85.855851495
+          ],
+          [
+            20.340882283,
+            85.858341938
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.340882283,
+            85.858341938
+          ],
+          [
+            20.340880107,
+            85.86188622
+          ],
+          [
+            20.340041518,
+            85.862419207
+          ],
+          [
+            20.339134632,
+            85.861898999
+          ],
+          [
+            20.339080788,
+            85.853661471
+          ],
+          [
+            20.340974895,
+            85.853168549
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Village lane",
+        "points": [
+          [
+            20.340974895,
+            85.853168549
+          ],
+          [
+            20.341649985,
+            85.854159797
+          ],
+          [
+            20.341153141,
+            85.855274635
+          ],
+          [
+            20.341118961,
+            85.855849633
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Village lane",
+        "points": [
+          [
+            20.341118961,
+            85.855849633
+          ],
+          [
+            20.34113525,
+            85.85834008
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.34113525,
+            85.85834008
+          ],
+          [
+            20.341183668,
+            85.861883997
+          ],
+          [
+            20.342029118,
+            85.862404661
+          ],
+          [
+            20.342929142,
+            85.861871217
+          ],
+          [
+            20.342875287,
+            85.853633488
+          ],
+          [
+            20.340974895,
+            85.853168549
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "bypass",
+        "u": "split",
+        "v": "inB",
+        "name": "Outer bypass",
+        "points": [
+          [
+            20.340974895,
+            85.853168549
+          ],
+          [
+            20.343654525,
+            85.855352006
+          ],
+          [
+            20.343495141,
+            85.858610124
+          ],
+          [
+            20.341686983,
+            85.858431819
+          ],
+          [
+            20.341118961,
+            85.855849633
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Bus shelter",
+        "point": [
+          20.340657001,
+          85.857050417
+        ],
+        "site": "A",
+        "visible": true,
+        "quality": 0.71
+      },
+      {
+        "name": "Water tower",
+        "point": [
+          20.341327624,
+          85.857361597
+        ],
+        "site": "B",
+        "visible": false,
+        "quality": 0.5
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [
+    "flood",
+    "isolated"
+  ],
+  "updates": {
+    "flood": {
+      "note": "Floodwater at direct crossing. Use bridge.",
+      "edges": {
+        "enterB": {
+          "closed": true
+        }
+      }
+    },
+    "isolated": {
+      "note": "All access roads flooded.",
+      "edges": {
+        "enterA": {
+          "closed": true
+        },
+        "enterB": {
+          "closed": true
+        },
+        "bypass": {
+          "closed": true
+        }
+      }
+    }
+  },
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "Complete isolation yields no legal action."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "Complete isolation yields no legal action.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.340974895,
+      85.853168549
+    ]
+  ],
+  "decision_points": [
+    [
+      20.340974895,
+      85.853168549
+    ]
+  ],
+  "checksum": "650b5eee88bad215fb3e6bb1d75681baac1dd59f2725c031ecf4d052e0e2c3c9"
+}

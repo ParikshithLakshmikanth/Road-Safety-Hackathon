@@ -1,0 +1,373 @@
+{
+  "id": "S29",
+  "version": 1,
+  "seed": 446,
+  "title": "Unpaved final approach",
+  "environment": "Rural",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Vehicle class",
+  "language": "or",
+  "source": "Synthetic",
+  "gps": [
+    20.341,
+    85.869
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.340975158,
+        85.865168533
+      ],
+      "depot": [
+        20.340038034,
+        85.860002687
+      ],
+      "reserve": [
+        20.33724407,
+        85.861057693
+      ],
+      "inA": [
+        20.340866072,
+        85.86785148
+      ],
+      "outA": [
+        20.340882191,
+        85.870341934
+      ],
+      "inB": [
+        20.34111904,
+        85.867849638
+      ],
+      "outB": [
+        20.341135159,
+        85.870340096
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.340038034,
+            85.860002687
+          ],
+          [
+            20.340141865,
+            85.862071001
+          ],
+          [
+            20.3409199,
+            85.863617121
+          ],
+          [
+            20.340975158,
+            85.865168533
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.33724407,
+            85.861057693
+          ],
+          [
+            20.338050434,
+            85.860017262
+          ],
+          [
+            20.340038034,
+            85.860002687
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Paved road",
+        "points": [
+          [
+            20.340975158,
+            85.865168533
+          ],
+          [
+            20.340313067,
+            85.86616959
+          ],
+          [
+            20.340824402,
+            85.867277037
+          ],
+          [
+            20.340866072,
+            85.86785148
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Paved road",
+        "points": [
+          [
+            20.340866072,
+            85.86785148
+          ],
+          [
+            20.340882191,
+            85.870341934
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.340882191,
+            85.870341934
+          ],
+          [
+            20.340879771,
+            85.873886228
+          ],
+          [
+            20.340041142,
+            85.874419153
+          ],
+          [
+            20.339134289,
+            85.873898873
+          ],
+          [
+            20.33908101,
+            85.86566131
+          ],
+          [
+            20.340975158,
+            85.865168533
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Farm track",
+        "points": [
+          [
+            20.340975158,
+            85.865168533
+          ],
+          [
+            20.341650182,
+            85.866159837
+          ],
+          [
+            20.341153261,
+            85.867274641
+          ],
+          [
+            20.34111904,
+            85.867849638
+          ]
+        ],
+        "speed": 12,
+        "vehicles": [
+          "4x4"
+        ],
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Farm track",
+        "points": [
+          [
+            20.34111904,
+            85.867849638
+          ],
+          [
+            20.341135159,
+            85.870340096
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "vehicles": [
+          "4x4"
+        ],
+        "last_m": 35,
+        "surface": "unpaved",
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.341135159,
+            85.870340096
+          ],
+          [
+            20.341183333,
+            85.873884029
+          ],
+          [
+            20.342028751,
+            85.874404761
+          ],
+          [
+            20.342928814,
+            85.873871384
+          ],
+          [
+            20.342875525,
+            85.86563362
+          ],
+          [
+            20.340975158,
+            85.865168533
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Bus shelter",
+        "point": [
+          20.340656996,
+          85.869050391
+        ],
+        "site": "A",
+        "visible": true,
+        "quality": 0.71
+      },
+      {
+        "name": "Water tower",
+        "point": [
+          20.3413276,
+          85.869361624
+        ],
+        "site": "B",
+        "visible": false,
+        "quality": 0.5
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [
+    "4x4 required for farm track. Final 35 m beyond stopping point unresolved."
+  ],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "The van cannot use the final track."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "The van cannot use the final track.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.340975158,
+      85.865168533
+    ]
+  ],
+  "decision_points": [
+    [
+      20.340975158,
+      85.865168533
+    ]
+  ],
+  "checksum": "5912c7bfc7962cc84ca2e38b4236a77e9664a0d0bc3f6b4e508cfd97f5b6d3ba"
+}

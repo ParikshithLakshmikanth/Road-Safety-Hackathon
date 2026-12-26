@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.osm -text
+*.gz -text
+*.png -text
+*.pbf -text
+*.wav -text

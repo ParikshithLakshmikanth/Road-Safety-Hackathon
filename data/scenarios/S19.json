@@ -1,0 +1,416 @@
+{
+  "id": "S19",
+  "version": 1,
+  "seed": 436,
+  "title": "Temporary contraflow",
+  "environment": "Highway",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Contraflow",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.326999999999998,
+    85.845
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.326974648,
+        85.84116891
+      ],
+      "depot": [
+        20.326036843,
+        85.836003708
+      ],
+      "reserve": [
+        20.323243036,
+        85.837059028
+      ],
+      "inA": [
+        20.32686592,
+        85.843851612
+      ],
+      "outA": [
+        20.32688237,
+        85.846341821
+      ],
+      "inB": [
+        20.327134072,
+        85.84614839
+      ],
+      "outB": [
+        20.32711762,
+        85.843658178
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.326036843,
+            85.836003708
+          ],
+          [
+            20.326140948,
+            85.838071804
+          ],
+          [
+            20.326919185,
+            85.839617657
+          ],
+          [
+            20.326974648,
+            85.84116891
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.323243036,
+            85.837059028
+          ],
+          [
+            20.324049257,
+            85.836018578
+          ],
+          [
+            20.326036843,
+            85.836003708
+          ]
+        ],
+        "speed": 2,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Eastbound",
+        "points": [
+          [
+            20.326974648,
+            85.84116891
+          ],
+          [
+            20.326312695,
+            85.842169969
+          ],
+          [
+            20.326824174,
+            85.843277231
+          ],
+          [
+            20.32686592,
+            85.843851612
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Eastbound",
+        "points": [
+          [
+            20.32686592,
+            85.843851612
+          ],
+          [
+            20.32688237,
+            85.846341821
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Westbound",
+        "points": [
+          [
+            20.327134072,
+            85.84614839
+          ],
+          [
+            20.32711762,
+            85.843658178
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 0,
+        "direction": "west",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Median opening",
+        "points": [
+          [
+            20.326974648,
+            85.84116891
+          ],
+          [
+            20.326131269,
+            85.850274435
+          ],
+          [
+            20.327039129,
+            85.850938201
+          ],
+          [
+            20.327522586,
+            85.850264152
+          ],
+          [
+            20.327134072,
+            85.84614839
+          ]
+        ],
+        "speed": 19,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "West crossover",
+        "points": [
+          [
+            20.32711762,
+            85.843658178
+          ],
+          [
+            20.327880002,
+            85.841449513
+          ],
+          [
+            20.326974648,
+            85.84116891
+          ]
+        ],
+        "speed": 12,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "cross",
+        "u": "outA",
+        "v": "inB",
+        "name": "East crossover",
+        "points": [
+          [
+            20.32688237,
+            85.846341821
+          ],
+          [
+            20.326908238,
+            85.850268693
+          ],
+          [
+            20.327035729,
+            85.850421002
+          ],
+          [
+            20.327161205,
+            85.850266823
+          ],
+          [
+            20.327134072,
+            85.84614839
+          ]
+        ],
+        "speed": 12,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "median",
+        "u": "outA",
+        "v": "inB",
+        "name": "Near crossover",
+        "points": [
+          [
+            20.32688237,
+            85.846341821
+          ],
+          [
+            20.327013908,
+            85.847107102
+          ],
+          [
+            20.327134072,
+            85.84614839
+          ]
+        ],
+        "speed": 12,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "divert",
+        "u": "split",
+        "v": "inB",
+        "name": "Temporary contraflow",
+        "points": [
+          [
+            20.326974648,
+            85.84116891
+          ],
+          [
+            20.326222887,
+            85.843616938
+          ],
+          [
+            20.326467098,
+            85.846392791
+          ],
+          [
+            20.327058449,
+            85.84701099
+          ],
+          [
+            20.327134072,
+            85.84614839
+          ]
+        ],
+        "speed": 12,
+        "closed": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Bus shelter",
+        "point": [
+          20.326657005,
+          85.845050438
+        ],
+        "site": "A",
+        "visible": true,
+        "quality": 0.71
+      },
+      {
+        "name": "Water tower",
+        "point": [
+          20.327327646,
+          85.84536154
+        ],
+        "site": "B",
+        "visible": false,
+        "quality": 0.5
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": false,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [
+    "diversion"
+  ],
+  "updates": {
+    "diversion": {
+      "note": "Temporary contraflow active.",
+      "edges": {
+        "enterB": {
+          "closed": true
+        },
+        "divert": {
+          "closed": false
+        }
+      }
+    }
+  },
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "The temporary connector replaces and then restores base access."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "expires": 45,
+  "oracle": "The temporary connector replaces and then restores base access.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [],
+  "decision_points": [
+    [
+      20.326974648,
+      85.84116891
+    ]
+  ],
+  "checksum": "c26d37c0858590bdf77e6ce2af5c6d94c512e895138f05ca337e03d0b2acff06"
+}

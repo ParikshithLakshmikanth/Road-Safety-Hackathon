@@ -1,0 +1,17 @@
+{
+  "deck": "Is the incident on the flyover deck?",
+  "tunnel": "Is the incident inside the tunnel?",
+  "service": "Is the incident on the service road?",
+  "direction": "Was traffic moving towards {label}?",
+  "landmark": "Can you see {label} from the incident site?",
+  "road": "Was it on {label}?",
+  "yes": "Yes",
+  "no": "No",
+  "unsure": "Unsure",
+  "unavailable": "Unavailable",
+  "left": "No longer present",
+  "blind": "Cannot see",
+  "conflict": "Contradictory",
+  "review": "Draft • pending review",
+  "version": "1"
+}

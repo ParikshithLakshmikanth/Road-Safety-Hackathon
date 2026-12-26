@@ -1,0 +1,1266 @@
+{
+  "simulation": true,
+  "held_out": false,
+  "required_ui": false,
+  "cases": {
+    "S01": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "303dc90a1733d3d8392d59f677f53687e2e3ce2827414d6dad2284df3f3ba6e1",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 90.14698972698754,
+          "baseline": 206.35893340085084,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "9836afa99520ec49318fb481b025086c7d6762255825a04b1fe2f51d8df46b82",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 213.35893340085084,
+          "baseline": 206.35893340085084,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S02": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "f9c838d177d89be421f993590dd40dc8538690d58efc05cb05f333531c9c3c49",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 91.1469819317935,
+          "baseline": 263.4391903856649,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "884d9cecdeb1a6093cef2c4aafa8f9d69bf5a7a8a1698e32120d21aec89c1eb1",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 257.5325226836973,
+          "baseline": 263.4391903856649,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S03": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "373c4f814b51a69be04399e549fd87e466abdffbf89edf79cadaebd329fa9491",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 90.14699650516825,
+          "baseline": 206.35893717869578,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "70807e891f43e7215c53a91a6c915a382e115df38c6f856d007fcb330b50443c",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 213.35893717869578,
+          "baseline": 206.35893717869578,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S04": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "8c78d58f100953ea59557d020ecaca5f8df84fff828f135878dcf4030f5e4902",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 127.56312770116719,
+          "baseline": 299.2204262676553,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "3062e04603045b70765ce098ea8a13102f1a51b4ab36dc06e6bd26911c5043d4",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 306.2204262676552,
+          "baseline": 299.2204262676553,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S05": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "e19c08792c90293db7b4caef3054c21fd7855573e46a77797d4d54ede5605e9e",
+          "events": 4,
+          "phase": "escalated",
+          "arrival": null,
+          "baseline": 226.34915277700975,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "3aa1196776d7c4807e476c9b650dc329c1e082a1e2dbf06e7bf35d2a7d103659",
+          "events": 5,
+          "phase": "complete",
+          "arrival": 118.13721404182526,
+          "baseline": 226.34915277700975,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S06": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "035c87e1468330092ec98295f164ec2a3fc38db66ffa284e7d0c5dbed01e222c",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 90.14699925179993,
+          "baseline": 223.68670508218725,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "cc5c89c8b23e58029fcb5d195a4a4b6cf21284170e530d73dcd07c4bf8e29647",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 230.68670508218725,
+          "baseline": 223.68670508218725,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S07": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "a908768e984da9dbb1a62b1a28c3d537aec27c33f166a614f2311be75e155c02",
+          "events": 5,
+          "phase": "complete",
+          "arrival": 94.10448232623011,
+          "baseline": 120.16943763679089,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "1bb899d628e9cef2648343996e8ee4007bace22c56b3608a81ff7e1fd702389e",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 210.06376975197253,
+          "baseline": 120.16943763679089,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S08": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "528c996d5c50b0e2bba0720dddf3db92bdb96a4664ddb3dcd60ff55c8ea446cf",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 231.47444076179193,
+          "baseline": 140.32745098860795,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "160a9fd4abf7ff39d58c8ffd95ce8c8037b0b09cc6452e113abdce1a9e15c7a1",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 108.26250403183036,
+          "baseline": 140.32745098860795,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S09": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "e8daed629decfc9da61ff1140a8d48b887de80a847251b64ad3dfa9540112448",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 89.42979267827046,
+          "baseline": 206.3687110376165,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "dcbb9b9d9583deb892a5ec4873c15402c11735d9ad0cfa678285596743803a32",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 213.3687110376165,
+          "baseline": 206.3687110376165,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S10": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "13efe0a660ad00160ca109dacc767b93953772f15c4cbd6fd273d946905ff373",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 116.38571658959594,
+          "baseline": 232.59764668226828,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "5b96e370aa496fba3c7f1e20f012210f18bdb8fdb5dcd2cc124d37b1e65d8726",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 239.59764668226828,
+          "baseline": 232.59764668226828,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S11": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "a175ba74f3e3874e4f1a7f430bca59e8a8e43a95e35239231623f177bbd8dc17",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 130.86935846593843,
+          "baseline": 247.08129524969758,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "63632b2a83f5ed800ffe86f762fb99be777a5e9fa6440c36bac2c9d11fc5f19d",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 254.08129524969758,
+          "baseline": 247.08129524969758,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S12": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "ebd7af1d5f9d3768864fdfb394505ea4b2e5ec75aedc5234a15d07e3e227bd5e",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 256.0656725273539,
+          "baseline": 249.0656725273539,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "86ee402b5d33140d17d4839d2aaa9918fa4c6698e7ca915f126633b7969e9131",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 96.34806911963388,
+          "baseline": 249.0656725273539,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S13": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "84884aeed4bd88efe4e025ddf73b6121cfd31026823b70d0e953b483d3dd3bb3",
+          "events": 5,
+          "phase": "complete",
+          "arrival": 90.14699077950925,
+          "baseline": 263.43924203383494,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "6054c942c23e9ebf7b19800f1fe434989ebb716361ac4271cd1f6ca7836618b6",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 289.8464620974954,
+          "baseline": 263.43924203383494,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S14": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "ac25cd88acb7ec1c5336554608ffe52e8a4cf90b7d6fc864c4ea4c37cdb0d1ca",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 255.33683697680536,
+          "baseline": 247.33683697680536,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "1f7ebbc754ca6d9420dc03450d9d302da6e0021c43fbf0095290de63749e5795",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 132.12490778581721,
+          "baseline": 247.33683697680536,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S15": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "9b8a7d3232981d0a963e94a567448a1388c5cf2c9480d423f127d5205439ddd8",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 89.29491622136234,
+          "baseline": 204.86793267624634,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "d24d6b3be4bed5b7506b2acef5539cef207f774f641471490ea4119dd9f3ffdc",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 211.86793267624634,
+          "baseline": 204.86793267624634,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S16": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "1b42d7b6ab507b202137bcd6cc195b6b8a7d74b1e0fd3f9ecbcee7caaec21774",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 108.91795929936987,
+          "baseline": 335.79196237795793,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "8bd9d335e5809829b79d17a05c7887f8e57a21b202c6efe7f49e1f85f5cc143d",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 342.79196237795793,
+          "baseline": 335.79196237795793,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S17": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "1592cdc8f24631b23e8a0acfc53540330456fb8c5896034f313b83a0c7a4e19e",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 98.8480945252087,
+          "baseline": 215.06002905573516,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "24ea568e0cc41f301661ef19ce9c039d6bcd4d312a1e9fa744e00ab94881b66c",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 222.06002905573516,
+          "baseline": 215.06002905573516,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S18": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "fef478a50f3af1a112bc1a203b381d6a6bfb88de64062f014d68a7b32ea764d9",
+          "events": 5,
+          "phase": "complete",
+          "arrival": 201.35703880529772,
+          "baseline": 373.64928659890654,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "694ca7d6e8b18d35e79d386f4bb64607067174c2ab839b33ecaa55c3fb216783",
+          "events": 3,
+          "phase": "complete",
+          "arrival": 119.99625099530319,
+          "baseline": 300.288498788912,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S19": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "a868aea009e2185903e4dcf07b2ba5b00c0812e58d663a792e9e1fa5bda2e00a",
+          "events": 5,
+          "phase": "complete",
+          "arrival": 164.996237534875,
+          "baseline": 300.28850386987517,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "1555c19273713279333b0de9caa7e3204bba48c920feb2ee174970d2260671c1",
+          "events": 3,
+          "phase": "complete",
+          "arrival": 119.996237534875,
+          "baseline": 300.28850386987517,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S20": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "3aa2ae2f8934266efe3e85f7128fd395cb903f09076991bd22c7bbbb55955f50",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 234.34914171710435,
+          "baseline": 226.34914171710432,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "03ca0dd22f8114dda6b9d7f01877a5f1ad5c02a77a181e74d9cd6d956226d6d8",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 111.1372090791485,
+          "baseline": 226.34914171710432,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S21": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "f2bc35cde668cc16d730d49a257da1990586d9eb0b19c078f860c0d1bdd94685",
+          "events": 3,
+          "phase": "complete",
+          "arrival": 85.5211582778059,
+          "baseline": 125.58610775555816,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "261a7d9f5b365ccd3d36187ffcc8edd6aa02f807387b73a04ae646da1bfdb587",
+          "events": 3,
+          "phase": "complete",
+          "arrival": 85.5211582778059,
+          "baseline": 125.58610775555816,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S22": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "91f2d8272095e79d7c6a732ccfb49cb495139b3765ebc001211b4e9bbf4805cd",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 90.14699247214135,
+          "baseline": 526.8784965644409,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "bb4a2e27d379dca98acafbae87ed5f5ea25be438573e38d8a4e28a6c054e2306",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 533.8784965644409,
+          "baseline": 526.8784965644409,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S23": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "d4092ff0e4a0ec2cb608dabe46c5b87d813831f5b2fd145c6bf986172feed681",
+          "events": 5,
+          "phase": "complete",
+          "arrival": 234.34913135441573,
+          "baseline": 226.3491313544157,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "9892e0f693e2b3afe1881c705835d0719de8cdee141b524f81ab7cf1d4491e2b",
+          "events": 5,
+          "phase": "complete",
+          "arrival": 111.13720354036384,
+          "baseline": 226.3491313544157,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S24": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "fc4648c25f2af8de5b7f6b93eb10e2fc1e74314a9b405ef7de119b7fc4e9cb93",
+          "events": 5,
+          "phase": "complete",
+          "arrival": 105.00485260668654,
+          "baseline": 297.70431820942525,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "a408fd966a28ad59f52885fad2752d64d74d43af49b2bac2fbf2fd93421239ef",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 189.7620665536544,
+          "baseline": 182.7620665536544,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S25": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "b61920b3297384a3b4aceb9afb1299fe9807c73e16f8265ebdb203cf4c11bc58",
+          "events": 3,
+          "phase": "escalated",
+          "arrival": null,
+          "baseline": null,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "9790c0cf33a435c9e87086d8c613856cc65f110d59adf5db648c8d9ab2f77863",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 111.13719522249356,
+          "baseline": 226.34912788856082,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S26": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "a326f5def5b81fad707a84123d2ff953d46b77864321ef2b8705a30be993b0e7",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 91.36170816557228,
+          "baseline": 207.6268562292707,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "2f77e65790adfcb408e10c1db776c2d5aa1012b75c678a62d7742368ea73c555",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 214.6268562292707,
+          "baseline": 207.6268562292707,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S27": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "6bab77dbbffb3027481c5bb6e83de4572c3cf9b6b5ed74f4dd7af99a2e8a23a6",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 120.91553739865779,
+          "baseline": 153.98048419546723,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "e6185f6fa715ca458dcbef86927ddcd807e647c2696d3fdba0a863fbc258fc59",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 275.2018675339373,
+          "baseline": 153.98048419546723,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S28": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "9e2f2684cd90deadc20a257819b76ac7b69ae0056cc152a64172814f36858641",
+          "events": 4,
+          "phase": "escalated",
+          "arrival": null,
+          "baseline": null,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "89afa4e247b0bdfd6f09aa248af64881d502c9c4a105629c4559558e3bb1f96d",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 90.14699913882285,
+          "baseline": 346.5862092613397,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S29": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "3b79684a2a429be2bc1becc48ee60bd39801e6028cfbc985fa6af0698a062c3a",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 213.3589286998101,
+          "baseline": 322.9114085164248,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "a4da400477825381422cfc56def6f8a344629302183197089fd081039ecdae23",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 130.21193849130827,
+          "baseline": 322.9114085164248,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S30": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "8f931a06237f2c0fb3237bb3b308833407f39ae9d9236adc1e4277342b7d35f9",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 138.86906217967442,
+          "baseline": 322.78494534177867,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "15a064fc29719a796879e61b7de1f5c51ed6c6279185ebfde3241a01d7681a90",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 329.78494534177867,
+          "baseline": 322.78494534177867,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S31": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "d09e704a00ca2b2829fca53b5a3cff8b22a94e324c1b9b0fc9258adf71a6c310",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 90.0159461172513,
+          "baseline": 123.08089357089497,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "57a02748ac3e9fc1667ab5ba79a19b410c05d886428badee3d0856b13b42718a",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 213.0147004313973,
+          "baseline": 123.08089357089497,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S32": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "367a1492450d3c016ab4b35ae0fefbeba03e78bc5e31b4a6f4f6c953a686fe19",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 90.14699152234394,
+          "baseline": 206.3589390122244,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "d08dc736b46973ca4ef434b525b7ec58f2dc33ad827c9b87fdf3e24104bce24c",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 213.35893901222437,
+          "baseline": 206.3589390122244,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S33": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "a363b5678127c4723908668ec5e33f68a748632bb7b477a5d934c2fe46464758",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 89.89433758304861,
+          "baseline": 122.9592906296257,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "7208100a5a63752c934e6d79217fa4b0a9ec13e58795ee82ee763fe2a9fff624",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 212.7417425760765,
+          "baseline": 122.9592906296257,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S34": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "d490baa6564db20f8e01cda20f844d0b2b15e3483950b901bad0d8ee3b91acda",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 89.68057634462834,
+          "baseline": 205.84779121067658,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "37a480fb571d1317750f3028aff1fdd4dd2cedba941d99cf13e1ee3fbc589f90",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 212.84779121067658,
+          "baseline": 205.84779121067658,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S35": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "37f0f02c22dd8ea5e877a426278fdba1a058b2d0cd9c626b734c8df50860478f",
+          "events": 6,
+          "phase": "complete",
+          "arrival": 220.35892112629597,
+          "baseline": 206.35892112629597,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "9d430b3d389f4e92a0964559d8e527bb5e4691f1b34d49cca35a5d55590cd81b",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 213.35892112629597,
+          "baseline": 206.35892112629597,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S36": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "2bb5890df1546b31877ba3688cb9d48df36941498a5b751f619c36eb78aa3443",
+          "events": 5,
+          "phase": "complete",
+          "arrival": 118.13721154801993,
+          "baseline": 226.34914943011916,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "980dea28286a3696dc05195084cc8f0d62cb5bac7f062c192ae4eda31db18014",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 233.34914943011916,
+          "baseline": 226.34914943011916,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S37": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "e0a0f545ab7d1b2256ecb742c826cb88dc5779f325f05d575b0aa60a17d17e57",
+          "events": 3,
+          "phase": "escalated",
+          "arrival": null,
+          "baseline": 206.35892571796225,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "bf554c119af5928c88e6b4ab2f64689cf01f8b6a4a52d2079456f3e8f03b6091",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 213.35892571796225,
+          "baseline": 206.35892571796225,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S38": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "1734bfd983a01951cd98040b356900707ccc808b8b62a87c38299e236aeedca1",
+          "events": 3,
+          "phase": "escalated",
+          "arrival": null,
+          "baseline": 206.35893878228077,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "c2c854f088999e580d6bfb39b9bbd28b7c0775acddaeeb27f951d8ed051a4580",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 213.35893878228077,
+          "baseline": 206.35893878228077,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S39": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "8e5fec75291adc2ec5703fece5d51569cd935c23d362e0358a4cf8cb83376e7b",
+          "events": 4,
+          "phase": "escalated",
+          "arrival": null,
+          "baseline": 226.34913659489467,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "c74dfc5092c71523105202b8bd1f946655a9cab64e1044a977536deffab53de6",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 233.34913659489467,
+          "baseline": 226.34913659489467,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S40": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "7d65550b27381c4d009f9f65fe41f8e13be42f9c69e16904c8470f7e21cd1dac",
+          "events": 5,
+          "phase": "complete",
+          "arrival": 110.13721260017674,
+          "baseline": 226.3491464225541,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "d296f5ce2dbc022066be39b50e0917ea1b906158700303cdeebff992959fec76",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 233.3491464225541,
+          "baseline": 226.3491464225541,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S41": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "7ae5044fc430cd0fea3cb96e9aabe6bfce6c971145649e7de42971e668c9edc6",
+          "events": 5,
+          "phase": "complete",
+          "arrival": 93.03176059884849,
+          "baseline": 209.07105475084785,
+          "initial_miss": true
+        },
+        "alt": {
+          "digest": "ae53fb0865139e3b1cae9ff55b8cd549723da0919c9878af0f54e617d3d98a87",
+          "events": 5,
+          "phase": "complete",
+          "arrival": 216.07105475084788,
+          "baseline": 209.07105475084785,
+          "initial_miss": true
+        }
+      },
+      "ui": null
+    },
+    "S42": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "c01e50a3b54a1f23f8b621d62f10cfd33112085c1c14d19fc5e0889fb3734a55",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 89.50808016896298,
+          "baseline": 122.57302590744574,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "a6b5f20ed8e832b0b28b99a42defca02ad9dcc8b203da2d5741db34255bc89dc",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 212.07279429453237,
+          "baseline": 122.57302590744574,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S43": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "459febb345746e75f29b220c60cbec77a9ad115846fe6b39f3760cd02569b990",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 43.37584903158233,
+          "baseline": 158.58173520530954,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "cf00b8aaf7cb32861c662c65c424e7d9714b501e2a7a50b8229007dc4682a3bd",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 165.58173520530954,
+          "baseline": 158.58173520530954,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S44": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "fcc326176d25644519f1b91e03e54d417a695453160c1acec3248a9b4aefcea7",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 46.20481403101335,
+          "baseline": 164.23964695364236,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "f47797c69627f96193a936b13cdcc9bf75ef7ac3a020b2fd2bb97db7681307ae",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 171.23964695364236,
+          "baseline": 164.23964695364236,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S45": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "e0604550628e74444307f27709180dcdfd6daed53f14187db6eb432284e94520",
+          "events": 5,
+          "phase": "complete",
+          "arrival": 133.08097597721883,
+          "baseline": null,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "b572a154fc369f4246f90ef1c42b0291bc4712d745119befc4301668a3e110d8",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 336.04882137645313,
+          "baseline": 318.04882137645313,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S46": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "f243a2f88b3824a9b5ede936f2098698e977a41dad3d3c78d3f483e76867c295",
+          "events": 5,
+          "phase": "complete",
+          "arrival": 96.0578996060895,
+          "baseline": 276.99989540817637,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "f0a429f479370893e18f70f8685b500545b0bbaacb8f09692d6da145b8a8c443",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 318.99989540817637,
+          "baseline": 276.99989540817637,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S47": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "c95258e397b50063c2099a4a020ef866b79e4b2951b35cf504ac1b522e354f2d",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 86.13798075479906,
+          "baseline": 197.5044445600804,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "cecbae52b69676f09ae32431734daec85369815caf8a23776da3bdb4f3c86252",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 204.5044445600804,
+          "baseline": 197.5044445600804,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S48": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "c26dc077f65e5d9566e57a6eb8f2d05af11b51eae27fd1997fa9e84e7cc2c2d0",
+          "events": 6,
+          "phase": "complete",
+          "arrival": 119.16917141441283,
+          "baseline": 311.8686384722726,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "61a9d820d04db7939360579c8e5a36b1784c194dc1df86055538d489db54d6e3",
+          "events": 4,
+          "phase": "escalated",
+          "arrival": null,
+          "baseline": null,
+          "initial_miss": false
+        }
+      },
+      "ui": null
+    },
+    "S49": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "a4ba486914026c419213212aa27ace657253988aacdb587827816c10aa8de9b8",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 85.73853796375639,
+          "baseline": 196.6238940992049,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "7f82353ad316405f1565dafe2dcdf7a0e70ff66dcb5098b974c22af585ce7e0e",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 203.6238940992049,
+          "baseline": 196.6238940992049,
+          "initial_miss": false
+        }
+      },
+      "ui": null,
+      "separate_integration_gate": "tests/test_api.py"
+    },
+    "S50": {
+      "backend": true,
+      "decision": true,
+      "counterfactual": true,
+      "replay": true,
+      "traces": {
+        "script": {
+          "digest": "7c002f58ec8aa2d1c671a6aaef597850e97f1863c8a3c9e1b233c53bca6d033b",
+          "events": 8,
+          "phase": "complete",
+          "arrival": 65.42224525691623,
+          "baseline": 145.55955420282865,
+          "initial_miss": false
+        },
+        "alt": {
+          "digest": "f397c76869fd3d8b955e3f258aaa737187f1577279d3a841a087bd3d3204f9a6",
+          "events": 4,
+          "phase": "complete",
+          "arrival": 160.55955420282865,
+          "baseline": 153.55955420282865,
+          "initial_miss": false
+        }
+      },
+      "ui": null,
+      "separate_integration_gate": "tests/test_api.py"
+    }
+  },
+  "traces": 100,
+  "passed": 50,
+  "limitations": [
+    "API replay uses the same reducer and independent scenario assertions.",
+    "S49 contention and S50 restart require the separate integration suite.",
+    "Baseline at pre-question state, no approval delay. See evaluation for paired estimates."
+  ]
+}

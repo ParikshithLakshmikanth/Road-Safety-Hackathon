@@ -1,0 +1,454 @@
+{
+  "id": "S07",
+  "version": 1,
+  "seed": 424,
+  "title": "Three-level interchange",
+  "environment": "Urban",
+  "region": "Odisha",
+  "difficulty": "Advanced",
+  "ambiguity": "Three levels",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.299,
+    85.893
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.298975732,
+        85.889169535
+      ],
+      "depot": [
+        20.298039372,
+        85.884004888
+      ],
+      "reserve": [
+        20.295245216,
+        85.885059146
+      ],
+      "inA": [
+        20.298812035,
+        85.891852145
+      ],
+      "outA": [
+        20.29882778,
+        85.894341946
+      ],
+      "inB": [
+        20.299173422,
+        85.891849575
+      ],
+      "outB": [
+        20.299189168,
+        85.894339382
+      ],
+      "inC": [
+        20.298992728,
+        85.89185086
+      ],
+      "outC": [
+        20.299008474,
+        85.894340664
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.298039372,
+            85.884004888
+          ],
+          [
+            20.298142894,
+            85.886072676
+          ],
+          [
+            20.298920706,
+            85.887618521
+          ],
+          [
+            20.298975732,
+            85.889169535
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.295245216,
+            85.885059146
+          ],
+          [
+            20.296051746,
+            85.884019124
+          ],
+          [
+            20.298039372,
+            85.884004888
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Surface",
+        "points": [
+          [
+            20.298975732,
+            85.889169535
+          ],
+          [
+            20.298313484,
+            85.890170218
+          ],
+          [
+            20.298754188,
+            85.891277962
+          ],
+          [
+            20.298812035,
+            85.891852145
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Surface",
+        "points": [
+          [
+            20.298812035,
+            85.891852145
+          ],
+          [
+            20.29882778,
+            85.894341946
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 0.4,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.29882778,
+            85.894341946
+          ],
+          [
+            20.298813987,
+            85.897885385
+          ],
+          [
+            20.298040318,
+            85.898417568
+          ],
+          [
+            20.297133533,
+            85.897897272
+          ],
+          [
+            20.297081488,
+            85.889661864
+          ],
+          [
+            20.298975732,
+            85.889169535
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Upper deck",
+        "points": [
+          [
+            20.298975732,
+            85.889169535
+          ],
+          [
+            20.299650616,
+            85.890160693
+          ],
+          [
+            20.299223992,
+            85.891274618
+          ],
+          [
+            20.299173422,
+            85.891849575
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Upper deck",
+        "points": [
+          [
+            20.299173422,
+            85.891849575
+          ],
+          [
+            20.299189168,
+            85.894339382
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 1,
+        "direction": "east",
+        "weight": 0.33,
+        "bridge": true,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.299189168,
+            85.894339382
+          ],
+          [
+            20.299247653,
+            85.897882317
+          ],
+          [
+            20.300027953,
+            85.898403514
+          ],
+          [
+            20.300928107,
+            85.897870429
+          ],
+          [
+            20.300876052,
+            85.88963482
+          ],
+          [
+            20.298975732,
+            85.889169535
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "roadC",
+        "u": "inC",
+        "v": "outC",
+        "name": "Tunnel",
+        "points": [
+          [
+            20.298992728,
+            85.89185086
+          ],
+          [
+            20.299008474,
+            85.894340664
+          ]
+        ],
+        "speed": 12,
+        "site": "C",
+        "level": -1,
+        "direction": "east",
+        "weight": 0.27,
+        "tunnel": true,
+        "class": "primary"
+      },
+      {
+        "id": "returnC",
+        "u": "outC",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.299008474,
+            85.894340664
+          ],
+          [
+            20.29903082,
+            85.897883851
+          ],
+          [
+            20.298040318,
+            85.898417568
+          ],
+          [
+            20.297133533,
+            85.897897272
+          ],
+          [
+            20.297081488,
+            85.889661864
+          ],
+          [
+            20.298975732,
+            85.889169535
+          ]
+        ],
+        "speed": 8,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterC",
+        "u": "split",
+        "v": "inC",
+        "name": "Tunnel",
+        "points": [
+          [
+            20.298975732,
+            85.889169535
+          ],
+          [
+            20.298986663,
+            85.890893244
+          ],
+          [
+            20.298992728,
+            85.89185086
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Bus shelter",
+        "point": [
+          20.298656985,
+          85.89305032
+        ],
+        "site": "A",
+        "visible": true,
+        "quality": 0.71
+      },
+      {
+        "name": "Water tower",
+        "point": [
+          20.29932755,
+          85.893361584
+        ],
+        "site": "B",
+        "visible": false,
+        "quality": 0.5
+      }
+    ]
+  },
+  "truth": "C",
+  "script": [
+    "no",
+    "yes"
+  ],
+  "alt": [
+    "yes"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "Rejecting the deck leaves a meaningful tunnel question."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "Rejecting the deck leaves a meaningful tunnel question.",
+  "branch_seconds": {
+    "script": [
+      7,
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.298975732,
+      85.889169535
+    ]
+  ],
+  "decision_points": [
+    [
+      20.298975732,
+      85.889169535
+    ]
+  ],
+  "checksum": "80e0646c71e4a89f6b08906594bfeb53d066b06f8967c2be8231b7382dcb9701"
+}

@@ -1,0 +1,353 @@
+{
+  "id": "S10",
+  "version": 1,
+  "seed": 427,
+  "title": "Parallel ramps",
+  "environment": "Highway",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Ramp entry",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.313,
+    85.833
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.312974402,
+        85.829169271
+      ],
+      "depot": [
+        20.312036267,
+        85.824004621
+      ],
+      "reserve": [
+        20.309242534,
+        85.825060044
+      ],
+      "inA": [
+        20.312865847,
+        85.83185173
+      ],
+      "outA": [
+        20.312882457,
+        85.834341704
+      ],
+      "inB": [
+        20.313134146,
+        85.834148273
+      ],
+      "outB": [
+        20.313117533,
+        85.831658295
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.312036267,
+            85.824004621
+          ],
+          [
+            20.312140505,
+            85.826072516
+          ],
+          [
+            20.312918839,
+            85.827618168
+          ],
+          [
+            20.312974402,
+            85.829169271
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.309242534,
+            85.825060044
+          ],
+          [
+            20.310048687,
+            85.824019633
+          ],
+          [
+            20.312036267,
+            85.824004621
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Airport ramp",
+        "points": [
+          [
+            20.312974402,
+            85.829169271
+          ],
+          [
+            20.312312515,
+            85.830170284
+          ],
+          [
+            20.312824064,
+            85.831277406
+          ],
+          [
+            20.312865847,
+            85.83185173
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Airport ramp",
+        "points": [
+          [
+            20.312865847,
+            85.83185173
+          ],
+          [
+            20.312882457,
+            85.834341704
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.312882457,
+            85.834341704
+          ],
+          [
+            20.312880736,
+            85.837885321
+          ],
+          [
+            20.312042219,
+            85.83841833
+          ],
+          [
+            20.31113527,
+            85.83789835
+          ],
+          [
+            20.311080367,
+            85.829662374
+          ],
+          [
+            20.312974402,
+            85.829169271
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Port ramp",
+        "points": [
+          [
+            20.313134146,
+            85.834148273
+          ],
+          [
+            20.313117533,
+            85.831658295
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 0,
+        "direction": "west",
+        "weight": 1,
+        "class": "motorway_link"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.313117533,
+            85.831658295
+          ],
+          [
+            20.313184295,
+            85.837883055
+          ],
+          [
+            20.314029809,
+            85.838403499
+          ],
+          [
+            20.31492976,
+            85.837870025
+          ],
+          [
+            20.314874846,
+            85.829633848
+          ],
+          [
+            20.312974402,
+            85.829169271
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Entry slip",
+        "points": [
+          [
+            20.312974402,
+            85.829169271
+          ],
+          [
+            20.314371478,
+            85.830020728
+          ],
+          [
+            20.313927117,
+            85.831125464
+          ],
+          [
+            20.313134146,
+            85.834148273
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Ramp sign",
+        "site": "B",
+        "point": [
+          20.313405274,
+          85.832805415
+        ],
+        "visible": true,
+        "quality": 0.96
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "Ramps require different directed entries."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "Ramps require different directed entries.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.312974402,
+      85.829169271
+    ]
+  ],
+  "decision_points": [
+    [
+      20.312974402,
+      85.829169271
+    ]
+  ],
+  "checksum": "deaf998d90dbb79a6c2a32943bb497c8f7637131b1f32d28f94e328dac851562"
+}

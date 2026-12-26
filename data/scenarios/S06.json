@@ -1,0 +1,417 @@
+{
+  "id": "S06",
+  "version": 1,
+  "seed": 423,
+  "title": "Barrier at the closest unit",
+  "environment": "Urban",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Fleet access",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.299,
+    85.881
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.29897547,
+        85.877169551
+      ],
+      "depot": [
+        20.298038758,
+        85.872004994
+      ],
+      "reserve": [
+        20.295244686,
+        85.873059463
+      ],
+      "inA": [
+        20.298866165,
+        85.879851774
+      ],
+      "outA": [
+        20.298882081,
+        85.882341566
+      ],
+      "inB": [
+        20.299119135,
+        85.879849955
+      ],
+      "outB": [
+        20.299135051,
+        85.882339751
+      ],
+      "near": [
+        20.298505543,
+        85.881386613
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.298038758,
+            85.872004994
+          ],
+          [
+            20.298142422,
+            85.874072767
+          ],
+          [
+            20.298920338,
+            85.875618546
+          ],
+          [
+            20.29897547,
+            85.877169551
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.295244686,
+            85.873059463
+          ],
+          [
+            20.296051141,
+            85.872019383
+          ],
+          [
+            20.298038758,
+            85.872004994
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Frontage road",
+        "points": [
+          [
+            20.29897547,
+            85.877169551
+          ],
+          [
+            20.298313292,
+            85.878170281
+          ],
+          [
+            20.298824541,
+            85.87927748
+          ],
+          [
+            20.298866165,
+            85.879851774
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Frontage road",
+        "points": [
+          [
+            20.298866165,
+            85.879851774
+          ],
+          [
+            20.298882081,
+            85.882341566
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 0.57,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.298882081,
+            85.882341566
+          ],
+          [
+            20.298879372,
+            85.885884916
+          ],
+          [
+            20.298040693,
+            85.886417622
+          ],
+          [
+            20.297133875,
+            85.885897398
+          ],
+          [
+            20.297081266,
+            85.877662024
+          ],
+          [
+            20.29897547,
+            85.877169551
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Through road",
+        "points": [
+          [
+            20.29897547,
+            85.877169551
+          ],
+          [
+            20.299650419,
+            85.878160653
+          ],
+          [
+            20.299153402,
+            85.879275114
+          ],
+          [
+            20.299119135,
+            85.879849955
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Through road",
+        "points": [
+          [
+            20.299119135,
+            85.879849955
+          ],
+          [
+            20.299135051,
+            85.882339751
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 1,
+        "direction": "east",
+        "weight": 0.43,
+        "bridge": true,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.299135051,
+            85.882339751
+          ],
+          [
+            20.299182937,
+            85.885882746
+          ],
+          [
+            20.30002832,
+            85.886403415
+          ],
+          [
+            20.300928434,
+            85.885870263
+          ],
+          [
+            20.300875814,
+            85.877634688
+          ],
+          [
+            20.29897547,
+            85.877169551
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "detour",
+        "u": "near",
+        "v": "split",
+        "name": "Barrier bypass",
+        "points": [
+          [
+            20.298505543,
+            85.881386613
+          ],
+          [
+            20.297651533,
+            85.882063099
+          ],
+          [
+            20.297077888,
+            85.877135344
+          ],
+          [
+            20.298101384,
+            85.876122435
+          ],
+          [
+            20.29897547,
+            85.877169551
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "barrier",
+        "u": "near",
+        "v": "inA",
+        "name": "Sealed barrier",
+        "points": [
+          [
+            20.298505543,
+            85.881386613
+          ],
+          [
+            20.298866165,
+            85.879851774
+          ]
+        ],
+        "speed": 12,
+        "closed": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "near",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "depot",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Bus shelter",
+        "point": [
+          20.298656989,
+          85.881050346
+        ],
+        "site": "A",
+        "visible": true,
+        "quality": 0.71
+      },
+      {
+        "name": "Water tower",
+        "point": [
+          20.299327573,
+          85.881361558
+        ],
+        "site": "B",
+        "visible": false,
+        "quality": 0.5
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "MED-02 is farther and faster; a backup beats the turnaround."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "MED-02 is farther and faster; a backup beats the turnaround.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.29897547,
+      85.877169551
+    ]
+  ],
+  "decision_points": [
+    [
+      20.29897547,
+      85.877169551
+    ]
+  ],
+  "checksum": "86381fc59dbef1a579be68213b59e028e586ba796abe7f0c28fa9286dabf0d94"
+}

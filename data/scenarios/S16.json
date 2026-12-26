@@ -1,0 +1,353 @@
+{
+  "id": "S16",
+  "version": 1,
+  "seed": 433,
+  "title": "Last expressway exit",
+  "environment": "Highway",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Last exit",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.313,
+    85.905
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.31296032,
+        85.898679142
+      ],
+      "depot": [
+        20.312043574,
+        85.896578596
+      ],
+      "reserve": [
+        20.309245479,
+        85.897019824
+      ],
+      "inA": [
+        20.312866317,
+        85.903851643
+      ],
+      "outA": [
+        20.312881902,
+        85.906341679
+      ],
+      "inB": [
+        20.313119288,
+        85.903849861
+      ],
+      "outB": [
+        20.313134874,
+        85.906339901
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.312043574,
+            85.896578596
+          ],
+          [
+            20.312139235,
+            85.897420731
+          ],
+          [
+            20.312911166,
+            85.898047377
+          ],
+          [
+            20.31296032,
+            85.898679142
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.309245479,
+            85.897019824
+          ],
+          [
+            20.310055944,
+            85.896592682
+          ],
+          [
+            20.312043574,
+            85.896578596
+          ]
+        ],
+        "speed": 2,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Expressway",
+        "points": [
+          [
+            20.31296032,
+            85.898679142
+          ],
+          [
+            20.312302091,
+            85.900327286
+          ],
+          [
+            20.312824769,
+            85.903277287
+          ],
+          [
+            20.312866317,
+            85.903851643
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Expressway",
+        "points": [
+          [
+            20.312866317,
+            85.903851643
+          ],
+          [
+            20.312881902,
+            85.906341679
+          ]
+        ],
+        "speed": 23,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.312881902,
+            85.906341679
+          ],
+          [
+            20.312925706,
+            85.917451274
+          ],
+          [
+            20.312086926,
+            85.917983867
+          ],
+          [
+            20.311180193,
+            85.917463411
+          ],
+          [
+            20.311066049,
+            85.89917141
+          ],
+          [
+            20.31296032,
+            85.898679142
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Collector",
+        "points": [
+          [
+            20.31296032,
+            85.898679142
+          ],
+          [
+            20.313639226,
+            85.900317841
+          ],
+          [
+            20.313153632,
+            85.90327497
+          ],
+          [
+            20.313119288,
+            85.903849861
+          ]
+        ],
+        "speed": 8,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Collector",
+        "points": [
+          [
+            20.313119288,
+            85.903849861
+          ],
+          [
+            20.313134874,
+            85.906339901
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.313134874,
+            85.906339901
+          ],
+          [
+            20.313229273,
+            85.917449163
+          ],
+          [
+            20.314074571,
+            85.917970052
+          ],
+          [
+            20.314974786,
+            85.917437025
+          ],
+          [
+            20.314860619,
+            85.899144578
+          ],
+          [
+            20.31296032,
+            85.898679142
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Toll plaza",
+        "site": "B",
+        "point": [
+          20.313589953,
+          85.905426839
+        ],
+        "visible": true,
+        "quality": 0.96
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "Missing the exit requires a long continuation."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "Missing the exit requires a long continuation.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.31296032,
+      85.898679142
+    ]
+  ],
+  "decision_points": [
+    [
+      20.31296032,
+      85.898679142
+    ]
+  ],
+  "checksum": "92a70cb715f21685e043be79d85fa870e89cdfb596418cc1e630925b5a615e2f"
+}

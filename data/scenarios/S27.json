@@ -1,0 +1,379 @@
+{
+  "id": "S27",
+  "version": 1,
+  "seed": 444,
+  "title": "Neighbouring bridges",
+  "environment": "Rural",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "River bank",
+  "language": "or",
+  "source": "Synthetic",
+  "gps": [
+    20.341,
+    85.845
+  ],
+  "crs": "EPSG:4326",
+  "radius": 220,
+  "sigma": 170,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.340950454,
+        85.837528707
+      ],
+      "depot": [
+        20.340012521,
+        85.832363073
+      ],
+      "reserve": [
+        20.337218748,
+        85.833418566
+      ],
+      "inA": [
+        20.339953432,
+        85.843858296
+      ],
+      "outA": [
+        20.339969892,
+        85.846348714
+      ],
+      "inB": [
+        20.34194102,
+        85.843843513
+      ],
+      "outB": [
+        20.341957481,
+        85.846333963
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.340012521,
+            85.832363073
+          ],
+          [
+            20.340116678,
+            85.834431351
+          ],
+          [
+            20.340894951,
+            85.835977318
+          ],
+          [
+            20.340950454,
+            85.837528707
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.337218748,
+            85.833418566
+          ],
+          [
+            20.338024941,
+            85.832378001
+          ],
+          [
+            20.340012521,
+            85.832363073
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "South bank bridge",
+        "points": [
+          [
+            20.340950454,
+            85.837528707
+          ],
+          [
+            20.340294816,
+            85.839476233
+          ],
+          [
+            20.339637939,
+            85.843285904
+          ],
+          [
+            20.339953432,
+            85.843858296
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "South bank bridge",
+        "points": [
+          [
+            20.339953432,
+            85.843858296
+          ],
+          [
+            20.339969892,
+            85.846348714
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 1,
+        "direction": "east",
+        "weight": 1,
+        "bridge": true,
+        "locality": "West block",
+        "alias": "River bridge",
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.339969892,
+            85.846348714
+          ],
+          [
+            20.33978546,
+            85.849894312
+          ],
+          [
+            20.340041893,
+            85.850419261
+          ],
+          [
+            20.339134976,
+            85.849899125
+          ],
+          [
+            20.339056401,
+            85.838021817
+          ],
+          [
+            20.340950454,
+            85.837528707
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "North bank bridge",
+        "points": [
+          [
+            20.340950454,
+            85.837528707
+          ],
+          [
+            20.341631918,
+            85.83946625
+          ],
+          [
+            20.342221802,
+            85.843266676
+          ],
+          [
+            20.34194102,
+            85.843843513
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "North bank bridge",
+        "points": [
+          [
+            20.34194102,
+            85.843843513
+          ],
+          [
+            20.341957481,
+            85.846333963
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 1,
+        "direction": "east",
+        "weight": 1,
+        "bridge": true,
+        "locality": "East block",
+        "alias": "River bridge",
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.341957481,
+            85.846333963
+          ],
+          [
+            20.342170571,
+            85.849876665
+          ],
+          [
+            20.342029486,
+            85.850404562
+          ],
+          [
+            20.342929469,
+            85.84987105
+          ],
+          [
+            20.342850878,
+            85.837993453
+          ],
+          [
+            20.340950454,
+            85.837528707
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "River bridge",
+        "site": "A",
+        "point": [
+          20.340232068,
+          85.845005706
+        ],
+        "visible": true,
+        "quality": 0.96
+      },
+      {
+        "name": "River bridge",
+        "site": "B",
+        "point": [
+          20.341767932,
+          85.844994294
+        ],
+        "visible": true,
+        "quality": 0.96
+      },
+      {
+        "name": "Canal junction",
+        "site": "B",
+        "point": [
+          20.341951154,
+          85.845376097
+        ],
+        "visible": true,
+        "quality": 0.96
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "The canal junction identifies a bank."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "The canal junction identifies a bank.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.340950454,
+      85.837528707
+    ]
+  ],
+  "decision_points": [
+    [
+      20.340950454,
+      85.837528707
+    ]
+  ],
+  "checksum": "82279b8a68d0c3ef7d6ef43e9f6b2a1f334d44a45a8dd08d260eccaa02315be4"
+}

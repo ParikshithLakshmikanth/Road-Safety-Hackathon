@@ -1,0 +1,68 @@
+name: onequestion-local
+services:
+  app:
+    build: .
+    environment:
+      OQ_HOST: 0.0.0.0
+      DATABASE_URL: sqlite:////state/demo.sqlite
+    ports:
+      - "127.0.0.1:8017:8017"
+    volumes:
+      - state:/state
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8017/health', timeout=3)"]
+      interval: 10s
+      start_period: 20s
+      timeout: 5s
+      retries: 6
+  db:
+    profiles: [scale]
+    image: postgis/postgis:17-3.5@sha256:01a6a70e41e6c4467c8f55f6063555ed72db2d6662cd0d571040d42eadaeb6f6
+    ports:
+      - "127.0.0.1:55437:5432"
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/oq_admin
+      POSTGRES_DB: oq
+    secrets: [oq_admin, oq_app]
+    volumes:
+      - scale:/var/lib/postgresql/data
+      - ./backend/app/persistence/init.sql:/docker-entrypoint-initdb.d/99-oq.sql:ro
+    mem_limit: 384m
+    command: ["postgres","-c","shared_buffers=32MB","-c","max_connections=64"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "oq_app", "-d", "oq"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  valhalla:
+    profiles: [routing]
+    image: ghcr.io/valhalla/valhalla-scripted:3.7.0@sha256:2bafe8a908da3f538caabf867350d4e7c3dfb6e9a7e286bcf7a4cfa0f90b5e57
+    ports:
+      - "127.0.0.1:58002:8002"
+    volumes:
+      - ./.local/valhalla:/source:ro
+    tmpfs:
+      - /custom_files:size=134217728
+    entrypoint: ["/bin/sh", "-ec"]
+    command: ["cp /source/jayadev.osm.pbf /custom_files/ && exec /valhalla/scripts/docker-entrypoint.sh build_tiles"]
+    mem_limit: 640m
+    environment:
+      server_threads: "1"
+      build_elevation: "False"
+      build_admins: "False"
+      build_time_zones: "False"
+      use_default_speeds_config: "False"
+      build_tar: "False"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8002/status"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+volumes:
+  state:
+  scale:
+secrets:
+  oq_admin:
+    file: ./.local/oq_admin
+  oq_app:
+    file: ./.local/oq_app

@@ -1,0 +1,365 @@
+{
+  "id": "S38",
+  "version": 1,
+  "seed": 455,
+  "title": "Call dropped",
+  "environment": "Urban",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "Timeout",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.355,
+    85.881
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.354975405,
+        85.877168172
+      ],
+      "depot": [
+        20.354038612,
+        85.872001773
+      ],
+      "reserve": [
+        20.351244574,
+        85.873056676
+      ],
+      "inA": [
+        20.354866146,
+        85.879851363
+      ],
+      "outA": [
+        20.354882104,
+        85.882342051
+      ],
+      "inB": [
+        20.355119115,
+        85.879849539
+      ],
+      "outB": [
+        20.355135073,
+        85.882340231
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.354038612,
+            85.872001773
+          ],
+          [
+            20.35414231,
+            85.874070289
+          ],
+          [
+            20.354920247,
+            85.87561661
+          ],
+          [
+            20.354975405,
+            85.877168172
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.351244574,
+            85.873056676
+          ],
+          [
+            20.352051007,
+            85.872016206
+          ],
+          [
+            20.354038612,
+            85.872001773
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Lower road",
+        "points": [
+          [
+            20.354975405,
+            85.877168172
+          ],
+          [
+            20.354313249,
+            85.878169275
+          ],
+          [
+            20.354824513,
+            85.879276863
+          ],
+          [
+            20.354866146,
+            85.879851363
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Lower road",
+        "points": [
+          [
+            20.354866146,
+            85.879851363
+          ],
+          [
+            20.354882104,
+            85.882342051
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.354882104,
+            85.882342051
+          ],
+          [
+            20.354879455,
+            85.885886678
+          ],
+          [
+            20.35404079,
+            85.886419592
+          ],
+          [
+            20.353133969,
+            85.885899197
+          ],
+          [
+            20.353081222,
+            85.877660858
+          ],
+          [
+            20.354975405,
+            85.877168172
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Flyover deck",
+        "points": [
+          [
+            20.354975405,
+            85.877168172
+          ],
+          [
+            20.355650367,
+            85.878159618
+          ],
+          [
+            20.355153372,
+            85.87927449
+          ],
+          [
+            20.355119115,
+            85.879849539
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Flyover deck",
+        "points": [
+          [
+            20.355119115,
+            85.879849539
+          ],
+          [
+            20.355135073,
+            85.882340231
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 1,
+        "direction": "east",
+        "weight": 1,
+        "bridge": true,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.355135073,
+            85.882340231
+          ],
+          [
+            20.355183018,
+            85.8858845
+          ],
+          [
+            20.356028404,
+            85.886405342
+          ],
+          [
+            20.356928504,
+            85.88587198
+          ],
+          [
+            20.356875746,
+            85.87763344
+          ],
+          [
+            20.354975405,
+            85.877168172
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Bus shelter",
+        "point": [
+          20.354656992,
+          85.881050371
+        ],
+        "site": "A",
+        "visible": true,
+        "quality": 0.71
+      },
+      {
+        "name": "Water tower",
+        "point": [
+          20.355327578,
+          85.881361682
+        ],
+        "site": "B",
+        "visible": false,
+        "quality": 0.5
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "unavailable"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "Timeout is charged only once."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "timeout": 16,
+  "oracle": "Timeout is charged only once.",
+  "branch_seconds": {
+    "script": [
+      16
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.354975405,
+      85.877168172
+    ]
+  ],
+  "decision_points": [
+    [
+      20.354975405,
+      85.877168172
+    ]
+  ],
+  "checksum": "69394c8c2920522e10e722aba7b3dcd811ec4b6295277f9b7d61042879660637"
+}

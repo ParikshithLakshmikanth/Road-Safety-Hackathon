@@ -1,0 +1,382 @@
+{
+  "id": "S14",
+  "version": 1,
+  "seed": 431,
+  "title": "Far end of a narrow lane",
+  "environment": "Urban",
+  "region": "Odisha",
+  "difficulty": "Moderate",
+  "ambiguity": "One-way entry",
+  "language": "en",
+  "source": "Synthetic",
+  "gps": [
+    20.313,
+    85.881
+  ],
+  "crs": "EPSG:4326",
+  "radius": 65,
+  "sigma": 35,
+  "graph": {
+    "nodes": {
+      "split": [
+        20.312975453,
+        85.877169206
+      ],
+      "depot": [
+        20.312038722,
+        85.87200419
+      ],
+      "reserve": [
+        20.309244658,
+        85.873058767
+      ],
+      "inA": [
+        20.31286616,
+        85.879851671
+      ],
+      "outA": [
+        20.312882087,
+        85.882341687
+      ],
+      "inB": [
+        20.313133833,
+        85.882148331
+      ],
+      "outB": [
+        20.313117903,
+        85.879658311
+      ]
+    },
+    "edges": [
+      {
+        "id": "trunk",
+        "u": "depot",
+        "v": "split",
+        "name": "Ring Road",
+        "points": [
+          [
+            20.312038722,
+            85.87200419
+          ],
+          [
+            20.312142394,
+            85.874072148
+          ],
+          [
+            20.312920315,
+            85.875618063
+          ],
+          [
+            20.312975453,
+            85.877169206
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "inbound",
+        "u": "reserve",
+        "v": "depot",
+        "name": "Station Road",
+        "points": [
+          [
+            20.309244658,
+            85.873058767
+          ],
+          [
+            20.310051108,
+            85.87201859
+          ],
+          [
+            20.312038722,
+            85.87200419
+          ]
+        ],
+        "speed": 9,
+        "class": "primary"
+      },
+      {
+        "id": "enterA",
+        "u": "split",
+        "v": "inA",
+        "name": "Arterial",
+        "points": [
+          [
+            20.312975453,
+            85.877169206
+          ],
+          [
+            20.312313281,
+            85.87817003
+          ],
+          [
+            20.312824534,
+            85.879277326
+          ],
+          [
+            20.31286616,
+            85.879851671
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "roadA",
+        "u": "inA",
+        "v": "outA",
+        "name": "Arterial",
+        "points": [
+          [
+            20.31286616,
+            85.879851671
+          ],
+          [
+            20.312882087,
+            85.882341687
+          ]
+        ],
+        "speed": 12,
+        "site": "A",
+        "level": 0,
+        "direction": "east",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnA",
+        "u": "outA",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.312882087,
+            85.882341687
+          ],
+          [
+            20.312879393,
+            85.885885356
+          ],
+          [
+            20.312040717,
+            85.886418114
+          ],
+          [
+            20.311133899,
+            85.885897847
+          ],
+          [
+            20.311081255,
+            85.877661733
+          ],
+          [
+            20.312975453,
+            85.877169206
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "roadB",
+        "u": "inB",
+        "v": "outB",
+        "name": "Market lane",
+        "points": [
+          [
+            20.313133833,
+            85.882148331
+          ],
+          [
+            20.313117903,
+            85.879658311
+          ]
+        ],
+        "speed": 12,
+        "site": "B",
+        "level": 0,
+        "direction": "west",
+        "weight": 1,
+        "class": "primary"
+      },
+      {
+        "id": "returnB",
+        "u": "outB",
+        "v": "split",
+        "name": "Legal turnaround",
+        "points": [
+          [
+            20.313117903,
+            85.879658311
+          ],
+          [
+            20.313182957,
+            85.885883184
+          ],
+          [
+            20.314028341,
+            85.886403896
+          ],
+          [
+            20.314928452,
+            85.885870691
+          ],
+          [
+            20.314875797,
+            85.877634376
+          ],
+          [
+            20.312975453,
+            85.877169206
+          ]
+        ],
+        "speed": 11,
+        "turnaround": true,
+        "class": "primary"
+      },
+      {
+        "id": "enterB",
+        "u": "split",
+        "v": "inB",
+        "name": "Far entrance",
+        "points": [
+          [
+            20.312975453,
+            85.877169206
+          ],
+          [
+            20.314295772,
+            85.883001964
+          ],
+          [
+            20.313327843,
+            85.88281736
+          ],
+          [
+            20.313133833,
+            85.882148331
+          ]
+        ],
+        "speed": 12,
+        "class": "primary"
+      },
+      {
+        "id": "adjacent",
+        "u": "split",
+        "v": "inB",
+        "name": "No entry",
+        "points": [
+          [
+            20.312975453,
+            85.877169206
+          ],
+          [
+            20.313133833,
+            85.882148331
+          ]
+        ],
+        "speed": 12,
+        "closed": true,
+        "class": "primary"
+      }
+    ],
+    "turns": [],
+    "units": [
+      {
+        "id": "MED-01",
+        "node": "depot",
+        "vehicle": "van"
+      },
+      {
+        "id": "MED-02",
+        "node": "reserve",
+        "vehicle": "4x4"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Bus shelter",
+        "point": [
+          20.31265699,
+          85.881050353
+        ],
+        "site": "A",
+        "visible": true,
+        "quality": 0.71
+      },
+      {
+        "name": "Water tower",
+        "point": [
+          20.313327574,
+          85.881361589
+        ],
+        "site": "B",
+        "visible": false,
+        "quality": 0.5
+      }
+    ]
+  },
+  "truth": "B",
+  "script": [
+    "yes"
+  ],
+  "alt": [
+    "no"
+  ],
+  "hold": true,
+  "reliability": 0.94,
+  "duration": 7,
+  "changes": [],
+  "updates": {},
+  "notes": [],
+  "caller": "witness-1",
+  "assertions": [
+    "Distinct approaches",
+    "Only legal directed recovery",
+    "No route takes the closed near entrance."
+  ],
+  "failures": [
+    "No available vehicle",
+    "Caller unavailable"
+  ],
+  "oracle": "No route takes the closed near entrance.",
+  "branch_seconds": {
+    "script": [
+      7
+    ],
+    "alt": [
+      7
+    ]
+  },
+  "assumptions": {
+    "truth": "Same scene across both branches",
+    "script": "Canonical caller evidence, fallible even when confident",
+    "alt": "Alternative response from the same observation context",
+    "discovery": "At the projected stopping point",
+    "traffic": "Snapshot until explicit change",
+    "reassignment": "Standby vehicle starts at discovery",
+    "baseline": "Nearest unit and nearest projected candidate"
+  },
+  "error_model": "Isotropic Gaussian offset in UTM",
+  "languages": [
+    "en",
+    "hi",
+    "kn",
+    "or"
+  ],
+  "holds": [
+    [
+      20.312975453,
+      85.877169206
+    ]
+  ],
+  "decision_points": [
+    [
+      20.312975453,
+      85.877169206
+    ]
+  ],
+  "checksum": "edc72bf93187c35ef8aa5002b236decd1401823287cec001cbafecd8eb317067"
+}
