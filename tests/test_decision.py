@@ -65,6 +65,32 @@ def test_prefix_and_lookahead():
     assert plan(scene, asked=[one["ask"]])["ask"] != one["ask"]
 
 
+def test_response_time_excess_is_weighted_by_branch():
+    # The informative deck question has 2% timeout probability. The first
+    # seven seconds overlap a previously approved common segment.
+    g = golden()
+    e = {"id": "trunk", "seconds": 20}
+    for a in g["actions"]:
+        a["edges"] = [e]
+    g.update(hold=True, approved_remaining=8, timeout=16)
+    q = plan(g, duration=7)["questions"][0]
+    assert q["expected_duration"] == pytest.approx(7.18)
+    assert q["uncovered"] == pytest.approx(0.16)
+
+
+def test_depth_two_does_not_recontact_departed_caller():
+    g = golden()
+    g["candidates"][0]["direction"] = "north"
+    g["candidates"][1]["direction"] = "south"
+    # A perfect first answer leaves no value in a follow-up. Only unsure
+    # and blind allow another directional question, with combined mass .067.
+    one = plan(g, duration=0, reliability=1)
+    two = plan(g, duration=0, reliability=1, depth=2)
+    deck = next(q for q in two["questions"] if q["kind"] == "deck")
+    direction = next(q for q in one["questions"] if q["kind"] == "direction")
+    assert deck["value"] == pytest.approx(23.625 + 0.067 * direction["value"])
+
+
 def test_invalid_inputs():
     for v in [[-1, 5], [float("inf")], [float("nan")], [0, 0]]:
         with pytest.raises(ValueError):

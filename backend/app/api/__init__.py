@@ -151,6 +151,8 @@ def build(url=None):
         return Scene.model_validate(real_scene())
 
     def blocked(s):
+        if s["phase"] in ("complete", "escalated"):
+            return s["blocked"]
         return sorted(u for u, id in store.claimed(s["scope"]).items() if id != s["id"])
 
     def visible(s):
@@ -204,8 +206,14 @@ def build(url=None):
         s = store.get(id, token)
         if s["revision"] != body.revision:
             raise ValueError("Stale revision • refresh")
-        unavailable = blocked(s)
-        if not s["unit"] and body.kind in ("approve", "override", "share"):
+        unavailable = (
+            blocked(dict(s, phase="review")) if body.kind == "reset" else blocked(s)
+        )
+        if (not s["unit"] or s["phase"] == "discovered") and body.kind in (
+            "approve",
+            "override",
+            "share",
+        ):
             if body.value != ",".join(unavailable):
                 raise ValueError("Fleet changed • review new ranking")
         if body.kind == "tick":

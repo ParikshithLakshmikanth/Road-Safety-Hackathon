@@ -141,6 +141,8 @@ class Question(Model):
     reliability: Probability
     likelihood: dict[str, list[Probability]]
     duration: Nonnegative
+    expected_duration: Nonnegative
+    timeout: Nonnegative
     gain: Nonnegative
     reduction: float
     uncovered: Nonnegative
@@ -185,13 +187,24 @@ class Observation(Model):
     ignored: bool
 
 
+class Discovery(Strict):
+    unit: str
+    site: str
+    target: str
+    point: Point
+    at: Nonnegative
+
+
 class Incident(Model):
     id: str
     v: Literal[1]
     scenario: str
     revision: int
     updated: str
-    phase: Literal["review", "moving", "hold", "committed", "complete", "escalated"]
+    phase: Literal[
+        "review", "moving", "hold", "committed", "discovered", "complete", "escalated"
+    ]
+    discovery: Discovery | None = None
     elapsed: Nonnegative
     progress: Nonnegative
     language: Language

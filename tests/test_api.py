@@ -21,7 +21,7 @@ def send(client, ref, kind, revision=0, **kw):
     return client.post(
         ref[0],
         headers=ref[1],
-        json=dict(kind=kind, key=uuid4().hex, revision=revision) | kw,
+        json={"kind": kind, "key": uuid4().hex, "revision": revision} | kw,
     )
 
 
@@ -61,10 +61,10 @@ def test_authorization_and_version(url):
             == 403
         )
         for data in [
-            dict(v=2),
-            dict(seconds=-1),
-            dict(unexpected=[]),
-            dict(seconds="NaN"),
+            {"v": 2},
+            {"seconds": -1},
+            {"unexpected": []},
+            {"seconds": "NaN"},
         ]:
             assert send(c, a, "tick", **data).status_code == 422
         assert send(c, a, "override", action=0).status_code == 422
@@ -128,7 +128,118 @@ def test_manual_review_and_language(url):
             ).json()["phase"]
             == "committed"
         )
-        assert send(c, a, "tick", 6, seconds=600).json()["result"]["arrival"] > 200
+        wrong = send(c, a, "tick", 6, seconds=600).json()
+        assert wrong["phase"] == "discovered" and wrong["result"] is None
+        assert send(c, a, "approve", 7).json()["unit"] == "MED-02"
+        assert send(c, a, "tick", 8, seconds=600).json()["result"]["arrival"] > 200
+
+
+def test_I06_bounded_recovery_restart(url):
+    with TestClient(build(url)) as c:
+        a = start(c)
+        plan = send(c, a, "approve").json()
+        (first,) = plan["scene"]["actions"]
+        assert plan["discovery"] is None
+        wrong = send(c, a, "tick", 1, seconds=84).json()
+        assert wrong["elapsed"] == pytest.approx(first["seconds"])
+        assert wrong["discovery"]["point"] == first["edges"][-1]["points"][-1]
+        assert wrong["unit"] == first["unit"]
+        assert wrong["phase"] == "discovered"
+        assert send(c, a, "tick", 2, seconds=4).json()["progress"] == 0
+    with TestClient(build(url)) as c:
+        committed = send(c, a, "approve", 3).json()
+        assert committed["unit"] == "MED-02"
+        assert len(committed["scene"]["actions"]) == 1
+        part = send(c, a, "tick", 4, seconds=7).json()
+        assert part["elapsed"] == pytest.approx(first["seconds"] + 11)
+        assert (
+            part["scene"]["units"][1]["point"]
+            != committed["scene"]["units"][1]["point"]
+        )
+        done = send(c, a, "tick", 5, seconds=600).json()
+        assert done["result"]["via"] == "backup"
+        assert done["result"]["arrival"] == pytest.approx(
+            first["outcomes"]["B"]["seconds"] + 4
+        )
+        assert (
+            done["scene"]["units"][1]["point"]
+            == done["scene"]["candidates"][0]["point"]
+        )
+        assert c.get(a[0] + "/history?revision=2", headers=a[1]).json() == wrong
+
+
+def test_I06_competing_backup(url):
+    with TestClient(build(url)) as c:
+        a = start(c)
+        first = send(c, a, "approve").json()["scene"]["actions"][0]
+        stop = send(c, a, "tick", 1, seconds=600).json()
+        assert len(stop["scene"]["actions"]) == 2
+        b = start(c)
+        assert send(c, b, "approve", value="MED-01").json()["unit"] == "MED-02"
+        assert send(c, a, "approve", 2).status_code == 409
+        second = send(c, a, "approve", 2, value="MED-02").json()
+        (route,) = second["scene"]["actions"]
+        assert route["edges"] == first["outcomes"]["B"]["recovery"]
+        assert route["unit"] == first["unit"]
+        done = send(c, a, "tick", 3, seconds=600).json()
+        assert done["result"]["via"] == "continue"
+        assert done["elapsed"] == pytest.approx(first["seconds"] + route["seconds"])
+
+
+def test_F03_expiry_at_commitment_boundary(url):
+    with TestClient(build(url)) as c:
+        a = start(c, "S19")
+        send(c, a, "change", value="diversion").raise_for_status()
+        assert (
+            send(c, a, "override", 1, action=1, reason="Exercise diversion").json()[
+                "approval"
+            ]
+            == "B"
+        )
+        hold = send(c, a, "tick", 2, seconds=600).json()
+        assert hold["elapsed"] == 45 and hold["phase"] == "hold"
+        assert not hold["approval"] and hold["mode"] == "base" and not hold["stale"]
+        assert all(
+            e["id"] != "divert" for r in hold["scene"]["actions"] for e in r["edges"]
+        )
+        assert send(c, a, "tick", 3, seconds=30).json()["progress"] == 45
+        assert send(c, a, "approve", 4).json()["phase"] == "committed"
+
+
+def test_F03_update_after_approval(url):
+    with TestClient(build(url)) as c:
+        a = start(c, "S24")
+        send(c, a, "share").raise_for_status()
+        before = send(c, a, "tick", 1, seconds=8).json()
+        updated = send(c, a, "change", 2, value="congestion").json()
+        assert (
+            updated["phase"] == "hold" and updated["decision"]["window"]["usable"] == 0
+        )
+        assert updated["elapsed"] == before["elapsed"] == updated["moved"] == 8
+        assert updated["unit"] == before["unit"]
+        assert updated["scene"]["units"][0]["point"] == pytest.approx(
+            before["scene"]["units"][0]["point"], abs=1e-8
+        )
+        for x, y in zip(
+            before["scene"]["actions"], updated["scene"]["actions"], strict=True
+        ):
+            assert x["meters"] == pytest.approx(y["meters"])
+            assert y["seconds"] > x["seconds"]
+        assert send(c, a, "share", 3).status_code == 409
+        assert send(c, a, "approve", 3).json()["unit"] == before["unit"]
+
+
+def test_terminal_snapshot_survives_unit_reuse(url):
+    with TestClient(build(url)) as c:
+        a = start(c)
+        send(c, a, "script").raise_for_status()
+        send(c, a, "approve", 1).raise_for_status()
+        done = send(c, a, "tick", 2, seconds=600).json()
+        assert done["phase"] == "complete"
+        b = start(c)
+        assert send(c, b, "approve").json()["unit"] == done["unit"]
+        assert c.get(a[0], headers=a[1]).json() == done
+        assert send(c, a, "reset", 3).json()["blocked"] == [done["unit"]]
 
 
 def test_clock_lease(url):

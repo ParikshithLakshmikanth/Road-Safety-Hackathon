@@ -1,11 +1,14 @@
 """Deterministic simulation reducer. No database, timers or network calls."""
 
+import itertools
 from copy import deepcopy
 from functools import lru_cache
-from math import hypot
+from math import dist, hypot
 
 from backend.app.decision import plan, posterior
+from backend.app.geospatial import Projection
 from backend.app.routing import scene
+from backend.app.routing.engine import length as route_length
 
 from .fixtures import load
 
@@ -20,39 +23,39 @@ def cached(sid, checksum, mode, excluded):
 
 def create(id, sid, scope):
     f = load(sid)
-    return dict(
-        id=id,
-        scenario=sid,
-        scope=scope,
-        revision=0,
-        model="bayes-1",
-        v=1,
-        graph=f["checksum"],
-        phase="review",
-        elapsed=0,
-        progress=0,
-        unit=None,
-        withdrawn=[],
-        blocked=[],
-        language=f["language"],
-        observations=[],
-        mode="base",
-        stale=False,
-        disputed=False,
-        changes=f["changes"],
-        depth=1,
-        message="Awaiting dispatcher review",
-        p=None,
-        selected=None,
-        result=None,
-        scriptIndex=0,
-        asked=[],
-        ended=False,
-        moved=0,
-        changedAt=0,
-        approval=None,
-        viewBlind=False,
-    )
+    return {
+        "id": id,
+        "scenario": sid,
+        "scope": scope,
+        "revision": 0,
+        "model": "bayes-1",
+        "v": 1,
+        "graph": f["checksum"],
+        "phase": "review",
+        "elapsed": 0,
+        "progress": 0,
+        "unit": None,
+        "withdrawn": [],
+        "blocked": [],
+        "language": f["language"],
+        "observations": [],
+        "mode": "base",
+        "stale": False,
+        "disputed": False,
+        "changes": f["changes"],
+        "depth": 1,
+        "message": "Awaiting dispatcher review",
+        "p": None,
+        "selected": None,
+        "result": None,
+        "scriptIndex": 0,
+        "asked": [],
+        "ended": False,
+        "moved": 0,
+        "changedAt": 0,
+        "approval": None,
+        "viewBlind": False,
+    }
 
 
 def advance(edges, seconds):
@@ -66,7 +69,7 @@ def advance(edges, seconds):
             poly = e["points"]
             lengths = [
                 hypot((x[0] - y[0]), (x[1] - y[1]) * 0.938)
-                for x, y in zip(poly, poly[1:])
+                for x, y in itertools.pairwise(poly)
             ]
             remaining = sum(lengths) * r
             for i, length in enumerate(lengths):
@@ -88,6 +91,43 @@ def advance(edges, seconds):
     return result
 
 
+def recovery_options(data, found):
+    """Reprice eligible units at discovery. Preserve the first unit's incoming turn."""
+    first, target = found["unit"], found["target"]
+    next(u for u in data["units"] if u["id"] == first)["point"] = found["point"]
+    data["candidates"] = [c for c in data["candidates"] if c["id"] == target]
+    data["landmarks"] = [m for m in data["landmarks"] if m["site"] == target]
+    options = []
+    for a in data["actions"]:
+        if a["unit"] == first:
+            if a["site"] != found["site"]:
+                continue
+            outcome = a["outcomes"][target]
+            if outcome["recovery_seconds"] is None:
+                continue
+            edges = outcome["recovery"]
+            via = "continue"
+        elif a["site"] == target:
+            edges = a["edges"]
+            via = "backup"
+        else:
+            continue
+        cost = {
+            "seconds": sum(e["seconds"] for e in edges),
+            "meters": route_length(edges),
+        }
+        options.append(
+            dict(
+                unit=a["unit"],
+                site=target,
+                edges=edges,
+                **cost,
+                outcomes={target: dict(**cost, via=via, recovery=[])},
+            )
+        )
+    data["actions"] = options
+
+
 def project(s):
     f = load(s["scenario"])
     data = deepcopy(
@@ -99,20 +139,26 @@ def project(s):
         )
     )
     unit = s["unit"]
-    if unit:
+    if s.get("discovery"):
+        recovery_options(data, s["discovery"])
+    if unit and s["phase"] != "discovered":
         data["actions"] = [a for a in data["actions"] if a["unit"] == unit]
+        if s["approval"]:
+            data["actions"] = [a for a in data["actions"] if a["site"] == s["approval"]]
         for a in data["actions"]:
             t = min(s["progress"], a["seconds"])
             path = advance(a["edges"], t)
-            dist = a["meters"] - sum(e["meters"] for e in path)
+            travelled = a["meters"] - sum(e["meters"] for e in path)
             a.update(
-                edges=path, seconds=a["seconds"] - t, meters=max(0, a["meters"] - dist)
+                edges=path,
+                seconds=a["seconds"] - t,
+                meters=max(0, a["meters"] - travelled),
             )
             for o in a["outcomes"].values():
                 if o["seconds"] is not None:
                     o.update(
                         seconds=max(0, o["seconds"] - t),
-                        meters=max(0, o["meters"] - dist),
+                        meters=max(0, o["meters"] - travelled),
                     )
                 if "elapsed" in o:
                     o["elapsed"] = a["seconds"]
@@ -128,6 +174,10 @@ def project(s):
                 )
             )
             next(u for u in data["units"] if u["id"] == unit)["point"] = pos
+    if unit or s.get("discovery"):
+        xy = Projection(data["gps"]).xy
+        for u in data["units"]:
+            u["distance"] = dist(xy(u["point"]), xy(data["gps"]))
     data.update(
         hold=f["hold"],
         stale=s["stale"],
@@ -135,12 +185,17 @@ def project(s):
         offsite=f.get("offsite", False) and not s.get("reviewed"),
         missed=f.get("missed", False) and s["mode"] == "base",
     )
+    if "timeout" in f:
+        data["timeout"] = f["timeout"]
     if s["phase"] == "moving":
         data["approved_remaining"] = max(0, s["limit"] - s["progress"])
     if s["viewBlind"]:
         for m in data["landmarks"]:
             m["visible"] = False
     d = plan(data, s["p"], s["asked"], f["reliability"], f["duration"], s["depth"])
+    if s["phase"] == "discovered":
+        d.update(ask=None, reason="Review recovery options")
+        d["window"].update(allowed=False, reason="Unit stopped at first approach")
     if s["phase"] in ("committed", "complete", "escalated"):
         d.update(ask=None, reason="Decision recorded")
         if s["approval"]:
@@ -159,10 +214,12 @@ def project(s):
         c["probability"] = d["p"][i]
     return dict(
         s,
+        selected=0 if s["approval"] and data["actions"] else None,
         scene=data,
         decision=d,
         scriptAvailable={
-            key: s["scriptIndex"] < len(f[key])
+            key: s["phase"] in ("review", "moving", "hold")
+            and s["scriptIndex"] < len(f[key])
             and bool(d["ask"] or s["scriptIndex"])
             and not s["ended"]
             for key in ("script", "alt")
@@ -183,6 +240,47 @@ def elapse(s, seconds, d):
             )
 
 
+def reprice(s, mode):
+    """Map the travelled prefix onto new edge times, never onto another road."""
+    if s["unit"]:
+        old, new = (
+            cached(
+                s["scenario"],
+                s["graph"],
+                m,
+                tuple(sorted(set(s["withdrawn"] + s["blocked"]))),
+            )
+            for m in (s["mode"], mode)
+        )
+        previous = next(
+            a["edges"]
+            for a in old["actions"]
+            if a["unit"] == s["unit"]
+            and (not s["approval"] or a["site"] == s["approval"])
+        )
+        routes = [a["edges"] for a in new["actions"] if a["unit"] == s["unit"]]
+        spent = s["progress"]
+        mapped = 0
+        for i, e in enumerate(previous):
+            if spent <= 0:
+                break
+            if not routes or any(
+                len(r) <= i or r[i]["id"] != e["id"] or r[i]["points"] != e["points"]
+                for r in routes
+            ):
+                raise ValueError(
+                    "Changed route cannot preserve position. Escalate for review"
+                )
+            mapped += min(spent / e["seconds"], 1) * routes[0][i]["seconds"]
+            spent -= e["seconds"]
+        s.update(phase="hold", progress=mapped, approval=None, selected=None)
+    s.update(
+        mode=mode,
+        changedAt=s["elapsed"],
+        message="Network recomputed" + (" • stopped for approval" if s["unit"] else ""),
+    )
+
+
 def transition(state, cmd):
     s = deepcopy(state)
     k = cmd.kind
@@ -192,6 +290,11 @@ def transition(state, cmd):
     graph = view["scene"]
     actions = graph["actions"]
     phase = s["phase"]
+    expiry = (
+        s["changedAt"] + f["expires"]
+        if f.get("expires") and s["mode"] != "base"
+        else None
+    )
     if k == "reset":
         s = create(s["id"], s["scenario"], s["scope"])
     elif k == "language":
@@ -210,44 +313,66 @@ def transition(state, cmd):
         )
     elif s["stale"]:
         raise ValueError("Refresh telemetry before proceeding")
+    elif phase == "discovered" and k not in ("approve", "override", "withdraw", "tick"):
+        raise ValueError("Review recovery or escalate")
     elif k == "tick":
         if phase == "committed":
-            a = actions[s["selected"]]
+            a = actions[0]
             truth = f["truth"]
-            result = a["outcomes"].get(truth)
-            total = result["seconds"] if result else None
-            if total is None:
-                s.update(
-                    phase="escalated", message="Arrival unresolved • manual review"
-                )
-            else:
-                delta = min(cmd.seconds, total)
-                s["elapsed"] += delta
-                s["progress"] += min(a["seconds"], delta)
-                if delta >= total or delta >= a["seconds"]:
-                    s["elapsed"] += total - delta
+            delta = min(
+                cmd.seconds,
+                a["seconds"],
+                max(0, expiry - s["elapsed"]) if expiry is not None else cmd.seconds,
+            )
+            s["elapsed"] += delta
+            s["progress"] += delta
+            if delta >= a["seconds"]:
+                result = a["outcomes"].get(truth)
+                if not result:
+                    s.update(
+                        phase="escalated", message="Site outside search • manual review"
+                    )
+                elif a["site"] != truth:
+                    s.update(
+                        phase="discovered",
+                        selected=None,
+                        approval=None,
+                        progress=0,
+                        discovery={
+                            "site": a["site"],
+                            "unit": a["unit"],
+                            "target": truth,
+                            "point": result["discovery"],
+                            "at": s["elapsed"],
+                        },
+                        p=[1.0],
+                        message="Wrong approach • review recovery",
+                    )
+                else:
                     s.update(
                         phase="complete",
                         message="Simulation complete",
-                        result=dict(
-                            site=truth,
-                            via=result["via"],
-                            arrival=s["elapsed"],
-                            first=a["site"],
-                            shared=s["moved"],
-                        ),
+                        result={
+                            "site": truth,
+                            "via": result["via"],
+                            "arrival": s["elapsed"],
+                            "first": s.get("discovery", {}).get("site", a["site"]),
+                            "unit": a["unit"],
+                            "shared": s["moved"],
+                        },
                     )
-        elif phase in ("review", "moving", "hold"):
+        elif phase in ("review", "moving", "hold", "discovered"):
             elapse(s, cmd.seconds, d)
-        if (
-            f.get("expires")
-            and s["mode"] != "base"
-            and s["elapsed"] - s["changedAt"] >= f["expires"]
-        ):
-            if s["unit"]:
-                s.update(stale=True, message="Road update expired • review required")
-            else:
-                s.update(mode="base", message="Temporary road update expired")
+    elif k == "change" and not s.get("discovery"):
+        if cmd.value not in ["base", *f["changes"]]:
+            raise ValueError("Unknown update")
+        if cmd.value != "base" and f.get("expires") and s["progress"]:
+            raise ValueError("Temporary diversion requires review before departure")
+        reprice(s, cmd.value)
+        if [c["id"] for c in project(dict(s, p=None))["scene"]["candidates"]] != [
+            c["id"] for c in graph["candidates"]
+        ]:
+            s.update(p=None, asked=[], message="Candidate set changed • prior rebuilt")
     elif phase == "committed":
         raise ValueError("Approach already authorised")
     elif k == "withdraw":
@@ -255,7 +380,12 @@ def transition(state, cmd):
             raise ValueError("Unit unavailable")
         s["withdrawn"].append(cmd.value)
         if cmd.value == s["unit"]:
-            s.update(unit=None, phase="review", progress=0, approval=None)
+            s.update(
+                unit=None,
+                phase="discovered" if s.get("discovery") else "review",
+                progress=0,
+                approval=None,
+            )
         s.update(message="Fleet updated • re-evaluate")
     elif k == "depth":
         s["depth"] = 3 - s["depth"]
@@ -266,16 +396,6 @@ def transition(state, cmd):
             reviewed=True,
             message="Reviewed • " + cmd.reason,
         )
-    elif k == "change":
-        if s["unit"]:
-            raise ValueError("Review active movement before changing the network")
-        if cmd.value not in ["base", *f["changes"]]:
-            raise ValueError("Unknown update")
-        s.update(mode=cmd.value, changedAt=s["elapsed"], message="Network recomputed")
-        if [c["id"] for c in project(dict(s, p=None))["scene"]["candidates"]] != [
-            c["id"] for c in graph["candidates"]
-        ]:
-            s.update(p=None, asked=[], message="Candidate set changed • prior rebuilt")
     elif k in ("approve", "override", "share"):
         if d["best"] is None or d["escalate"]:
             raise ValueError("Review required")
@@ -293,13 +413,17 @@ def transition(state, cmd):
                 message="Common approach approved",
             )
         else:
-            idx = sum(1 for action in actions[:idx] if action["unit"] == a["unit"])
             s.update(
                 unit=a["unit"],
                 approval=a["site"],
                 phase="committed",
-                selected=idx,
-                message=cmd.reason or "Approach approved",
+                selected=0,
+                message=cmd.reason
+                or (
+                    f"Recovery approved • {a['unit']}"
+                    if s.get("discovery")
+                    else "Approach approved"
+                ),
             )
     elif k in ("script", "answer", "report"):
         scripted = k == "script"
@@ -357,17 +481,17 @@ def transition(state, cmd):
                 d,
             )
         s["observations"].append(
-            dict(
-                source=source,
-                question=q["id"],
-                answer=answer,
-                at=s["elapsed"],
-                ignored=ignored,
-                language=s["language"],
-                evidence=q,
-                before=d["p"],
-                after=s["p"] or d["p"],
-            )
+            {
+                "source": source,
+                "question": q["id"],
+                "answer": answer,
+                "at": s["elapsed"],
+                "ignored": ignored,
+                "language": s["language"],
+                "evidence": q,
+                "before": d["p"],
+                "after": s["p"] or d["p"],
+            }
         )
         s["message"] = (
             "Forwarded statement ignored"
@@ -378,6 +502,18 @@ def transition(state, cmd):
         )
     else:
         raise ValueError("Unsupported event")
+    if (
+        expiry is not None
+        and s["elapsed"] >= expiry
+        and s["mode"] != "base"
+        and s["phase"] not in ("complete", "escalated")
+    ):
+        reprice(s, "base")
+        s["message"] = (
+            "Diversion expired • stopped for approval"
+            if s["unit"]
+            else "Temporary road update expired"
+        )
     if s["phase"] == "moving" and (s["ended"] or s["disputed"]):
         s["phase"] = "hold"
     s["revision"] = state["revision"] + 1

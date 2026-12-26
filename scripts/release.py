@@ -1,8 +1,11 @@
 """Evidence aggregation only. Missing proof never increments a counter."""
 
-import argparse, hashlib, json, xml.etree.ElementTree as ET
+import argparse
+import hashlib
+import json
+import xml.etree.ElementTree as ET
+from datetime import UTC, datetime
 from pathlib import Path
-from datetime import datetime, timezone
 
 
 def read(name):
@@ -10,11 +13,61 @@ def read(name):
     return json.loads(f.read_text(encoding="utf8")) if f.exists() else {}
 
 
+def fingerprint():
+    code = hashlib.sha256()
+    sources = {
+        Path(name)
+        for name in [
+            "run.py",
+            "Dockerfile",
+            "compose.yaml",
+            "requirements.txt",
+            "frontend/package-lock.json",
+            "frontend/package.json",
+            "frontend/tsconfig.json",
+            "frontend/vite.config.ts",
+            "frontend/index.html",
+            "experiments/protocol.json",
+        ]
+    }
+    for folder in [
+        "backend",
+        "frontend/src",
+        "scripts",
+        "tests",
+        "experiments",
+        "data",
+    ]:
+        for f in Path(folder).rglob("*"):
+            if f.suffix in {
+                ".py",
+                ".tsx",
+                ".ts",
+                ".css",
+                ".sql",
+                ".txt",
+                ".geojson",
+                ".osm",
+            } or (f.suffix == ".json" and folder in ("backend", "data")):
+                sources.add(f)
+    for f in sorted(sources, key=Path.as_posix):
+        code.update(f.as_posix().encode() + b"\0")
+        code.update(hashlib.sha256(f.read_bytes().replace(b"\r\n", b"\n")).digest())
+    return code.hexdigest()
+
+
+def evidence(name, source):
+    info = read("artifacts/" + name + ".json")
+    return info if info.get("source_sha256") == source else {}
+
+
 def build(full=False):
     scenarios = read("docs/SCENARIOS.json")
     experience = read("docs/experience.json")
     browser = read("docs/browser.json")
-    profile = read("artifacts/integration.json")
+    source = fingerprint()
+    profile = evidence("integration", source)
+    native = evidence("native", source)
     val = read("artifacts/valhalla.json")
     load = read("docs/load.json")
     held = read("experiments/reports/heldout.json")
@@ -42,15 +95,17 @@ def build(full=False):
                 for k in ("backend", "decision", "replay", "ui", "counterfactual")
             )
             and "failure" not in row
-        ):
-            if all(browser.get(key, {}).get(k) is True for k in ["script", "alt"]):
-                valid.append(key)
-                traces.update(t["digest"] for t in row["traces"].values())
+        ) and all(browser.get(key, {}).get(k) is True for k in ["script", "alt"]):
+            valid.append(key)
+            traces.update(t["digest"] for t in row["traces"].values())
     ux = experience.get("passed") is True
     proofs = {
         "F01": passed("F01_real_corridor") and experience.get("osm", False),
         "F02": passed("F02_recovery") and "S06" in valid,
-        "F03": passed("F03_astar") and "S24" in valid,
+        "F03": passed("F03_astar")
+        and passed("F03_update_after_approval")
+        and passed("F03_expiry")
+        and "S24" in valid,
         "F04": passed("hand_loss") and "S07" in valid,
         "F05": len(experience.get("languages", [])) == 4 and "S35" in valid,
         "F06": ux and components.get("success") and passed("answer_once_and_ws"),
@@ -64,6 +119,8 @@ def build(full=False):
         and "S45" in valid,
         "I05": all(x in valid for x in ["S03", "S31", "S32", "S33", "S34"]),
         "I06": passed("I06_median")
+        and passed("I06_bounded_recovery")
+        and passed("I06_competing_backup")
         and "compare-Leaflet" in experience.get("screens", []),
         "I07": all(f"S{x:02}" in valid for x in range(35, 42)),
         "I08": passed("I08_drilldown")
@@ -85,38 +142,40 @@ def build(full=False):
     primary = set(held.get("primary", [])) & {
         r["policy"] for r in held.get("metrics", []) if r["trials"] == 4000
     }
-    targets = dict(
-        core=8,
-        innovations=8,
-        scenarios=50,
-        traces=100,
-        experiences=7,
-        languages=4,
-        policies=4,
-        renderers=2,
-        databases=2,
-        routing=2,
-        real_map=1,
-    )
-    counters = dict(
-        core=sum(bool(v) for k, v in proofs.items() if k.startswith("F")),
-        innovations=sum(bool(v) for k, v in proofs.items() if k.startswith("I")),
-        scenarios=len(valid),
-        traces=len(traces),
-        experiences=sum(bool(x) for x in views.values()),
-        languages=len(set(experience.get("languages", []))),
-        policies=len(primary),
-        renderers=len(maps),
-        databases=int(passed("authority_journal")) + int(bool(profile.get("postgis"))),
-        routing=int(passed("F03_astar"))
+    targets = {
+        "core": 8,
+        "innovations": 8,
+        "scenarios": 50,
+        "traces": 100,
+        "experiences": 7,
+        "languages": 4,
+        "policies": 4,
+        "renderers": 2,
+        "databases": 2,
+        "routing": 2,
+        "real_map": 1,
+    }
+    counters = {
+        "core": sum(bool(v) for k, v in proofs.items() if k.startswith("F")),
+        "innovations": sum(bool(v) for k, v in proofs.items() if k.startswith("I")),
+        "scenarios": len(valid),
+        "traces": len(traces),
+        "experiences": sum(bool(x) for x in views.values()),
+        "languages": len(set(experience.get("languages", []))),
+        "policies": len(primary),
+        "renderers": len(maps),
+        "databases": int(passed("authority_journal"))
+        + int(bool(profile.get("postgis"))),
+        "routing": int(passed("F03_astar"))
         + int(
             bool(profile.get("valhalla") and val.get("pairs") and val["failures"] == 0)
         ),
-        real_map=int(bool(proofs["F01"])),
-    )
+        "real_map": int(bool(proofs["F01"])),
+    }
     missing = [name for name in targets if counters[name] < targets[name]]
     demo = bool(
-        not set(missing).difference({"databases", "routing"})
+        native
+        and not set(missing).difference({"databases", "routing"})
         and len(good) == len(cases)
         and components.get("success")
         and scenarios.get("required_ui")
@@ -143,11 +202,6 @@ def build(full=False):
             "Antigravity": "unavailable",
         }
     )
-    code = hashlib.sha256()
-    for folder in ["backend", "frontend/src", "scripts", "tests", "experiments"]:
-        for f in sorted(Path(folder).rglob("*")):
-            if f.suffix in {".py", ".tsx", ".ts", ".css"}:
-                code.update(f.read_bytes().replace(b"\r\n", b"\n"))
     external = all(
         providers[k] == "live-tested"
         for k in (
@@ -160,36 +214,38 @@ def build(full=False):
             "qwen",
         )
     )
-    report = dict(
-        simulation=True,
-        generated=datetime.now(timezone.utc).isoformat(),
-        source_sha256=code.hexdigest(),
-        demo_verified=demo,
-        local_profiles_verified=local,
-        external_verified=external,
-        full_stack_verified=local
+    report = {
+        "simulation": True,
+        "generated": datetime.now(UTC).isoformat(),
+        "source_sha256": source,
+        "native_source_matches": bool(native),
+        "integration_source_matches": bool(profile),
+        "demo_verified": demo,
+        "local_profiles_verified": local,
+        "external_verified": external,
+        "full_stack_verified": local
         and external
         and providers["GitHub Actions"] == "tested"
         and providers["Antigravity"] == "tested",
-        checks=proofs,
-        experiences=views,
-        targets=targets,
-        counts=counters,
-        missing=missing,
-        scenarios=valid,
-        python_passed=len(good),
-        python_other=len(cases) - len(good),
-        components_passed=components.get("numPassedTests", 0),
-        providers=providers,
-        load_integrity=load.get("passed"),
-        warm_target_met=load.get("target_met"),
-        caveats=[
+        "checks": proofs,
+        "experiences": views,
+        "targets": targets,
+        "counts": counters,
+        "missing": missing,
+        "scenarios": valid,
+        "python_passed": len(good),
+        "python_other": len(cases) - len(good),
+        "components_passed": components.get("numPassedTests", 0),
+        "providers": providers,
+        "load_integrity": load.get("passed"),
+        "warm_target_met": load.get("target_met"),
+        "caveats": [
             "Counts measure named acceptance checks only",
             "Synthetic simulation. No safety or field validation",
             "No live external AI or hosted CI",
             "Incomplete OSM restrictions. Translations pending review",
         ],
-    )
+    }
     Path("docs/release.json").write_text(json.dumps(report, indent=2) + "\n")
     if profile.get("valhalla"):
         Path("docs/valhalla.json").write_text(json.dumps(val, indent=2) + "\n")

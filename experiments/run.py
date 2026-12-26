@@ -180,12 +180,15 @@ def horizon(state, meta):
     greedy_cost = root["loss"]
     if root["ask"]:
         q = root["questions"][0]
-        greedy_cost = q["duration"]
-        for likelihood in q["likelihood"].values():
+        greedy_cost = q["expected_duration"]
+        for answer, likelihood in q["likelihood"].items():
             mass = float(np.dot(root["p"], likelihood))
-            sub = plan(state, posterior(root["p"], likelihood), [q["id"]], **kw)
+            branch = state if answer != "blind" else dict(state, landmarks=[])
+            sub = plan(branch, posterior(root["p"], likelihood), [q["id"]], **kw)
+            can_ask = answer not in ("unavailable", "left", "conflict")
             greedy_cost += mass * (
-                sub["loss"] - (sub["questions"][0]["value"] if sub["ask"] else 0)
+                sub["loss"]
+                - (sub["questions"][0]["value"] if sub["ask"] and can_ask else 0)
             )
     exact_cost = exact["loss"] - (exact["questions"][0]["value"] if exact["ask"] else 0)
     if exact_cost > greedy_cost + 1e-6:

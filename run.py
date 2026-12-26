@@ -152,6 +152,10 @@ def reset():
 
 
 def verify():
+    from scripts.release import fingerprint
+
+    source = fingerprint()
+    (ART / "native.json").unlink(missing_ok=True)
     run(NPM, "run", "build", cwd=WEB)
     run(
         NPM,
@@ -185,10 +189,15 @@ def verify():
     module("scripts.browser")
     module("scripts.experience")
     module("scripts.validate", "--ui")
+    (ART / "native.json").write_text(json.dumps({"source_sha256": source}))
     module("scripts.release")
 
 
 def full():
+    from scripts.release import fingerprint
+
+    source = fingerprint()
+    (ART / "integration.json").unlink(missing_ok=True)
     if not shutil.which("docker"):
         raise SystemExit("Docker with Linux containers is required")
     run("docker", "version")
@@ -235,7 +244,14 @@ def full():
             module("backend.app.integrations." + package, command)
     (ART / "integration.json").write_text(
         json.dumps(
-            dict(postgis=True, valhalla=True, local=True, whisper=True, docker=True)
+            {
+                "source_sha256": source,
+                "postgis": True,
+                "valhalla": True,
+                "local": True,
+                "whisper": True,
+                "docker": True,
+            }
         )
     )
     module("scripts.release", "--full")

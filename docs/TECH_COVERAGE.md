@@ -7,7 +7,7 @@ All paths are project-relative. The Python lock is requirements.txt and the UI l
 | React 19, Vite 8, strict TypeScript 5.9, Tailwind 4 | frontend/src/main.tsx, style.css, vite.config.ts, tsconfig.json | python run.py verify | Production bundle, 3 Vitest tests and paired UI passes. TypeScript 7 lacked the code generator API. 5.9 is pinned |
 | Leaflet, React Leaflet | frontend/src/Map.tsx, Corridor.tsx, Analytics.tsx | scripts/browser.py and scripts/experience.py | All named cases use local vector overlays. No tile service |
 | MapLibre GL JS | frontend/src/GL.tsx and shared Map.tsx | Same Chrome scripts | All six anchor cases, movement, selection and route update. Worker bundled via Vite. WebGL2 required for this renderer |
-| Python, FastAPI, Pydantic | backend/app/api, schemas, simulation | tests/test_api.py, tests/test_cases.py | Versioned state, capability checks and simulation transitions. Single API process |
+| Python, FastAPI, Pydantic | backend/app/api, schemas, simulation | tests/test_api.py, tests/test_cases.py | Versioned state, typed discovery, capability checks, clock boundaries, atomic recovery claim, immutable closed snapshots. Single API process |
 | REST, JSON, OpenAPI and WebSockets | docs/openapi.json, frontend/src/api.d.ts, domain.ts and main.tsx | scripts/schema.py, generated type comparison, scripts/experience.py | Tested HTTP and revisioned socket sync including restart. Browser tokens limited to the tab session |
 | OpenStreetMap, OSMnx | data/road_networks/jayadev.osm, backend/app/geospatial/osm.py | python run.py roads | Local audited crossing. No returned turn restrictions. See ROADS.md |
 | GeoPandas, Shapely, pyproj | backend/app/geospatial | tests/test_roads.py | UTM projection, spatial join, directed edge splitting and crossing tests |
@@ -24,6 +24,8 @@ All paths are project-relative. The Python lock is requirements.txt and the UI l
 | GPT-6, Astra Pro, DeepSeek, OpenRouter, Gemini, Vertex AI, Qwen | backend/app/integrations/models.py | tests/test_integrations.py | Provider transport doubles only. Astra Pro identity unavailable. No paid or live account activity |
 | Whisper, local Qwen and deterministic explanations | backend/app/integrations/speech.py, local.py, models.py | python -m backend.app.integrations.speech smoke and python -m backend.app.integrations.local smoke | Offline synthetic demonstration and manual consent checks. Language outputs remain unreviewed |
 | Future telemetry, incidents, traffic, callers, dispatch and historical data | backend/app/integrations/ports.py and backend/app/analytics/history.py | tests/test_integrations.py and tests/test_analytics.py | Local substitution, stale frames, missing fields, outage and disabled historical import contract |
+
+The launcher fingerprints application, test and verification code, lockfiles, road data, scenario inputs and language packs. The release command checks the fingerprint saved on native verification and separately checks the one from the integration run. Missing or mismatched evidence keeps the corresponding verification flag false. This local consistency check does not authenticate external reports.
 
 ## Compatibility references
 

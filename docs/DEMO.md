@@ -5,6 +5,8 @@ All controls operate on synthetic simulations. The caller prompts in all four la
 | Case | Try this | What to inspect |
 |---|---|---|
 | S01 | Compare, then Decision → Yes → Approve → Advance to arrival | Changed approach, posterior, wrong-turn backup and replay |
+| S01 | Reset, approve the initial lower road without answering and advance. Inspect both options, approve recovery and advance again | First stop, dispatcher control, separate travel times and final unit |
+| S24 | Approve shared movement, step, then Incident → congestion | Updated travel time from the same position and renewed approval required |
 | S02 | Compare, select the opposite carriageway as true and play the comparison | Red recovery path, legal turn distance and backup timing |
 | S06 | Inspect both GPS offsets, then Engine | Why the unit farther from the point has a faster legal approach |
 | S21 | Read the top question under Engine | Positive information with zero expected time saving before asking cost |

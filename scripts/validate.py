@@ -408,10 +408,25 @@ def exercise(client, sid, branch):
             )
         else:
             send("approve")
-        for _ in range(10):
-            if w.view["phase"] != "committed":
+        expected = w.view["elapsed"] + best(w.view)["outcomes"][f["truth"]]["seconds"]
+        for _ in range(20):
+            if w.view["phase"] == "discovered":
+                require(
+                    w.view["result"] is None
+                    and w.view["discovery"]["target"] == f["truth"],
+                    "Premature outcome",
+                )
+                send("approve")
+            elif w.view["phase"] == "committed":
+                t = w.view["elapsed"]
+                step = send("tick", seconds=600)
+                require(0 <= step["elapsed"] - t <= 600.000001, "Clock overrun")
+            else:
                 break
-            send("tick", seconds=600)
+        require(
+            abs(w.view["elapsed"] - expected) < 1e-6,
+            "Arrival differs from approved plan",
+        )
     require(w.view["phase"] in ("complete", "escalated"), "No terminal outcome")
     outcome = w.view["result"]
     if outcome:

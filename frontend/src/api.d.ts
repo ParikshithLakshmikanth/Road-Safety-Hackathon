@@ -319,6 +319,22 @@ export interface components {
         } & {
             [key: string]: unknown;
         };
+        /** Discovery */
+        Discovery: {
+            /** Unit */
+            unit: string;
+            /** Site */
+            site: string;
+            /** Target */
+            target: string;
+            /** Point */
+            point: [
+                number,
+                number
+            ];
+            /** At */
+            at: number;
+        };
         /** Edge */
         Edge: {
             /** Id */
@@ -355,7 +371,8 @@ export interface components {
              * Phase
              * @enum {string}
              */
-            phase: "review" | "moving" | "hold" | "committed" | "complete" | "escalated";
+            phase: "review" | "moving" | "hold" | "committed" | "discovered" | "complete" | "escalated";
+            discovery?: components["schemas"]["Discovery"] | null;
             /** Elapsed */
             elapsed: number;
             /** Progress */
@@ -474,6 +491,10 @@ export interface components {
             };
             /** Duration */
             duration: number;
+            /** Expected Duration */
+            expected_duration: number;
+            /** Timeout */
+            timeout: number;
             /** Gain */
             gain: number;
             /** Reduction */

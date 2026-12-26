@@ -115,6 +115,13 @@ def walk(p, sid, branch, gl):
             f'[data-revision="{step["revision"]}"][data-phase="{step["phase"]}"]'
         ).wait_for()
         btn(p, "Decision").click()
+        if step["phase"] == "discovered":
+            if sid == "S01":
+                p.screenshot(path=str(ART / "recovery-review.png"))
+            expect(
+                p.get_by_text("Wrong approach confirmed", exact=True)
+            ).to_be_visible()
+            expect(p.locator(".primary")).to_contain_text("recovery")
         if k == "script" and sid == "S01" and branch == "script":
             assert initial != p.get_by_test_id("recommend").inner_text()
         if k == "script":

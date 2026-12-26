@@ -196,7 +196,8 @@ function App() {
       accept(snap);
       choose(-1);
       targetSite("");
-      if (["complete", "escalated", "hold"].includes(snap.phase)) run(false);
+      if (["complete", "escalated", "hold", "discovered"].includes(snap.phase))
+        run(false);
       if (kind === "reset") open("Decision");
     } catch (e) {
       warn(String(e));
@@ -272,7 +273,7 @@ function App() {
     a = g.actions[pick],
     best = g.actions[idx];
   const assumed =
-    target || g.candidates.find((c) => c.id !== a?.site)?.id || "A";
+    target || g.candidates.find((c) => c.id !== a?.site)?.id || a?.site || "A";
   const done = v.phase === "complete" || v.phase === "escalated",
     read = page === 3;
   const name = (id: string) => g.candidates.find((c) => c.id === id)?.name;
@@ -403,11 +404,37 @@ function App() {
                 <div className="mapoverlay">
                   <div className="eyebrow">
                     <GitFork size={15} />
-                    Verification window
+                    {v.discovery
+                      ? "Recovery"
+                      : v.phase === "committed" || v.phase === "complete"
+                        ? "Approach"
+                        : "Verification window"}
                   </div>
                   <div>
-                    <strong>{stamp(w.usable)}</strong>
-                    <span>Fork in {time(w.seconds)}</span>
+                    {v.discovery ||
+                    v.phase === "committed" ||
+                    v.phase === "complete" ? (
+                      <>
+                        <strong>{best ? stamp(best.seconds) : "—"}</strong>
+                        <span>
+                          {v.phase === "complete"
+                            ? "Arrived"
+                            : v.phase === "discovered"
+                              ? "Awaiting approval"
+                              : "Remaining"}
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <strong>{stamp(w.usable)}</strong>
+                        <span>
+                          {w.seconds
+                            ? (w.checkpoint ? "Checkpoint in " : "Fork in ") +
+                              time(w.seconds)
+                            : "No shared path"}
+                        </span>
+                      </>
+                    )}
                   </div>
                 </div>
                 <div className="transport">
@@ -629,9 +656,20 @@ function App() {
                         </div>
                         <div className="part">
                           <div className="row">
-                            <h2>Possible locations</h2>
+                            <h2>
+                              {v.discovery
+                                ? "Confirmed location"
+                                : "Possible locations"}
+                            </h2>
                             <span>GPS ±{g.radius} m</span>
                           </div>
+                          {!!g.missed && (
+                            <p>
+                              Probabilities cover listed roads only. A second
+                              report suggests a site outside this radius. Widen
+                              the search in Incident or escalate.
+                            </p>
+                          )}
                           {g.candidates.map((c, i) => (
                             <button
                               className="chance"
@@ -694,14 +732,51 @@ function App() {
                                 Review timeline
                               </button>
                             </>
+                          ) : v.phase === "discovered" && v.discovery ? (
+                            <>
+                              <h2>Wrong approach confirmed</h2>
+                              <p>
+                                {v.discovery.unit} reached {v.discovery.site} at{" "}
+                                {stamp(v.discovery.at)}. The scene is at{" "}
+                                {v.discovery.target}.{" "}
+                                {best
+                                  ? "Inspect a route below or approve the fastest option."
+                                  : "No recovery route available. Escalate for review."}
+                              </p>
+                              {g.actions.map((route, i) => (
+                                <button
+                                  key={route.unit}
+                                  className={i === pick ? "active" : ""}
+                                  onClick={() => {
+                                    choose(i);
+                                    open("Engine");
+                                  }}
+                                >
+                                  {route.unit === v.discovery?.unit
+                                    ? "Continue"
+                                    : "Reassign"}{" "}
+                                  · {route.unit} · {time(route.seconds)}
+                                </button>
+                              ))}
+                            </>
                           ) : v.phase === "committed" ? (
                             <>
                               <h2>Approach authorised</h2>
-                              <p>Use play or step to advance the simulation.</p>
+                              <p>
+                                {v.stale
+                                  ? "Resynchronise telemetry in Incident before moving."
+                                  : "Use play or step to advance the simulation."}
+                              </p>
                               <button
-                                onClick={() => send("tick", { seconds: 600 })}
+                                disabled={v.stale}
+                                onClick={() =>
+                                  send("tick", { seconds: 600, source: clock })
+                                }
                               >
                                 Advance to arrival
+                              </button>
+                              <button onClick={() => send("escalate")}>
+                                Escalate
                               </button>
                             </>
                           ) : (
@@ -853,7 +928,8 @@ function App() {
                         onClick={() => send("approve", unitProps)}
                       >
                         <ShieldCheck size={18} />
-                        Approve {best?.unit} approach
+                        Approve {best?.unit}{" "}
+                        {v.discovery ? "recovery" : "approach"}
                         <ArrowRight size={17} />
                       </button>
                       {!w.allowed && (

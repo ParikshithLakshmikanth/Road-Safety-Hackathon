@@ -862,6 +862,55 @@
         ],
         "title": "Decision"
       },
+      "Discovery": {
+        "properties": {
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "site": {
+            "type": "string",
+            "title": "Site"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "point": {
+            "prefixItems": [
+              {
+                "type": "number",
+                "maximum": 90.0,
+                "minimum": -90.0
+              },
+              {
+                "type": "number",
+                "maximum": 180.0,
+                "minimum": -180.0
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Point"
+          },
+          "at": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "unit",
+          "site",
+          "target",
+          "point",
+          "at"
+        ],
+        "title": "Discovery"
+      },
       "Edge": {
         "properties": {
           "id": {
@@ -942,10 +991,21 @@
               "moving",
               "hold",
               "committed",
+              "discovered",
               "complete",
               "escalated"
             ],
             "title": "Phase"
+          },
+          "discovery": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Discovery"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "elapsed": {
             "type": "number",
@@ -1293,6 +1353,16 @@
             "minimum": 0.0,
             "title": "Duration"
           },
+          "expected_duration": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Expected Duration"
+          },
+          "timeout": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Timeout"
+          },
           "gain": {
             "type": "number",
             "minimum": 0.0,
@@ -1323,6 +1393,8 @@
           "reliability",
           "likelihood",
           "duration",
+          "expected_duration",
+          "timeout",
           "gain",
           "reduction",
           "uncovered",

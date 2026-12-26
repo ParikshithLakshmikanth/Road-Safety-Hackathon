@@ -6,7 +6,7 @@ ID | Capability | Code | Operator path | Test or evidence | Boundary | Status
 ---|---|---|---|---|---|---
 F01 | Intelligent location ambiguity detection | geospatial, routing | Incident and Scenarios → OSM | roads / F01 | OSM turn data incomplete | Tested
 F02 | Smart ambulance selection | fleet | Response units and Engine | roads / F02, S06 | Synthetic fleet and speeds | Tested
-F03 | Dynamic route optimisation | routing/engine.py | Incident → network controls | roads / F03, S13–25 | Static snapshots, scheduled traversal rejected | Tested
+F03 | Dynamic route optimisation | routing/engine.py, simulation | Incident → network controls | roads / F03, api / F03_expiry, F03_update_after_approval, S13–25 | Position-preserving graph snapshots, scheduled traversal rejected | Tested
 F04 | Intelligent question generation | decision | Decision → Ask the caller | decision / hand_loss, S01–04 | Fixed likelihood model | Tested
 F05 | Multilingual emergency assistance | multilingual | Caller language selector | api / manual_review_and_language, S35 | Draft scripts, road names preserved | Tested
 F06 | Interactive emergency dashboard | api, frontend/src/main.tsx | Command centre | api, components, experience.json | Single process, no production identity | Tested
@@ -17,7 +17,7 @@ I02 | Minimum-question decision engine | decision | Engine → Lookahead | decis
 I03 | Last-turn countdown | decision, simulation | Verification window | api / fixed_deadline, S46 | Illustrative speed bound and reserve | Tested
 I04 | Dispatch while resolving uncertainty | simulation | Start shared path | api / fixed_deadline, decision / authorized_time_only | Designated synthetic approach holding zones | Tested
 I05 | Reverse landmark questioning | routing, decision | Engine → Likelihoods | cases / S03, S31–34 | Visibility and reliability are supplied | Tested
-I06 | Counterfactual wrong-turn simulation | fleet, frontend/src/playback.ts | Compare → Play comparison | roads / I06, experience.json | Forecast backup is not a second claim | Tested
+I06 | Counterfactual wrong-turn simulation | fleet, simulation, frontend/src/playback.ts | Compare → Play comparison, Decision → Approve recovery | roads / I06, api / I06_bounded_recovery_restart, I06_competing_backup, browser.json | Full scene identification at discovery, explicit recovery approval | Tested
 I07 | Uncertainty-aware caller handling | simulation, decision | Incident → Witness history | cases / S35–41 | Requires provenance identifiers | Tested
 I08 | Emergency ambiguity heatmap | analytics, frontend/src/Analytics.tsx | Performance → Ambiguity heatmap | analytics / I08, experience.json | Simulated frequency only | Tested
 

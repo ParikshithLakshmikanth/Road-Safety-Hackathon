@@ -33,6 +33,7 @@ export default function Inspector({
     />
   );
   const backup = o?.backup as { unit: string; seconds: number } | undefined;
+  const reviewable = ["review", "hold", "moving"].includes(s.phase);
   if (tab === "Incident")
     return (
       <div className="inspect">
@@ -65,7 +66,7 @@ export default function Inspector({
             {x.ignored ? "(duplicate ignored)" : ""}
           </p>
         ))}
-        {s.observations.length > 0 && (
+        {reviewable && s.observations.length > 0 && (
           <div className="bar">
             <button
               onClick={() =>
@@ -85,7 +86,7 @@ export default function Inspector({
         )}
         {field}
         <button
-          disabled={!reason.trim()}
+          disabled={!reviewable || !reason.trim()}
           onClick={() => send("review", { reason })}
         >
           Record review
@@ -96,7 +97,11 @@ export default function Inspector({
             ["base", ...s.changes].map((value) => (
               <button
                 key={value}
-                disabled={s.mode === value || !!s.unit}
+                disabled={
+                  s.mode === value ||
+                  !!s.discovery ||
+                  (!reviewable && s.phase !== "committed")
+                }
                 onClick={() => send("change", { value })}
               >
                 {value}
@@ -107,7 +112,9 @@ export default function Inspector({
           </button>
           {g.units.map((u) => (
             <button
-              disabled={!u.available}
+              disabled={
+                !u.available || !(reviewable || s.phase === "discovered")
+              }
               key={u.id}
               onClick={() => send("withdraw", { value: u.id })}
             >
@@ -127,7 +134,7 @@ export default function Inspector({
         <p>
           {d.reason} · {d.entropy.toFixed(2)} bits uncertainty
         </p>
-        <button onClick={() => send("depth")}>
+        <button disabled={!reviewable} onClick={() => send("depth")}>
           Lookahead · {s.depth} step{s.depth > 1 ? "s" : ""}
         </button>
         {d.questions.map((q) => (
@@ -144,6 +151,10 @@ export default function Inspector({
             <p>
               {q.reduction.toFixed(1)}s expected saving −{" "}
               {q.uncovered.toFixed(1)}s uncovered · {q.gain.toFixed(2)} bits
+            </p>
+            <p>
+              {q.expected_duration.toFixed(2)}s mean response · {q.timeout}s
+              timeout
             </p>
             <details>
               <summary>Likelihoods · {pct(q.reliability)} reliable</summary>
@@ -162,7 +173,11 @@ export default function Inspector({
           </article>
         ))}
         <h3>Expected arrival by action</h3>
-        <p>Each row includes recovery or backup at discovery.</p>
+        <p>
+          {s.discovery
+            ? "Remaining travel from the stop or backup position."
+            : "Each row includes recovery or backup at discovery."}
+        </p>
         {g.actions.map((a, i) => (
           <button
             key={i}
@@ -174,7 +189,12 @@ export default function Inspector({
         ))}
         {field}
         <button
-          disabled={!reason.trim() || d.escalate}
+          disabled={
+            !(reviewable || s.phase === "discovered") ||
+            !reason.trim() ||
+            d.escalate ||
+            !a
+          }
           onClick={() =>
             send("override", {
               action: pick,

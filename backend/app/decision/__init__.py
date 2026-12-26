@@ -181,17 +181,28 @@ def plan(
         for q in pool:
             future = 0.0
             entropy_after = 0.0
-            for lik in q["likelihood"].values():
+            timeout = scene.get("timeout", q["duration"])
+            unavailable = q["likelihood"]["unavailable"][0]
+            expected_duration = q["duration"] + unavailable * (timeout - q["duration"])
+            uncovered = (1 - unavailable) * max(
+                0, q["duration"] - remaining
+            ) + unavailable * max(0, timeout - remaining)
+            for answer, lik in q["likelihood"].items():
                 raw = np.multiply(b, lik)
                 prob = float(raw.sum())
                 if prob <= 0:
                     continue
                 updated = raw / prob
                 branch = float(costs(updated).min())
-                if depth > 1:
+                if depth > 1 and answer not in ("left", "unavailable", "conflict"):
                     more = evaluate(
                         updated,
-                        [other for other in pool if other["id"] != q["id"]],
+                        [
+                            other
+                            for other in pool
+                            if other["id"] != q["id"]
+                            and not (answer == "blind" and other["kind"] == "landmark")
+                        ],
                         depth - 1,
                         branch,
                         max(0, remaining - q["duration"]),
@@ -201,10 +212,11 @@ def plan(
                 future += prob * branch
                 entropy_after += prob * entropy(updated)
             reduction = current - future
-            uncovered = max(0, q["duration"] - remaining)
             ranked.append(
                 dict(
                     **q,
+                    expected_duration=expected_duration,
+                    timeout=timeout,
                     gain=max(0, entropy(b) - entropy_after),
                     uncovered=uncovered,
                     reduction=reduction,
