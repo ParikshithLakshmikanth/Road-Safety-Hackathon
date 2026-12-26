@@ -3,6 +3,25 @@ import { expect, test, vi } from "vitest";
 import { render, fireEvent, screen } from "@testing-library/react";
 import Library from "./Library";
 import { newer, time, type Snap, type Case } from "./domain";
+test("F07 the selected guided scenario survives a launch outage", () => {
+  const start = vi.fn();
+  const view = render(
+    <Library
+      items={[]}
+      start={start}
+      failure={{ scenario: "S21", message: "Unable to connect" }}
+      offline
+    />,
+  );
+  const retry = screen.getByRole("button", { name: "Retry S21" });
+  expect(document.activeElement).toBe(retry);
+  fireEvent.click(retry);
+  expect(start).toHaveBeenCalledWith("S21");
+  view.rerender(<Library items={[]} start={start} opening="S21" />);
+  fireEvent.click(screen.getByRole("button", { name: "S22" }));
+  expect(start).toHaveBeenCalledTimes(1);
+  view.unmount();
+});
 test("F07 library filters and starts the selected ID", () => {
   const items = ["deck", "direction"].map(
     (ambiguity, i) =>

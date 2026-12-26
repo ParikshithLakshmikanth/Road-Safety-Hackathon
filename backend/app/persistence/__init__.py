@@ -170,7 +170,7 @@ class Store:
             (id, rev, key, encode(command), state, datetime.now(UTC).isoformat()),
         )
 
-    def create(self, id: str, token: str, state: dict) -> None:
+    def create(self, id: str, token: str, state: dict, *, resume=False) -> dict | None:
         if not id or state.get("revision") != 0:
             raise ValueError("Incident and revision zero required")
         body = encode(state)
@@ -179,6 +179,11 @@ class Store:
                 "INSERT INTO oq_incident VALUES(?,?,0,?) ON CONFLICT DO NOTHING",
                 (id, credential(token), body),
             ).rowcount:
+                if resume:
+                    saved = json.loads(self._auth(run, id, token)[1])
+                    if all(saved[k] == state[k] for k in ("scenario", "scope")):
+                        return saved
+                    raise ValueError("Launch already used by a different incident")
                 raise ValueError("Duplicate incident")
             self._emit(run, id, 0, "", {"kind": "create"}, body)
 

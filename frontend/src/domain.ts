@@ -44,6 +44,17 @@ export const time = (s?: number | null) =>
       ? Math.floor(Math.round(s) / 60) + "m " + (Math.round(s) % 60) + "s"
       : Math.round(s) + "s";
 export const pct = (n: number) => Math.round(n * 100) + "%";
+export class RequestError extends Error {
+  constructor(
+    public status: number,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+export function describeError(e: unknown) {
+  return e instanceof Error ? e.message : "Could not complete the request.";
+}
 export async function api<A>(
   url: string,
   token?: string,
@@ -62,8 +73,9 @@ export async function api<A>(
       signal: AbortSignal.timeout(url === "corridor" ? 45000 : 8000),
     });
     if (!res.ok) {
-      const detail = (await res.json()).detail;
-      throw Error(
+      const detail = (await res.json().catch(() => ({}))).detail;
+      throw new RequestError(
+        res.status,
         typeof detail === "string"
           ? detail
           : "Request rejected • " + res.status,
@@ -71,9 +83,19 @@ export async function api<A>(
     }
     return await res.json();
   } catch (e) {
+    if (e instanceof RequestError && e.status < 500) throw e;
     if (!body && retries > 0) {
       await new Promise((r) => setTimeout(r, 250 + Math.random() * 300));
       return api<A>(url, token, undefined, retries - 1);
+    }
+    if (
+      e instanceof TypeError ||
+      (e instanceof DOMException && e.name === "TimeoutError")
+    ) {
+      throw new RequestError(
+        0,
+        "Cannot reach the local simulator. Check the server and try again.",
+      );
     }
     throw e;
   }

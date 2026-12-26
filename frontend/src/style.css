@@ -852,6 +852,31 @@ button.code {
 .library p {
   margin: 10px 0;
 }
+.launchNotice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  margin-top: 18px;
+  border: 1px solid #395469;
+  border-radius: 10px;
+  background: #152635;
+}
+.launchNotice[role="alert"] {
+  border-color: #896737;
+  background: #302920;
+  color: #ffdcab;
+}
+.launchNotice p {
+  margin: 4px 0 0;
+  color: #eee2d0;
+}
+.launchNotice code {
+  color: #fff;
+  overflow-wrap: anywhere;
+}
 .bar {
   flex-wrap: wrap;
   margin: 16px 0;

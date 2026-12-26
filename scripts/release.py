@@ -109,7 +109,16 @@ def build(full=False):
         "F04": passed("hand_loss") and "S07" in valid,
         "F05": len(experience.get("languages", [])) == 4 and "S35" in valid,
         "F06": ux and components.get("success") and passed("answer_once_and_ws"),
-        "F07": len(valid) == 50 and len(traces) >= 100,
+        "F07": len(valid) == 50
+        and len(traces) >= 100
+        and experience.get("guided")
+        == ["S01", "S02", "S06", "S21", "S22", "S45", "S50"]
+        and passed("F07_idempotent_launch")
+        and {
+            "guided launch after outage",
+            "lost launch acknowledgement",
+            "profile change",
+        }.issubset(experience.get("faults", [])),
         "F08": passed("F08_bootstrap") and "policies" in experience.get("screens", []),
         "I01": passed("I01_hand_cost") and "S22" in valid,
         "I02": passed("F08_exact_tree") and passed("hand_loss") and "S21" in valid,
@@ -185,6 +194,7 @@ def build(full=False):
         and not missing
         and load.get("passed")
         and read("docs/container.json").get("route_change")
+        and read("docs/container.json").get("launched") == valid
         and stress.get("trials") == 5000
         and all(profile.get(k) for k in ("docker", "local", "whisper"))
     )

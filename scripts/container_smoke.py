@@ -55,12 +55,32 @@ def main():
             p.locator("[data-answer=yes]").click(timeout=5000)
             expect(p.get_by_test_id("recommend")).to_have_text("Flyover deck")
             p.screenshot(path="artifacts/clean-container.png")
+            launched = []
+            errors = []
+            p.on("pageerror", lambda error: errors.append(str(error)))
+            p.on("requestfailed", lambda req: errors.append(req.url.split("?")[0]))
+            for i in range(1, 51):
+                sid = f"S{i:02d}"
+                p.get_by_role("button", name="Scenarios", exact=True).click()
+                with p.expect_response(origin + "/api/v1/incidents") as request:
+                    p.locator(f'button[data-case="{sid}"]').click()
+                assert (
+                    request.value.ok
+                    and request.value.json()["state"]["scenario"] == sid
+                )
+                p.locator(f'[data-scenario="{sid}"][data-revision="0"]').wait_for(
+                    timeout=8000
+                )
+                p.locator(".connected").wait_for(timeout=8000)
+                launched.append(sid)
+            assert not errors, errors
             Path("docs/container.json").write_text(
                 json.dumps(
                     dict(
                         simulation=True,
                         ready=True,
                         cases=50,
+                        launched=launched,
                         client=b.version,
                         route_change=True,
                         image=subprocess.check_output(

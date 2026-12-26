@@ -86,6 +86,51 @@ def setup(build=True):
     )
 
 
+def demo_running():
+    import socket
+
+    with socket.socket() as sock:
+        sock.settimeout(1)
+        return sock.connect_ex(("127.0.0.1", 8017)) == 0
+
+
+def compose_running():
+    if not shutil.which("docker"):
+        return False
+    result = subprocess.run(
+        ["docker", "compose", "ps", "--status", "running", "--quiet", "app"],
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )
+    return result.returncode == 0 and bool(result.stdout.strip())
+
+
+def persistent_demo():
+    if not shutil.which("docker"):
+        raise SystemExit(
+            "Start Docker Desktop or use python run.py and keep its terminal open."
+        )
+    if demo_running() and not compose_running():
+        raise SystemExit(
+            "Port 8017 is busy. Stop the foreground demo with python run.py stop before switching profiles."
+        )
+    run(
+        "docker",
+        "compose",
+        "up",
+        "-d",
+        "--build",
+        "--wait",
+        "--wait-timeout",
+        "120",
+        "app",
+    )
+    print(
+        "OneQuestion is ready at http://127.0.0.1:8017. Docker keeps it running after this terminal closes. Use python run.py stop to stop it."
+    )
+
+
 def serve():
     import asyncio
 
@@ -266,6 +311,7 @@ if __name__ == "__main__":
         choices=[
             "setup",
             "demo",
+            "start",
             "stop",
             "reset",
             "dev",
@@ -289,8 +335,25 @@ if __name__ == "__main__":
     a = args.action
     if a == "_serve":
         serve()
+    elif a == "start":
+        persistent_demo()
+    elif a == "demo" and demo_running():
+        if compose_running():
+            print(
+                "OneQuestion is already running in Docker at http://127.0.0.1:8017. Use python run.py stop before changing profiles."
+            )
+        elif MARK.exists():
+            print(
+                "OneQuestion is already running at http://127.0.0.1:8017. Keep the original terminal open."
+            )
+        else:
+            raise SystemExit(
+                "Port 8017 is occupied. Check the existing service before starting OneQuestion."
+            )
     elif a == "stop":
-        if MARK.exists():
+        if compose_running():
+            run("docker", "compose", "stop", "app")
+        elif MARK.exists():
             key = MARK.read_text()
             if uuid.UUID(hex=key).hex != key:
                 raise SystemExit("Invalid launcher marker")
@@ -310,6 +373,10 @@ if __name__ == "__main__":
     else:
         setup(a in {"demo", "dev", "setup", "browser", "scale", "verify", "full"})
         if a == "demo":
+            print(
+                "Foreground demo. Keep this terminal open while using the browser. For a detached Docker demo use python run.py start.",
+                flush=True,
+            )
             run(PY, "run.py", "_serve")
         if a == "dev":
             run(NPM, "run", "dev", cwd=WEB)

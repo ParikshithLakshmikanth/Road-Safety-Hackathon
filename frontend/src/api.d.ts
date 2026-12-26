@@ -818,7 +818,9 @@ export interface operations {
     start_api_v1_incidents_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                authorization?: string | null;
+            };
             path?: never;
             cookie?: never;
         };

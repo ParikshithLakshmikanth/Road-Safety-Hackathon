@@ -88,6 +88,26 @@ def main():
             btn(p, "Ambiguity heatmap").click()
             p.locator(".leaflet-container").wait_for()
             capture("heat")
+            out["guided"] = []
+            for sid in ("S01", "S02", "S06", "S21", "S22", "S45", "S50"):
+                btn(p, "Scenarios").click()
+                with p.expect_response(
+                    lambda res: (
+                        res.url == BASE + "/api/v1/incidents"
+                        and res.request.method == "POST"
+                    )
+                ) as launch:
+                    btn(p, sid).click()
+                assert (
+                    launch.value.ok and launch.value.json()["state"]["scenario"] == sid
+                )
+                p.locator(f'[data-scenario="{sid}"][data-revision="0"]').wait_for()
+                p.locator(".connected").wait_for()
+                if sid == "S21":
+                    expect(
+                        p.get_by_text("No question suggested", exact=True)
+                    ).to_be_visible()
+                out["guided"].append(sid)
             print("console", issues, flush=True)
             assert not issues
             select_case(p, "S50")
@@ -138,6 +158,52 @@ def main():
             p.wait_for_timeout(500)
             assert p.locator(".workspace").get_attribute("data-revision") == "6"
             out["faults"].append("slow duplicate click")
+            p.unroute("**/api/v1/incidents/*", slow)
+            btn(p, "Scenarios").click()
+            worker.terminate()
+            worker.wait(timeout=8)
+            p.locator(".down").wait_for()
+            btn(p, "S21").click()
+            expect(p.get_by_role("alert")).to_contain_text("Couldn’t open S21")
+            expect(p.get_by_role("alert")).to_contain_text("python run.py start")
+            capture("scenario-offline")
+            p.screenshot(path=str(ART / "scenario-offline-viewport.png"))
+            worker = serve(db)
+            btn(p, "Retry S21").click()
+            p.locator('[data-scenario="S21"]').wait_for()
+            p.locator(".connected").wait_for()
+            expect(p.get_by_role("alert")).to_have_count(0)
+            out["faults"].append("guided launch after outage")
+
+            # Drop the response only after the actual server has committed S22.
+            accepted = []
+
+            def lose_reply(route):
+                response = route.fetch()
+                assert response.ok
+                accepted.append(response.json()["state"]["id"])
+                route.abort("connectionreset")
+
+            btn(p, "Scenarios").click()
+            p.route("**/api/v1/incidents", lose_reply, times=1)
+            btn(p, "S22").click()
+            with p.expect_response(BASE + "/api/v1/incidents") as retried:
+                btn(p, "Retry S22").click()
+            assert accepted == [retried.value.json()["state"]["id"]]
+            p.locator('[data-scenario="S22"]').wait_for()
+            p.locator(".connected").wait_for()
+            out["faults"].append("lost launch acknowledgement")
+
+            # A previous profile's incident cannot resume against a new DB.
+            worker.terminate()
+            worker.wait(timeout=8)
+            worker = serve(ART / ("fresh-" + uuid.uuid4().hex + ".db"))
+            p.reload()
+            expect(p.get_by_role("alert")).to_contain_text("saved incident")
+            btn(p, "S06").click()
+            p.locator('[data-scenario="S06"]').wait_for()
+            p.locator(".connected").wait_for()
+            out["faults"].append("profile change")
             b.close()
             out["expected_disconnect_messages"] = len(issues)
             assert not violations, violations

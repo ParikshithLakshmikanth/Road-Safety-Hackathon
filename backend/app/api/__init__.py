@@ -1,6 +1,8 @@
 import asyncio
+import hashlib
 import json
 import logging
+import re
 import secrets
 import time
 from collections import defaultdict, deque
@@ -161,12 +163,26 @@ def build(url=None):
         return Incident.model_validate(v)
 
     @app.post(V + "/incidents")
-    def start(body: Start):
-        token = secrets.token_urlsafe()
-        s = create(uuid4().hex, body.scenario, body.scope)
+    def start(body: Start, authorization: str | None = Header(None)):
+        # A browser keeps one random capability for an explicit retry. A
+        # dropped creation response must not produce a second incident.
+        if authorization is not None and not re.fullmatch(
+            "[0-9a-f]{64}", authorization
+        ):
+            raise HTTPException(422, "Invalid launch capability")
+        token = authorization or secrets.token_urlsafe()
+        identifier = (
+            hashlib.sha256(b"onequestion-start-v1\0" + token.encode()).hexdigest()[:32]
+            if authorization
+            else uuid4().hex
+        )
+        s = create(identifier, body.scenario, body.scope)
         s.update(updated=now(), blocked=blocked(s))
         snap = visible(s)
-        store.create(s["id"], token, s)
+        prior = store.create(s["id"], token, s, resume=bool(authorization))
+        if prior is not None:
+            prior["blocked"] = blocked(prior)
+            snap = visible(prior)
         return {"token": token, "state": snap}
 
     path = V + "/incidents/{id}"

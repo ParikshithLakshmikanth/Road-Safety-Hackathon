@@ -39,6 +39,23 @@ def db_url(request, tmp_path):
             )
 
 
+def test_repeat_launch(db_url):
+    store = Store(db_url)
+    data = {"scenario": "S21", "scope": "same-scope", "revision": 0}
+    with ThreadPoolExecutor(2) as pool:
+        responses = list(
+            pool.map(
+                lambda _: store.create("same", "secret", data, resume=True), range(2)
+            )
+        )
+    assert responses.count(None) == 1 and responses.count(data) == 1
+    assert len(store.history("same", "secret")) == 1
+    with pytest.raises(PermissionError):
+        store.create("same", "other", data, resume=True)
+    with pytest.raises(ValueError):
+        store.create("same", "secret", dict(data, scenario="S22"), resume=True)
+
+
 def test_authority_journal_and_restart(db_url):
     db = Store(db_url)
     state = {"revision": 0, "language": "ଓଡ଼ିଆ"}

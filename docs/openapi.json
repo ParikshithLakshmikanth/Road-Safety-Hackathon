@@ -278,15 +278,33 @@
       "post": {
         "summary": "Start",
         "operationId": "start_api_v1_incidents_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Start"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {

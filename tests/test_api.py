@@ -25,6 +25,41 @@ def send(client, ref, kind, revision=0, **kw):
     )
 
 
+def test_F07_idempotent_launch(url):
+    with TestClient(build(url)) as client:
+        path = "/api/v1/incidents"
+        headers = {"Authorization": uuid4().hex + uuid4().hex}
+        request = {"scenario": "S21", "scope": "guided-demo-recovery"}
+
+        def launch(_):
+            reply = client.post(path, headers=headers, json=request)
+            reply.raise_for_status()
+            return reply.json()
+
+        with ThreadPoolExecutor(2) as pool:
+            a, b = pool.map(launch, range(2))
+        assert a == b and a["state"]["scenario"] == "S21"
+        uri = path + "/" + a["state"]["id"]
+        assert len(client.get(uri + "/history", headers=headers).json()) == 1
+        assert send(client, (uri, headers), "tick", seconds=7).json()["elapsed"] == 7
+        assert launch(0)["state"]["elapsed"] == 7
+        for change in ({"scenario": "S22"}, {"scope": "separate-workspace"}):
+            assert (
+                client.post(path, headers=headers, json=request | change).status_code
+                == 409
+            )
+        assert (
+            client.post(
+                path, headers={"Authorization": "short"}, json=request
+            ).status_code
+            == 422
+        )
+        assert (
+            client.get(uri, headers={"Authorization": a["state"]["id"]}).status_code
+            == 403
+        )
+
+
 def test_compete(url):
     with TestClient(build(url)) as client:
         a, b = [start(client, "S49") for i in range(2)]

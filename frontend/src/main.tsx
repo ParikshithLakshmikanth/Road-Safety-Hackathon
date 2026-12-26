@@ -34,6 +34,8 @@ import {
   type Send,
   type RecordLine,
   api,
+  describeError,
+  RequestError,
   time,
   newer,
   labels,
@@ -66,6 +68,10 @@ function App() {
     [speed, pace] = useState(5);
   const [history, timeline] = useState<RecordLine[]>([]),
     [frame, scrub] = useState<Snap>();
+  const [opening, setOpening] = useState<string>(),
+    [failure, setFailure] = useState<{ scenario: string; message: string }>(),
+    [unavailable, setUnavailable] = useState(false);
+  const launches = useRef(new Map<string, string>());
   const revision = useRef(-1),
     active = useRef(""),
     working = useRef(false);
@@ -77,6 +83,8 @@ function App() {
   function attach(r: Ref, snap: Snap) {
     run(false);
     warn("");
+    setFailure(undefined);
+    setUnavailable(false);
     connect(false);
     open("Decision");
     choose(-1);
@@ -86,6 +94,7 @@ function App() {
     revision.current = snap.revision;
     setRef(r);
     set(snap);
+    window.scrollTo(0, 0);
     const queue: Ref[] = JSON.parse(sessionStorage.queue || "[]");
     const next = [r, ...queue.filter((x) => x.id !== r.id)].slice(0, 50);
     setList(next);
@@ -93,29 +102,55 @@ function App() {
     go(0);
   }
   async function resume(r: Ref) {
+    if (working.current) return;
+    working.current = true;
+    lock(true);
+    run(false);
     try {
       attach(r, await api<Snap>("incidents/" + r.id, r.token));
     } catch (e) {
-      warn(String(e));
-      if (!s) await start("S01");
+      if (e instanceof RequestError && e.status === 403) {
+        const message =
+          "This saved incident belongs to a different or reset simulator. Choose a scenario to start a new exercise.";
+        if (!s) {
+          setUnavailable(true);
+          go(1);
+        }
+        warn(message);
+      } else warn(describeError(e));
+    } finally {
+      working.current = false;
+      lock(false);
     }
   }
   async function start(scenario: string) {
     if (working.current) return;
     working.current = true;
     lock(true);
+    setOpening(scenario);
+    warn("");
+    setFailure(undefined);
     try {
       const scope =
         sessionStorage.scope ?? (sessionStorage.scope = crypto.randomUUID());
+      const key =
+        launches.current.get(scenario) ??
+        (crypto.randomUUID() + crypto.randomUUID()).replaceAll("-", "");
+      launches.current.set(scenario, key);
       const { token, state } = await api<{ token: string; state: Snap }>(
         "incidents",
-        undefined,
+        key,
         { scenario, scope },
       );
+      if (state.scenario !== scenario || state.v !== 1)
+        throw Error("Unexpected scenario response. Refresh the page.");
+      launches.current.delete(scenario);
       attach({ token, id: state.id, scenario }, state);
     } catch (e) {
-      warn(String(e));
+      setFailure({ scenario, message: describeError(e) });
+      go(1);
     } finally {
+      setOpening(undefined);
       working.current = false;
       lock(false);
     }
@@ -127,7 +162,7 @@ function App() {
         const prev = JSON.parse(sessionStorage.queue || "[]")[0];
         return prev ? resume(prev) : start("S01");
       })
-      .catch((e) => warn(String(e)));
+      .catch((e) => warn(describeError(e)));
   }, []);
   useEffect(() => {
     if (!ref) return;
@@ -135,36 +170,49 @@ function App() {
       ws: WebSocket,
       timer: number,
       attempt = 0;
-    const sync = () =>
-      api<Snap>("incidents/" + ref.id, ref.token)
-        .then(accept)
-        .catch((e) => warn(String(e)));
     function listen() {
-      ws = new WebSocket(
+      const socket = new WebSocket(
         (location.protocol === "https:" ? "wss://" : "ws://") +
           location.host +
           "/api/v1/incidents/" +
           ref!.id +
           "/events",
       );
-      ws.onopen = () => ws.send(ref!.token);
-      ws.onmessage = async (e) => {
+      ws = socket;
+      socket.onopen = () => socket.send(ref!.token);
+      socket.onmessage = async (e) => {
         const m = JSON.parse(e.data);
-        if (closed || m.v !== 1 || m.id !== ref!.id) return;
+        if (closed || socket !== ws || m.v !== 1 || m.id !== ref!.id) return;
         if (
           m.kind === "snapshot" ||
           (m.revision > revision.current && !working.current)
-        )
-          await sync();
-        if (!closed) {
+        ) {
+          try {
+            const latest = await api<Snap>("incidents/" + ref!.id, ref!.token);
+            if (closed || socket !== ws || socket.readyState !== WebSocket.OPEN)
+              return;
+            accept(latest);
+          } catch {
+            if (!closed && socket === ws) socket.close();
+            return;
+          }
+        }
+        if (!closed && socket === ws && socket.readyState === WebSocket.OPEN) {
           connect(true);
           attempt = 0;
         }
       };
-      ws.onclose = () => {
-        if (!closed) {
+      socket.onclose = (event) => {
+        if (!closed && socket === ws) {
           connect(false);
           run(false);
+          if (event.code === 1008) {
+            setUnavailable(true);
+            warn(
+              "This incident is unavailable on the current server. Open Scenarios to begin a new exercise.",
+            );
+            return;
+          }
           timer = window.setTimeout(
             listen,
             Math.min(8000, 500 * 2 ** attempt++) + Math.random() * 300,
@@ -254,6 +302,27 @@ function App() {
       }
   }
   const v = frame ?? s;
+  if (cat && !s && page === 1)
+    return (
+      <>
+        <header>
+          <div className="brand">OneQuestion</div>
+          <span className="down">Simulation</span>
+        </header>
+        {error && (
+          <div className="error" role="alert">
+            {error}
+          </div>
+        )}
+        <Library
+          items={cat.items}
+          start={start}
+          opening={opening}
+          failure={failure}
+          offline={!unavailable}
+        />
+      </>
+    );
   if (!v || !cat || !s)
     return (
       <div className="startup">
@@ -319,6 +388,7 @@ function App() {
               <button
                 key={title}
                 aria-current={page === i ? "page" : undefined}
+                disabled={!!opening}
                 onClick={() => navigate(i)}
               >
                 <Icon size={17} />
@@ -342,7 +412,13 @@ function App() {
         </div>
       )}
       {page === 1 ? (
-        <Library items={cat.items} start={start} />
+        <Library
+          items={cat.items}
+          start={start}
+          opening={opening}
+          failure={failure}
+          offline={!online && !unavailable}
+        />
       ) : page === 2 ? (
         <div className="p-6">
           <Suspense fallback={<p>Loading reports…</p>}>
@@ -365,6 +441,7 @@ function App() {
                 <span>Incident queue</span>
                 <select
                   aria-label="Incident queue"
+                  disabled={busy}
                   value={v.id}
                   onChange={(e) =>
                     resume(list.find((x) => x.id === e.target.value)!)
