@@ -10,12 +10,14 @@ from backend.app.geospatial import Projection
 from backend.app.routing import scene
 from backend.app.routing.engine import length as route_length
 
-from .fixtures import load
+from .fixtures import load, old_graphs
 
 
 @lru_cache(maxsize=160)
 def cached(sid, checksum, mode, excluded):
     f = load(sid)
+    if checksum != f["checksum"]:
+        f = old_graphs()[sid]
     if checksum != f["checksum"]:
         raise ValueError("Graph changed. Start a new incident")
     return scene(f, mode, excluded)

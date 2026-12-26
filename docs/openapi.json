@@ -1440,6 +1440,16 @@
             "minItems": 2,
             "title": "Gps"
           },
+          "district": {
+            "type": "string",
+            "title": "District",
+            "default": "boulevard"
+          },
+          "orientation": {
+            "type": "number",
+            "title": "Orientation",
+            "default": 0
+          },
           "radius": {
             "type": "number",
             "minimum": 0.0,

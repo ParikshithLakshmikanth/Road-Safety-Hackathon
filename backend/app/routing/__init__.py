@@ -76,6 +76,8 @@ def scene(fixture, mode="base", unavailable=()):
             landmarks.append(dict(cue, distance=gap))
     return {
         "gps": gps,
+        "district": graph.get("district", "boulevard"),
+        "orientation": graph.get("orientation", 0),
         "phone": f.get("phone"),
         "radius": radius,
         "roads": graph["edges"],

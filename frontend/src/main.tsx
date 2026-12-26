@@ -469,7 +469,7 @@ function App() {
             <div className="left">
               <div className="mapbox">
                 <RoadMap
-                  key={v.id}
+                  key={v.id + v.graph}
                   {...{
                     s: v,
                     pick,

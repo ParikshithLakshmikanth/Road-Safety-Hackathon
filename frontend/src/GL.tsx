@@ -12,6 +12,7 @@ setWorkerUrl(worker);
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { Overlay } from "./Map";
 import type { Point } from "./domain";
+import { placeLabels } from "./placeLabels";
 const ll = ([y, x]: Point): Point => [x, y];
 export default function GL({
   data,
@@ -100,7 +101,12 @@ export default function GL({
         const bounds = new LngLatBounds();
         data.points.forEach((p) => bounds.extend(ll(p)));
         map.fitBounds(bounds, {
-          padding: { top: 70, bottom: 85, left: 54, right: 88 },
+          padding: {
+            top: 70,
+            bottom: 85,
+            left: 54,
+            right: data.marks.filter((m) => m.index >= 0).length > 2 ? 148 : 88,
+          },
           maxZoom: 18,
           duration: 0,
         });
@@ -117,19 +123,17 @@ export default function GL({
       data.gps[0] + (Math.cos((i * Math.PI) / 40) * data.radius) / 111000,
       data.gps[1] + (Math.sin((i * Math.PI) / 40) * data.radius) / 104400,
     ]);
-    map
-      .getSource<GeoJSONSource>("routes")
-      ?.setData({
-        type: "FeatureCollection",
-        features: [
-          ...data.lines,
-          { points: ring, color: "#ffffff", width: 1.5, dash: "4" },
-        ].map((l) => ({
-          type: "Feature",
-          properties: { color: l.color, width: l.width, dash: Boolean(l.dash) },
-          geometry: { type: "LineString", coordinates: l.points.map(ll) },
-        })),
-      });
+    map.getSource<GeoJSONSource>("routes")?.setData({
+      type: "FeatureCollection",
+      features: [
+        ...data.lines,
+        { points: ring, color: "#ffffff", width: 1.5, dash: "4" },
+      ].map((l) => ({
+        type: "Feature",
+        properties: { color: l.color, width: l.width, dash: Boolean(l.dash) },
+        geometry: { type: "LineString", coordinates: l.points.map(ll) },
+      })),
+    });
     const marks = data.marks.map((m) => {
       const el = document.createElement("div");
       el.className = "mapmark";
@@ -144,7 +148,18 @@ export default function GL({
       }
       return new Marker({ element: el }).setLngLat(ll(m.point)).addTo(map);
     });
+    let id = 0;
+    const place = () => {
+      cancelAnimationFrame(id);
+      id = requestAnimationFrame(() => placeLabels(map.getContainer()));
+    };
+    map.on("moveend", place);
+    map.on("resize", place);
+    place();
     return () => {
+      cancelAnimationFrame(id);
+      map.off("moveend", place);
+      map.off("resize", place);
       marks.forEach((m) => m.remove());
     };
   }, [map, data, select]);

@@ -383,6 +383,13 @@ button.code {
     sans-serif;
   white-space: nowrap;
 }
+.travel-arrow {
+  pointer-events: none;
+  width: 14px;
+  height: 16px;
+  background: #f4ffff;
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 24% 50%);
+}
 .mapmark span,
 .mapmark i {
   position: absolute;
@@ -461,26 +468,18 @@ button.code {
   top: -55px;
 }
 .pin:before,
+.unitpin:before,
 .forklabel:before {
   content: "";
   position: absolute;
-  height: 31px;
-  width: 1px;
-  background: var(--c);
-  left: -10px;
-  top: -24px;
-  transform: rotate(-42deg);
-}
-.pin.upper:before {
-  top: 24px;
-  transform: rotate(42deg);
-}
-.forklabel:before {
-  top: 29px;
-  left: 53px;
-  transform: none;
-  background: var(--mint);
-  height: 20px;
+  pointer-events: none;
+  height: 1px;
+  width: var(--reach, 0px);
+  background: var(--c, var(--mint));
+  left: var(--ox);
+  top: var(--oy);
+  transform-origin: left center;
+  transform: rotate(var(--bearing));
 }
 .poi {
   font-size: 11px;
@@ -883,14 +882,31 @@ button.code {
 }
 .casegrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(325px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
   gap: 12px;
 }
 .casegrid button {
   justify-content: space-between;
   text-align: left;
-  padding: 20px;
+  padding: 14px;
+  gap: 12px;
   background: var(--panel);
+}
+.casegrid button > div {
+  flex: 1;
+  min-width: 0;
+}
+.roadPreview {
+  width: 88px;
+  height: 66px;
+  flex: none;
+  border-radius: 7px;
+  border: 1px solid #324658;
+  background-color: #0d202e;
+  background-image:
+    linear-gradient(#54788b22 1px, transparent 1px),
+    linear-gradient(90deg, #54788b22 1px, transparent 1px);
+  background-size: 14px 14px;
 }
 .casegrid aside {
   margin-top: 12px;

@@ -11,6 +11,8 @@ export type Case = {
   language: string;
   source: string;
   fleet: string[];
+  district: string;
+  outline: Point[][];
 };
 export type Catalog = {
   items: Case[];

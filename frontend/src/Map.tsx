@@ -13,9 +13,9 @@ import "leaflet/dist/leaflet.css";
 import { Layers, LocateFixed, Route, TriangleAlert } from "lucide-react";
 import { type Point, type Snap, colors } from "./domain";
 import { terrain } from "./terrain";
+import { placeLabels } from "./placeLabels";
 import { position } from "./playback";
 const GL = lazy(() => import("./GL"));
-let image: string;
 export type Overlay = ReturnType<typeof overlay>;
 const safe = (s: string) => s.replace(/[&<>"']/g, "");
 export function overlay(
@@ -31,16 +31,55 @@ export function overlay(
   const a = g.actions[pick],
     o = a?.outcomes[target];
   const site = (id: string) => g.candidates.findIndex((c) => c.id === id);
-  const lines = g.roads.map((e) => ({
-    points: e.points,
-    color: e.closed ? "#ef7481" : "#637588",
-    width: 5,
-    dash: "",
-  }));
+  const lines = g.roads.flatMap((e) => {
+    const width =
+      e.class === "secondary" || e.surface === "unpaved" ? 3 : e.bridge ? 8 : 5;
+    return [
+      { points: e.points, color: "#10212d", width: width + 3, dash: "" },
+      {
+        points: e.points,
+        color: e.closed
+          ? "#fa8383"
+          : e.surface === "unpaved"
+            ? "#b39a79"
+            : e.bridge
+              ? "#849db5"
+              : "#607588",
+        width,
+        dash: e.closed ? "6 6" : e.tunnel ? "3 5" : "",
+      },
+    ];
+  });
   const marks: { point: Point; html: string; tag: string; index: number }[] =
     [];
   const add = (point: Point, html: string, tag: string, index = -1) =>
     marks.push({ point, html, tag, index });
+  // Place a chevron along the actual direction of a traversed segment.
+  function arrow(points: Point[], tag: string) {
+    let span = 0;
+    let middle: Point | undefined;
+    let angle = 0;
+    for (let i = 1; i < points.length; i++) {
+      const [y, x] = points[i - 1],
+        [v, u] = points[i];
+      const dx = (u - x) * 104400,
+        dy = (y - v) * 111000;
+      const length = Math.hypot(dx, dy);
+      if (length > span) {
+        span = length;
+        middle = [(v + y) / 2, (u + x) / 2];
+        angle = Math.atan2(dy, dx);
+      }
+    }
+    if (middle && span > 110)
+      add(
+        middle,
+        '<i class="travel-arrow" style="transform:translate(-50%, -50%) rotate(' +
+          angle +
+          'rad)"></i>',
+        tag,
+      );
+  }
   const path = (points: Point[], color: string, width: number, dash = "") => {
     if (points.length > 1)
       lines.push(
@@ -65,13 +104,26 @@ export function overlay(
       "#51e3c0",
       6,
     );
+    arrow(
+      w.edges.flatMap((e) => e.points),
+      "Shared direction",
+    );
     const p = w.edges.at(-1)!.points.at(-1)!;
     add(
       p,
-      '<i class="fork"></i><span class="forklabel">Decision point</span>',
+      '<i class="fork"></i><span class="forklabel">' +
+        (w.checkpoint ? "Checkpoint" : "Decision point") +
+        "</span>",
       "fork",
     );
   }
+  if (a)
+    arrow(
+      a.edges
+        .slice(w.unit === a.unit ? w.edges.length : 0)
+        .flatMap((e) => e.points),
+      "Approach direction",
+    );
   if (compare && o) {
     path(
       o.recovery.flatMap((e) => e.points),
@@ -108,8 +160,8 @@ export function overlay(
     if (wrong) add(wrong, '<i class="ghost mistake">M</i>', "First choice");
   }
   const [lat, lon] = g.gps;
-  for (const m of g.landmarks) {
-    const offset = m.point[0] > lat ? "-118px" : "92px";
+  for (const [i, m] of g.landmarks.entries()) {
+    const offset = i % 2 ? "-113px" : "92px";
     add(
       m.point,
       '<span class="poi" style="top:' +
@@ -124,16 +176,19 @@ export function overlay(
   if (g.phone)
     add(g.phone as Point, '<span class="tag">Caller</span>', "Caller");
   for (const [i, c] of g.candidates.entries()) {
-    const side = c.point[0] > lat ? "upper" : "lower";
+    const north = g.candidates.filter(
+      (other) =>
+        other.point[0] > c.point[0] ||
+        (other.point[0] === c.point[0] && other.id < c.id),
+    ).length;
+    const side = north % 2 === 0 ? "upper" : "lower";
     add(
       c.point,
       '<span class="pin ' +
         side +
         '" style="--c:' +
         colors[i] +
-        ";left:" +
-        (i > 1 ? 118 : 19) +
-        'px"><b>' +
+        ';left:19px"><b>' +
         c.id +
         "</b>" +
         safe(c.name) +
@@ -153,9 +208,10 @@ export function overlay(
       u.id,
     );
   }
+  const { image, extent } = terrain(s);
   const bounds: L.LatLngBoundsExpression = [
-    [lat - 0.01385, lon - 0.01472],
-    [lat + 0.01385, lon + 0.01472],
+    [lat - extent / 111000, lon - extent / 104400],
+    [lat + extent / 111000, lon + extent / 104400],
   ];
   const points = [
     g.gps,
@@ -164,17 +220,32 @@ export function overlay(
     ...g.roads.flatMap((e) => e.points),
     ...(g.phone ? [g.phone as Point] : []),
   ];
-  if (!image) image = terrain();
   return { points, bounds, lines, marks, image, radius: g.radius, gps: g.gps };
 }
 function Fit({ data, zoom }: { data: Overlay; zoom: number }) {
   const map = useMap();
   useEffect(() => {
+    let id = 0;
+    const place = () => {
+      cancelAnimationFrame(id);
+      id = requestAnimationFrame(() => placeLabels(map.getContainer()));
+    };
+    map.on("moveend resize", place);
+    place();
+    return () => {
+      cancelAnimationFrame(id);
+      map.off("moveend resize", place);
+    };
+  }, [map, data]);
+  useEffect(() => {
     const fit = () => {
       map.invalidateSize();
       map.fitBounds(data.points, {
         paddingTopLeft: [54, 70],
-        paddingBottomRight: [88, 85],
+        paddingBottomRight: [
+          data.marks.filter((m) => m.index >= 0).length > 2 ? 148 : 88,
+          85,
+        ],
         maxZoom: 18,
         animate: false,
       });
@@ -235,6 +306,7 @@ export default function RoadMap({
   return (
     <div
       className="map"
+      data-district={s.scene.district}
       data-renderer={gl ? "MapLibre" : "Leaflet"}
       aria-label="Synthetic incident map"
     >
@@ -347,7 +419,7 @@ export default function RoadMap({
         </div>
       )}
       <small className="attr">
-        Synthetic roads · {gl ? "MapLibre" : "Leaflet"}
+        Synthetic {s.scene.district} · {gl ? "MapLibre" : "Leaflet"}
       </small>
     </div>
   );

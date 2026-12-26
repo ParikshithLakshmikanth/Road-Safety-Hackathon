@@ -123,6 +123,8 @@ class Landmark(Model):
 
 class Scene(Model):
     gps: Point
+    district: str = "boulevard"
+    orientation: float = 0
     radius: Nonnegative
     units: list[Unit]
     candidates: list[Candidate]

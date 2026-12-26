@@ -114,6 +114,8 @@ def build(full=False):
         and experience.get("guided")
         == ["S01", "S02", "S06", "S21", "S22", "S45", "S50"]
         and passed("F07_idempotent_launch")
+        and passed("F07_distinct_geometry")
+        and "library" in experience.get("screens", [])
         and {
             "guided launch after outage",
             "lost launch acknowledgement",

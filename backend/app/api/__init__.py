@@ -7,6 +7,7 @@ import secrets
 import time
 from collections import defaultdict, deque
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 from threading import Lock
 from uuid import uuid4
@@ -20,6 +21,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.websockets import WebSocketDisconnect
 
 from backend.app.analytics import router
+from backend.app.geospatial import Projection
 from backend.app.multilingual import packs
 from backend.app.persistence import Store
 from backend.app.schemas import Command, Event, Incident, Scene, Start
@@ -36,6 +38,24 @@ def now():
 
 
 V = "/api/v1"
+
+
+@lru_cache(maxsize=64)
+def road_outline(sid, checksum):
+    """Public roads in GPS-relative metres, north up in SVG coordinates."""
+    f = load(sid)
+    crs = Projection(f["gps"])
+    east, north = crs.xy(f["gps"])
+
+    def point(p):
+        x, y = crs.xy(p)
+        return round(x - east), round(north - y)
+
+    return [
+        [point(p) for p in edge["points"]]
+        for edge in f["graph"]["edges"]
+        if not edge.get("closed")
+    ]
 
 
 def build(url=None):
@@ -142,7 +162,11 @@ def build(url=None):
                         "region",
                     )
                 }
-                | {"fleet": [u["vehicle"] for u in f["graph"]["units"]]}
+                | {
+                    "fleet": [u["vehicle"] for u in f["graph"]["units"]],
+                    "district": f["graph"]["district"],
+                    "outline": road_outline(f["id"], f["checksum"]),
+                }
             )
         return {"items": items, "packs": packs()}
 

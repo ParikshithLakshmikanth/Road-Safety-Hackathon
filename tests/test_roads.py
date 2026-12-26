@@ -14,7 +14,40 @@ from backend.app.geospatial.osm import parse, real_scene, restrictions, validate
 from backend.app.routing import scene
 from backend.app.routing.engine import Network, duration, length
 from backend.app.schemas import Scene
-from backend.app.simulation.fixtures import load
+from backend.app.simulation import create, project
+from backend.app.simulation.fixtures import cases, load, old_graphs
+
+
+def test_F07_distinct_geometry():
+    """Compare the routed polylines after removing translation and sub-metre noise."""
+    networks, paths, districts = set(), set(), set()
+    for f in cases():
+        sid = f["id"]
+        assert load(sid)["checksum"] == f["checksum"]
+        crs = Projection(f["gps"])
+        origin = crs.xy(f["gps"])
+
+        def shape(edge, crs=crs, origin=origin):
+            return tuple(
+                tuple(round(x - y) for x, y in zip(crs.xy(p), origin))
+                for p in edge["points"]
+            )
+
+        graph = f["graph"]
+        districts.add(graph["district"])
+        networks.add(tuple(sorted(map(shape, graph["edges"]))))
+        state = create("test", sid, "geometry")
+        view = project(state)
+        route = view["scene"]["actions"][view["decision"]["best"]]
+        paths.add(tuple(p for e in route["edges"] for p in shape(e)))
+        old = old_graphs()[sid]
+        assert state["graph"] != old["checksum"]
+        state["graph"] = old["checksum"]
+        historic = project(state)
+        assert historic["graph"] == old["checksum"]
+        assert historic["scene"]["actions"] == scene(old, "base", ())["actions"]
+    assert len(networks) == len(paths) == 50
+    assert len(districts) >= 19
 
 
 def test_F01_coordinate_order_projection_split():

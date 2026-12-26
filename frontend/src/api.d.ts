@@ -513,6 +513,16 @@ export interface components {
                 number,
                 number
             ];
+            /**
+             * District
+             * @default boulevard
+             */
+            district: string;
+            /**
+             * Orientation
+             * @default 0
+             */
+            orientation: number;
             /** Radius */
             radius: number;
             /** Units */

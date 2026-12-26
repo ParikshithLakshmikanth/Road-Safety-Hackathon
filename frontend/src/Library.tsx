@@ -5,12 +5,51 @@ import Corridor from "./Corridor";
 const playlist = ["S01", "S02", "S06", "S21", "S22", "S45", "S50"];
 const filters = [
   "environment",
+  "district",
   "difficulty",
   "ambiguity",
   "language",
   "source",
   "fleet",
 ] as const;
+
+function Preview({ outline }: Pick<Case, "outline">) {
+  if (!outline?.length) return null;
+  const points = outline.flat(),
+    xs = points.map((p) => p[0]),
+    ys = points.map((p) => p[1]);
+  const x = Math.min(0, ...xs),
+    y = Math.min(0, ...ys);
+  const width = Math.max(0, ...xs) - x,
+    height = Math.max(0, ...ys) - y;
+  const unit = Math.max(width / 74, height / 52, 1);
+  const viewBox = [
+    x - unit * 7,
+    y - unit * 7,
+    width + unit * 14,
+    height + unit * 14,
+  ].join(" ");
+  return (
+    <svg className="roadPreview" viewBox={viewBox} aria-hidden="true">
+      {outline.map((line, i) => (
+        <polyline
+          key={i}
+          points={line.map((p) => p.join(",")).join(" ")}
+          fill="none"
+          stroke="#91b5ca"
+          strokeWidth="1.5"
+          vectorEffect="non-scaling-stroke"
+        />
+      ))}
+      <circle
+        r={unit * 4}
+        fill="#40efcd"
+        stroke="#132a39"
+        strokeWidth={unit * 1.6}
+      />
+    </svg>
+  );
+}
 export default function Library({
   items,
   start,
@@ -31,7 +70,7 @@ export default function Library({
     if (failure) retry.current?.focus();
   }, [failure]);
   const hits = items.filter(
-    (x) =>
+    ({ outline, ...x }) =>
       Object.values(x).join(" ").toLowerCase().includes(q.toLowerCase()) &&
       filters.every((k) => !extra[k] || [x[k]].flat().includes(extra[k])),
   );
@@ -114,12 +153,13 @@ export default function Library({
             disabled={!!opening}
             onClick={() => start(x.id)}
           >
+            <Preview outline={x.outline} />
             <div>
               <span className="code">{x.id}</span>
               <b>{x.title}</b>
               <aside>
-                {x.environment} · {x.ambiguity} · {x.difficulty} ·{" "}
-                {labels[x.language as keyof typeof labels]}
+                {x.district} · {x.environment} · {x.ambiguity} · {x.difficulty}{" "}
+                · {labels[x.language as keyof typeof labels]}
               </aside>
             </div>
             <ChevronRight size={18} />

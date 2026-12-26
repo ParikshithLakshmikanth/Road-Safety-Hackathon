@@ -78,6 +78,13 @@ def main():
                 p.locator('[data-phase="review"]').wait_for()
                 out["maps"].append(engine)
             btn(p, "Scenarios").click()
+            previews = p.locator(".casegrid .roadPreview")
+            assert previews.count() == 50
+            assert (
+                len(set(previews.evaluate_all("nodes=>nodes.map(n=>n.innerHTML)")))
+                == 50
+            )
+            capture("library")
             btn(p, "Inspect real OSM crossing").click()
             p.locator(".corridorView").wait_for(timeout=45000)
             capture("osm")

@@ -30,11 +30,22 @@ test("F07 library filters and starts the selected ID", () => {
         title: ambiguity,
         language: "en",
         ambiguity,
+        district: i ? "canal" : "interchange",
+        outline: [
+          [
+            [0, 0],
+            [10, 12 + i],
+          ],
+        ],
         fleet: ["van"],
       }) as Case,
   );
   const start = vi.fn();
   render(<Library items={items} start={start} />);
+  const filter = screen.getByLabelText("district");
+  fireEvent.change(filter, { target: { value: "canal" } });
+  expect(screen.queryByText("deck", { selector: "b" })).toBeNull();
+  fireEvent.change(filter, { target: { value: "" } });
   fireEvent.change(screen.getByRole("searchbox"), {
     target: { value: "deck" },
   });

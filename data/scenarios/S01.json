@@ -1,6 +1,6 @@
 {
   "id": "S01",
-  "version": 1,
+  "version": 2,
   "seed": 418,
   "title": "Jayadev Vihar flyover",
   "environment": "Urban",
@@ -298,7 +298,9 @@
         "visible": false,
         "quality": 0.5
       }
-    ]
+    ],
+    "district": "boulevard",
+    "orientation": 0
   },
   "truth": "B",
   "script": [
@@ -360,5 +362,5 @@
       85.817169632
     ]
   ],
-  "checksum": "e24a77a54f1a768873125d6eb790a0e91ab38836d74a2833dda6214183b42663"
+  "checksum": "4c4d6953d12d32f45c50459df73c729466b9ab205a34e91f5f9fca78e5cc417b"
 }

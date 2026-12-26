@@ -600,7 +600,7 @@ def build(
     return base
 
 
-def cases():
+def original_cases():
 
     opposite = ["east", "west"]
     levels = [0, 1]
@@ -1125,6 +1125,20 @@ def cases():
         **hard,
         oracle="Stale approvals fail after recovery.",
     )
+
+
+@lru_cache(maxsize=1)
+def old_graphs():
+    return {f["id"]: f for f in original_cases()}
+
+
+def cases():
+    from backend.app.simulation.landscapes import survey
+
+    for f in original_cases():
+        survey(f)
+        f["checksum"] = checksum(f["graph"])
+        yield f
 
 
 if __name__ == "__main__":
