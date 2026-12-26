@@ -1,5 +1,9 @@
 # Technology coverage
 
+For a clean machine, see [INSTALL.md](../INSTALL.md) for Docker Compose and native setup, including version checks and shutdown commands.
+
+The [launch guide](../README.md#start-the-demo) covers Docker and native SQLite histories. The [verification guide](../README.md#develop-and-verify) lists local prerequisites, ports and browser setup for PowerShell and POSIX shells.
+
 All paths are project-relative. The Python lock is requirements.txt and the UI lock is frontend/package-lock.json. Use Python 3.15 and Node 26. The [release records](release.json) count test evidence separately from provider access. The commands with -m assume an activated virtual environment.
 
 | Stack or profile | Where used | Verification | Observed boundary |

@@ -1,5 +1,7 @@
 # Requirement to evidence ledger
 
+The [new laptop check](../INSTALL.md#3-check-the-installation) exercises F04, F06 and F07 through S01 and S21. The [build log](BUILD_STATUS.md) records the clean Windows setup and its limits.
+
 The [master directive](../OneQuestion-Codex-50-Scenarios.md) is authoritative. Module paths are relative to backend/app unless prefixed. Test names refer to tests/test_*.py. The measured counters in [release.json](release.json) are regenerated from JUnit, Vitest, browser, profile and experiment results. Tested means the listed local acceptance proof passed. Every row is restricted to synthetic training.
 
 ID | Capability | Code | Operator path | Test or evidence | Boundary | Status
@@ -10,7 +12,7 @@ F03 | Dynamic route optimisation | routing/engine.py, simulation | Incident → 
 F04 | Intelligent question generation | decision | Decision → Ask the caller | decision / hand_loss, S01–04 | Fixed likelihood model | Tested
 F05 | Multilingual emergency assistance | multilingual | Caller language selector | api / manual_review_and_language, S35 | Draft scripts, road names preserved | Tested
 F06 | Interactive emergency dashboard | api, frontend/src/main.tsx | Command centre | api, components, experience.json including outage recovery | Single process, no production identity | Tested
-F07 | Emergency simulation engine | simulation, frontend/src/Library.tsx, persistence | Scenarios, Guided demo, transport and Replay | cases, SCENARIOS.json, api / F07_idempotent_launch, experience.json, container.json | Named cases are known during development. Pending launch retry is scoped to one page | Tested
+F07 | Emergency simulation engine | simulation, frontend/src/Library.tsx, persistence | Scenarios, [guided S01 and S21 walkthrough](../README.md#try-two-decisions-in-90-seconds), transport and Replay | cases, SCENARIOS.json, api / F07_idempotent_launch, experience.json, container.json | Named cases are known during development. Pending launch retry is scoped to one page | Tested
 F08 | Performance analytics | analytics, experiments | Performance | analytics / F08, experiments/reports | Synthetic holdout reused after importer changes | Tested
 I01 | Cost-aware location disambiguation | decision, fleet | S22 → Engine | roads / I01_hand_cost_matrix | Travel time is the only utility | Tested
 I02 | Minimum-question decision engine | decision | Engine → Lookahead | decision, analytics / exact_tree, S21 | Finite tree under fixed likelihoods | Tested

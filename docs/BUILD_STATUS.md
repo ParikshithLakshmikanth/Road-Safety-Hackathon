@@ -1,5 +1,17 @@
 # OneQuestion build log
 
+## New laptop installation guide · 26 December 2026
+
+Added [INSTALL.md](../INSTALL.md) and linked it from the README. A fresh source copy inside the workspace passed Compose configuration validation, native setup, startup and shutdown with Python 3.15.3 and Node 26 on Windows. Chrome 159 confirmed readiness, 50 previews, S01 changing from Lower road to Flyover deck after Yes and S21 opening at First stop. The disposable copy started with no virtual environment, frontend build or local database. The Docker engine remained unavailable, so this check covered configuration only for Docker. The earlier container results below are unchanged.
+
+The local transfer bundle is `artifacts/OneQuestion-Laptop.zip`. It includes the working source, locks, simulation data, reports and guides, and excludes runtime directories and saved histories. Next, repeat the [installation check](../INSTALL.md#3-check-the-installation) on the target laptop.
+
+## README refresh · 26 December 2026
+
+Updated the [quick start](../README.md#start-the-demo), two-case walkthrough, screenshots, profile-specific reset instructions and recorded benchmarks. Docker Desktop's Linux engine was unavailable during this documentation check. Used the native launcher on port 8017 with a disposable SQLite database and a fresh Chrome 159 profile. Checked readiness, 50 previews, 19 districts, the guided S01 to S21 switch and the S01 recommendation change after Yes. Captured the S01 command centre and the S08 and S15 maps, then stopped the temporary server.
+
+The recorded results below still refer to the full run on c9c37d4. The application fingerprint matches the saved release report. No application inputs changed. For a persistent demo, start the Docker engine and use `python run.py start`.
+
 ## Map and route revision · 26 December 2026
 
 The opening recommendation repeated in 23 of the original 50 cases when measured relative to GPS at metre resolution. The revised survey has 50 distinct road sets and opening paths across 19 district settings. Case S39 initially took a new median shortcut that bypassed its intended decision. Moving the crossing further along the road restored the decision. A first Chrome inspection also found overlapping markers. The revised placement passed a second 50-case mobile sweep. Code revision c9c37d4 passed python run.py full with 125 Python tests, four component tests, 100 Chrome playthroughs, 17 combined database checks and 50 clean-container launches. The native and integration source fingerprints matched. Updated the stress study, benchmarks and [test report](TEST_REPORT.md). The ten-operator target passed. The larger groups exceeded 500 ms. See [load evidence](LOAD.md). External dispatch and live providers remain disabled.
